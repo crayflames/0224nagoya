@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>網頁-名古屋進出｜名古屋・犬山・岐阜・飛驒高山2天1夜・常滑 9天8夜企劃 (V7.9)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --brand-navy: #162F50;
+            --bg-canvas: #F4F7FA;
+        }
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-canvas);
+            color: #1E293B;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .tab-panel { animation: fadeIn 0.22s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .route-dash {
+            stroke-dasharray: 7 5;
+            animation: dashFlow 22s linear infinite;
+        }
+        @keyframes dashFlow { to { stroke-dashoffset: -240; } }
+        .map-node { transition: transform 0.22s ease, filter 0.22s ease; cursor: pointer; }
+        .map-node:hover { filter: drop-shadow(0 6px 12px rgba(15, 35, 60, 0.28)); }
+        .pulse-ring {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.55; }
+            70% { transform: scale(1.38); opacity: 0; }
+            100% { transform: scale(1.38); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- ==================== 頂部主視覺 Hero 區塊 ==================== -->
+    <header class="bg-gradient-to-br from-[#0F233C] via-[#162F50] to-[#1E3F6B] text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 relative z-10">
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-400/20 text-emerald-200 border border-emerald-400/35">
+                    <i data-lucide="plane" class="w-3.5 h-3.5 text-emerald-300"></i>
+                    名古屋進出（NGO ⇄ NGO）・免買 JR 周遊券
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-slate-100 border border-white/15">
+                    <i data-lucide="backpack" class="w-3.5 h-3.5 text-sky-300"></i>
+                    背包輕裝訪高山・大行李箱放車站
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">
+                    <i data-lucide="cake" class="w-3.5 h-3.5 text-amber-300"></i>
+                    2/24 飛驒高山溫泉生日夜（2天1夜）
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-black bg-white/15 text-amber-200 border border-white/25 tracking-wider">
+                    V7.9
+                </span>
+            </div>
+
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div>
+                    <div class="flex items-center gap-2 text-amber-300 font-bold text-sm sm:text-base mb-1.5">
+                        <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                        <span>2027/02/20 (六) – 2027/02/28 (日)｜9天8夜冬季深度獨旅</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+                        名古屋進出｜城下町・岐阜・飛驒高山2天1夜・常滑
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base mt-2.5 max-w-2xl leading-relaxed">
+                        以名古屋站為基地輕鬆慢遊！收齊熱田神宮蓬萊軒、名古屋城、國寶犬山城、TOYOTA 館與德川美術館，週一平日入住 <strong class="text-sky-300">鐵塔飯店</strong>，輕裝當日來回岐阜，<strong class="text-amber-300">2/24–25 只背背包前進飛驒高山＆飛驒古川 2 天 1 夜（大行李箱寄放名古屋站）</strong>泡露天溫泉慶生，最後順遊常滑搭機返台！
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5 shrink-0">
+                    <div class="bg-white/10 border border-white/15 rounded-2xl px-3.5 py-3 text-center">
+                        <div class="text-lg sm:text-2xl font-black text-emerald-300">0<span class="text-xs font-normal ml-0.5">扛箱</span></div>
+                        <div class="text-[11px] text-slate-300 mt-0.5">行李放車站上山</div>
+                    </div>
+                    <div class="bg-white/10 border border-white/15 rounded-2xl px-3.5 py-3 text-center">
+                        <div class="text-lg sm:text-2xl font-black text-amber-300">2<span class="text-xs font-normal ml-0.5">天1夜</span></div>
+                        <div class="text-[11px] text-slate-300 mt-0.5">高山溫泉生日夜</div>
+                    </div>
+                    <div class="bg-white/10 border border-white/15 rounded-2xl px-3.5 py-3 text-center">
+                        <div class="text-lg sm:text-2xl font-black text-sky-300">7.0<span class="text-xs font-normal ml-0.5">萬</span></div>
+                        <div class="text-[11px] text-slate-300 mt-0.5">搭巴士省至6.8萬</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 主導覽分頁列（純宣告式 data-action） ==================== -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 py-3" id="main-tabs">
+                <button type="button" data-action="switch-tab" data-tab="itinerary" class="nav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-[#162F50] text-white shadow-xs cursor-pointer">
+                    <i data-lucide="map" class="w-4 h-4"></i>
+                    路線圖＆每日行程 (D1–9)
+                </button>
+                <button type="button" data-action="switch-tab" data-tab="transport" class="nav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100 cursor-pointer">
+                    <i data-lucide="train" class="w-4 h-4 text-emerald-600"></i>
+                    交通票券與高山攻略
+                </button>
+                <button type="button" data-action="switch-tab" data-tab="hotel" class="nav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100 cursor-pointer">
+                    <i data-lucide="bed-double" class="w-4 h-4 text-sky-600"></i>
+                    住宿樞紐策略
+                </button>
+                <button type="button" data-action="switch-tab" data-tab="food" class="nav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100 cursor-pointer">
+                    <i data-lucide="utensils" class="w-4 h-4 text-rose-500"></i>
+                    美食＆口袋名單比對
+                </button>
+                <button type="button" data-action="switch-tab" data-tab="budget" class="nav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100 cursor-pointer">
+                    <i data-lucide="wallet" class="w-4 h-4 text-indigo-600"></i>
+                    預估花費試算
+                </button>
+                <button type="button" data-action="switch-tab" data-tab="checklist" class="nav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100 cursor-pointer">
+                    <i data-lucide="cloud-sun" class="w-4 h-4 text-teal-600"></i>
+                    天氣預報・支付＆清單
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== 主要內容區 ==================== -->
+    <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
+
+        <!-- ==================== 分頁 1：互動路線圖與每日行程 ==================== -->
+        <section id="panel-itinerary" class="tab-panel space-y-5">
+            <!-- 2027/02 實地避雷與重點提醒 -->
+            <div class="bg-amber-50/90 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 shadow-xs">
+                <div class="flex items-center gap-2 text-amber-950 font-black text-sm sm:text-base mb-2.5">
+                    <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0"></i>
+                    <span>2027 年 2 月實地最新核對（休館避雷＋電梯動線！）</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-amber-950 leading-relaxed">
+                    <div class="bg-white/85 rounded-xl p-3 border border-amber-200">
+                        <strong class="text-amber-900 block mb-1">🗓️ 完美避開蓬萊軒公休與週一休館日</strong>
+                        2/22（第 4 週一）蓬萊軒神宮店與多數博物館皆公休！已將熱田神宮＋蓬萊軒＋名古屋城排在 <strong>Day 2（週日）</strong>、犬山城＋鐵塔飯店排 <strong>Day 3（週一平日價）</strong>、4 大文化場館集中於 <strong>Day 7（週五全開）</strong>。
+                    </div>
+                    <div class="bg-white/85 rounded-xl p-3 border border-amber-200">
+                        <strong class="text-amber-900 block mb-1">🎒 Day 5–6 背包輕裝訪飛驒高山 2 天 1 夜</strong>
+                        2/24 早上將大行李箱鎖進<strong>名古屋站大型寄物櫃（2天約 ¥1,600，或免費寄放續住飯店）</strong>，只背過夜背包上山住 <strong>Gift 溫泉飯店</strong>、吃 <strong>味蔵天国</strong> 慶生（週三營業），隔天逛宮川朝市＆飛驒古川再輕鬆回名站！
+                    </div>
+                    <div class="bg-white/85 rounded-xl p-3 border border-amber-200">
+                        <strong class="text-amber-900 block mb-1">🛗 實戰動線秘訣（旅遊資料整理）</strong>
+                        名鐵名古屋站進出<strong>務必走「西檢票口」才有電梯</strong>；Day 4 JR 岐阜站出站後於 <strong>12 或 13 號乘車處搭藍線 N 字頭公車</strong>直達岐阜公園（金華山纜車 2/17 剛重開，天守整修中）。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 手繪互動路線圖 -->
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-sky-800">1:1 真實公里比例繪製｜左：全區等比例（20km）＋ 右：名古屋市區 14× 放大圖（2km）</span>
+                        <h2 class="text-lg sm:text-xl font-black text-slate-800 mt-1.5">9天8夜手繪互動路線圖（點圓點看時間軸・點 🗺️ 開純景點路線）</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">照真實距離比例畫出飛驒高山＆古川（北上約 120 km）與濃尾平原的距離感，並將僅 7×7 km 的名古屋市區以放大鏡拉出清楚展開</p>
+                    </div>
+                    <a href="https://www.google.com/maps/dir/?api=1&origin=35.1274,136.9087&destination=34.8920,136.8404&waypoints=35.1848,136.8997%7C35.3884,136.9392%7C35.4328,136.7745%7C36.1419,137.2602%7C36.2379,137.1869%7C35.1838,136.9333&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#162F50] hover:bg-[#1E3F6B] text-white shrink-0 transition-colors">
+                        <i data-lucide="navigation" class="w-3.5 h-3.5 text-amber-300"></i>
+                        開啟全趟景點總路線圖
+                    </a>
+                </div>
+                <div id="map-canvas" class="mt-4"></div>
+            </div>
+
+            <!-- 天數篩選列 -->
+            <div class="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-2 overflow-x-auto no-scrollbar" id="day-filter-bar"></div>
+
+            <!-- 行程列表 -->
+            <div id="itinerary-list" class="space-y-4"></div>
+        </section>
+
+        <!-- ==================== 分頁 2：交通票券與高山交通攻略 ==================== -->
+        <section id="panel-transport" class="tab-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl border-2 border-sky-200 p-5 sm:p-6 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-sky-100 text-sky-900">2026–2027 最新票價・免買 JR 周遊券！</span>
+                        <h2 class="text-xl font-black text-slate-800 mt-1.5">Day 1 – Day 9 交通票券 ＋ 飛驒高山 2 天 1 夜交通總清單</h2>
+                    </div>
+                    <span class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">搭 JR 飛驒號全趟 ¥22,390（改巴士省至 ¥16,710）</span>
+                </div>
+
+                <div class="overflow-x-auto mt-4">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-200 font-bold text-slate-500 bg-slate-50">
+                                <th class="py-3 px-3.5 rounded-tl-xl whitespace-nowrap">使用日</th>
+                                <th class="py-3 px-3.5">票券 / 交通工具</th>
+                                <th class="py-3 px-3.5 whitespace-nowrap">最新票價</th>
+                                <th class="py-3 px-3.5 rounded-tr-xl">購買方式與實戰省錢亮點</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="py-3 px-3.5 font-bold text-slate-700 whitespace-nowrap">Day 1 (2/20 六)</td>
+                                <td class="py-3 px-3.5 font-black text-slate-800">名鐵特急 μ-SKY（機場→名古屋）＋ 實體 manaca</td>
+                                <td class="py-3 px-3.5 font-black text-sky-800">¥1,430</td>
+                                <td class="py-3 px-3.5 text-slate-600">機場名鐵售票機購買（若無實體 Suica/ICOCA，順手用現金買實體 manaca ¥2,000）。<strong>抵名鐵名古屋站務必走「西檢票口」才有電梯！</strong>順便至 JR 窗口買好 Day 5–6 特急飛驒號指定席。</td>
+                            </tr>
+                            <tr class="bg-sky-50/40">
+                                <td class="py-3 px-3.5 font-bold text-sky-900 whitespace-nowrap">Day 2 (2/21 日)</td>
+                                <td class="py-3 px-3.5 font-black text-sky-900">名古屋地鐵「ドニチエコきっぷ（週末環保一日券）」</td>
+                                <td class="py-3 px-3.5 font-black text-sky-900">¥620</td>
+                                <td class="py-3 px-3.5 text-slate-700">早上地鐵售票機購買；名城線直達熱田神宮與名古屋城，<strong>出示再折抵名古屋城門票 ¥100（¥500→¥400）</strong>！</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-3.5 font-bold text-slate-700 whitespace-nowrap">Day 3 (2/22 一)</td>
+                                <td class="py-3 px-3.5 font-black text-slate-800">名鐵「犬山城下町套票」＋ 榮地鐵來回(IC卡)</td>
+                                <td class="py-3 px-3.5 font-black text-sky-800">¥1,950 + ¥420</td>
+                                <td class="py-3 px-3.5 text-slate-600">名鐵名古屋站人工窗口買套票（含來回車票＋犬山城門票 ¥1,000＋3 間美食券，現省 ¥310）；傍晚刷實體 IC 卡赴鐵塔飯店。</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-3.5 font-bold text-slate-700 whitespace-nowrap">Day 4 (2/23 二)</td>
+                                <td class="py-3 px-3.5 font-black text-slate-800">JR 新快速(來回) ＋ 岐阜眺望套票 ＋ 大須地鐵</td>
+                                <td class="py-3 px-3.5 font-black text-sky-800">¥960 + ¥1,700 + ¥420</td>
+                                <td class="py-3 px-3.5 text-slate-600">輕裝當日來回岐阜！北口案內所買眺望套票（含纜車來回＋巴士），<strong>12/13 號搭藍線 N 字頭公車</strong>；下午回名古屋刷實體 IC 卡赴大須＆三輪神社。</td>
+                            </tr>
+                            <tr class="bg-amber-50/70">
+                                <td class="py-3 px-3.5 font-bold text-amber-900 whitespace-nowrap">Day 5 (2/24 三🎂)</td>
+                                <td class="py-3 px-3.5 font-black text-amber-950">🚆 JR 特急飛驒號 Hida 去程（名古屋 → 高山）</td>
+                                <td class="py-3 px-3.5 font-black text-amber-900">¥6,140 (指定席)</td>
+                                <td class="py-3 px-3.5 text-slate-800"><strong>只背背包上山！大行李放名古屋站寄物櫃（2天 ¥1,600）或續住飯店。</strong>飛驒號約 2h20m（選左側 A 席看峽谷雪景）。💡 <strong>省錢備選：</strong>名鐵高速巴士單程僅 ¥3,300（2h45m）。</td>
+                            </tr>
+                            <tr class="bg-emerald-50/40">
+                                <td class="py-3 px-3.5 font-bold text-emerald-900 whitespace-nowrap">Day 6 (2/25 四)</td>
+                                <td class="py-3 px-3.5 font-black text-emerald-950">JR 高山本線（高山⇄飛驒古川）＋ 特急飛驒號回程</td>
+                                <td class="py-3 px-3.5 font-black text-emerald-900">¥480 + ¥6,140</td>
+                                <td class="py-3 px-3.5 text-slate-700">上午搭高山本線 15 分鐘訪飛驒古川（單程 ¥240×2），下午搭特急飛驒號返名古屋站領回大行李箱 Check-in！（改搭高速巴士回程同樣僅 ¥3,300）。</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-3.5 font-bold text-slate-700 whitespace-nowrap">Day 7 (2/26 五)</td>
+                                <td class="py-3 px-3.5 font-black text-slate-800">名古屋觀光路線巴士「メーグル（Me~guru）一日券」</td>
+                                <td class="py-3 px-3.5 font-black text-sky-800">¥500</td>
+                                <td class="py-3 px-3.5 text-slate-600">車上或名古屋站購買，單向順行串聯 TOYOTA 產業技術紀念館、則武之森、德川園、文化之道二葉館與榮，出示還享多處門票折扣！</td>
+                            </tr>
+                            <tr class="bg-sky-50/40">
+                                <td class="py-3 px-3.5 font-bold text-sky-900 whitespace-nowrap">Day 8 (2/27 六)</td>
+                                <td class="py-3 px-3.5 font-black text-sky-900">名古屋地鐵「ドニチエコきっぷ（週末環保一日券）」</td>
+                                <td class="py-3 px-3.5 font-black text-sky-900">¥620</td>
+                                <td class="py-3 px-3.5 text-slate-700">2/27 為週六適用環保券！串聯覺王山日泰寺＆揚輝莊、白鳥庭園（西高藏站）與伏見名古屋市科學館（出示享門票折扣）。</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-3.5 font-bold text-slate-700 whitespace-nowrap">Day 9 (2/28 日)</td>
+                                <td class="py-3 px-3.5 font-black text-slate-800">名鐵常滑線（名古屋→常滑 ¥680 ＋ 常滑→中部機場 ¥330）</td>
+                                <td class="py-3 px-3.5 font-black text-sky-800">¥1,010 (實體IC卡)</td>
+                                <td class="py-3 px-3.5 text-slate-600">免搭 μ-SKY！刷實體 IC 卡搭名鐵特急自由座至常滑站寄放行李散步，回程再搭 5 分鐘（2 站）即直抵中部國際機場。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3 張實戰攻略卡 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+                    <div class="text-xs font-black text-amber-800 mb-1.5">🧳 名古屋站大行李箱寄放攻略</div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        JR 名古屋站「太閤通口／櫻通口」有多處大型投幣寄物櫃（約 ¥700–800/日，跨午夜加計 1 日，2 天 1 夜約 <strong>¥1,600</strong>，最長可放 3 天）；若前後都住同一間名站飯店，也可先詢問櫃檯免費隔夜寄放！
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+                    <div class="text-xs font-black text-sky-800 mb-1.5">🚆 JR 特急飛驒號 vs. 高速巴士怎麼選？</div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <strong>JR 飛驒號（來回 ¥12,280）</strong>不怕高速公路大雪封路、視野開闊；<strong>名鐵／濃飛高速巴士（來回約 ¥6,600）</strong>在名站新幹線口 2 號乘車處直達，現省 ¥5,680（預算表可直接改數字試算）！
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+                    <div class="text-xs font-black text-emerald-800 mb-1.5">💳 台灣三星手機實體 IC 卡策略</div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        台灣版三星手機無日本 FeliCa 晶片，無法綁手機 Suica/ICOCA。請帶既有實體卡，或 Day 1 在機場名鐵站用現金買一張實體 <strong>manaca</strong>（加值約 ¥3,500 即可跑完全程零星段）。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 分頁 3：住宿樞紐策略 ==================== -->
+        <section id="panel-hotel" class="tab-panel hidden space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+                <h2 class="text-lg font-black text-slate-800">超輕鬆「背包輕裝上山・大行李箱放名古屋站」住宿配置</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">以名古屋站商務飯店為大本營，僅於 Day 3 帶過夜包住鐵塔飯店、Day 5 生日夜只背背包上高山泡露天溫泉，全程完全免扛大行李箱奔波！</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- 住宿 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-100 text-sky-800">大本營｜名古屋站共 6 晚</span>
+                            <span class="text-xs font-bold text-slate-500">2/20–22、2/23–24、2/25–28</span>
+                        </div>
+                        <h3 class="text-base font-black text-slate-800">名古屋車站周邊（新幹線口 / 太閤通口）</h3>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                            強烈建議全部訂同一間飯店！Day 3 住鐵塔飯店與 Day 5 背包去高山時，大行李箱可直接寄放車站大型寄物櫃（或事先詢問飯店免費隔夜寄放）。
+                        </p>
+                        <div class="mt-3 space-y-2">
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                                <div class="text-xs font-black text-slate-800">1. 里士滿酒店名古屋新幹線口 ★4.3</div>
+                                <p class="text-[11px] text-slate-500 mt-0.5">太閤通口步行 4 分・每晚約 ¥12,000 × 6 晚 ＝ ¥72,000</p>
+                                <div class="flex gap-2 mt-2">
+                                    <a href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJUzTbUel2A2ARodUb_6g4T60" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Google Maps ↗</a>
+                                    <a href="https://richmondhotel.jp/nagoya-shinkansenguchi/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-700 border border-slate-200">官網 ↗</a>
+                                </div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                                <div class="text-xs font-black text-slate-800">2. VIA INN 名古屋站前椿町 ★4.2</div>
+                                <p class="text-[11px] text-slate-500 mt-0.5">旅遊資料實住推薦！離名站寄物櫃與新幹線口巴士站超近</p>
+                                <div class="flex gap-2 mt-2">
+                                    <a href="https://www.google.com/maps/search/?api=1&query=VIA+INN+Nagoya+Ekimae+Tsubakicho" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Google Maps ↗</a>
+                                    <a href="https://www.viainn.com/nagoya-t/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-700 border border-slate-200">官網 ↗</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 住宿 2 & 3 右欄雙亮點宿 -->
+                <div class="space-y-4">
+                    <div class="bg-white rounded-2xl border-2 border-indigo-300 bg-gradient-to-b from-indigo-50/40 to-white p-5 shadow-xs">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#162F50] text-amber-300">亮點宿 A｜1 晚（週一平日價）</span>
+                            <span class="text-xs font-bold text-indigo-900">2/22 (一) – 2/23 (二)</span>
+                        </div>
+                        <h3 class="text-base font-black text-slate-800">THE TOWER HOTEL NAGOYA ★4.8</h3>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                            世界首座國家重要文化財鐵塔內奢華飯店（全館僅 15 間房）！排在週一平日省約 NT$4,000+，帶過夜包入住最優雅（入口位在鐵塔南側，預估 ¥81,400）。
+                        </p>
+                        <div class="flex gap-2 mt-2.5">
+                            <a href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJIxPGf3RxA2AR311p9yRx41E" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Google Maps ↗</a>
+                            <a href="https://thetowerhotel.jp/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-700 border border-slate-200">官網 ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border-2 border-amber-300 bg-gradient-to-b from-amber-50/50 to-white p-5 shadow-xs">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-400 text-slate-900">🎂 亮點宿 B｜1 晚（高山溫泉生日夜）</span>
+                            <span class="text-xs font-bold text-amber-900">2/24 (三) – 2/25 (四)</span>
+                        </div>
+                        <h3 class="text-base font-black text-slate-800">Hotel and Spa Gift TAKAYAMA ★4.7</h3>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                            JR 高山站步行 5 分鐘！只背背包輕裝入住，享受頂樓天然露天溫泉賞雪＋桑拿＋免費宵夜，步行 5 分鐘即達生日晚餐「味蔵天国」（預估 ¥15,000）。
+                        </p>
+                        <div class="flex gap-2 mt-2.5">
+                            <a href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ7UA739e6AmAR8O8i-eHyEjA" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Google Maps ↗</a>
+                            <a href="https://gift-takayama.com/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-700 border border-slate-200">官網 ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 分頁 4：美食＆口袋名單比對 ==================== -->
+        <section id="panel-food" class="tab-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl border-2 border-amber-300/90 bg-gradient-to-b from-amber-50/50 via-white to-white p-5 sm:p-6 shadow-xs">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-black bg-amber-400 text-slate-900 inline-flex items-center gap-1">
+                    <i data-lucide="star" class="w-3.5 h-3.5"></i>
+                    已整合你的 Google Maps 口袋名單 ＋ 旅遊資料實測好評
+                </span>
+                <h2 class="text-lg sm:text-xl font-black text-slate-800 mt-1.5">口袋名單 × 旅遊資料激推＆避雷比對表</h2>
+                <div class="overflow-x-auto mt-4">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-amber-50/80 border-b border-amber-200 text-amber-950 font-bold">
+                                <th class="py-3 px-3.5 rounded-tl-xl whitespace-nowrap">地區 / 類別</th>
+                                <th class="py-3 px-3.5">⭐ 你的口袋名單 / 實測好評</th>
+                                <th class="py-3 px-3.5">🚫 旅遊資料點名避雷</th>
+                                <th class="py-3 px-3.5 rounded-tr-xl">排入天數與實戰建議</th>
+                            </tr>
+                        </thead>
+                        <tbody id="saved-compare-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-wrap items-center gap-2" id="food-filter-bar">
+                    <button type="button" data-action="filter-food" data-region="all" class="food-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#162F50] text-white cursor-pointer">全部美食</button>
+                    <button type="button" data-action="filter-food" data-region="saved" class="food-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 cursor-pointer">⭐ 口袋名單＆實測大推</button>
+                    <button type="button" data-action="filter-food" data-region="nagoya" class="food-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">🌸 名古屋市區</button>
+                    <button type="button" data-action="filter-food" data-region="inuyama_gifu" class="food-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">🏯 犬山・岐阜</button>
+                    <button type="button" data-action="filter-food" data-region="takayama" class="food-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">🏔️ 飛驒高山・古川</button>
+                    <button type="button" data-action="filter-food" data-region="tokoname" class="food-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">🐱 常滑・機場</button>
+                </div>
+                <div id="food-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 分頁 5：預估花費試算 ==================== -->
+        <section id="panel-budget" class="tab-panel hidden space-y-6">
+            <div class="bg-gradient-to-br from-[#0F233C] via-[#162F50] to-[#1E3F6B] text-white rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-white/15">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 mb-2">
+                            <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+                            免買 JR 周遊券省錢版｜零誤差即時對帳
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-black tracking-tight">9天8夜預估總花費（含機票、鐵塔飯店＆高山溫泉宿）</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">含台北⇄名古屋來回機票、8 晚住宿、JR 飛驒號來回（改巴士可省 ¥5,680）與 2/24 高山味蔵天国慶生</p>
+                    </div>
+                    <div class="bg-white/10 border border-white/15 rounded-xl p-2.5 flex flex-col gap-1.5 shrink-0">
+                        <div class="flex items-center justify-between gap-2 text-[11px]">
+                            <span class="text-slate-300 font-semibold">匯率 (1 JPY=)</span>
+                            <div class="flex items-center gap-1">
+                                <input id="exchange-rate-input" data-action="change-rate" type="number" step="0.001" value="0.215" class="w-14 px-1.5 py-0.5 rounded bg-white/20 text-white font-bold text-right border border-white/20 focus:outline-none">
+                                <span class="text-slate-300">TWD</span>
+                            </div>
+                        </div>
+                        <div class="flex rounded-lg bg-slate-900/40 p-1 text-xs font-bold">
+                            <button type="button" data-action="set-currency" data-currency="TWD" id="curr-btn-TWD" class="flex-1 py-1 px-2 rounded-md bg-amber-400 text-slate-900 cursor-pointer">台幣 NT$</button>
+                            <button type="button" data-action="set-currency" data-currency="JPY" id="curr-btn-JPY" class="flex-1 py-1 px-2 rounded-md text-slate-300 hover:text-white cursor-pointer">日圓 ¥</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-5" id="budget-summary-cards"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                    <div>
+                        <h3 class="text-lg font-black text-slate-800 flex items-center gap-2">
+                            <i data-lucide="pie-chart" class="w-5 h-5 text-[#162F50]"></i>
+                            五大類別詳細拆解（可即時編輯日圓或切換高山交通）
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">修改任意項目金額，上方總覽與下方每日明細會即時對帳重算</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex items-center rounded-xl bg-slate-100 p-1 text-xs font-bold border border-slate-200">
+                            <button type="button" data-action="set-takayama-mode" data-mode="jr" id="taka-btn-jr" class="px-2.5 py-1 rounded-lg bg-[#162F50] text-white cursor-pointer transition-all">🚆 JR 飛驒號</button>
+                            <button type="button" data-action="set-takayama-mode" data-mode="bus" id="taka-btn-bus" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer transition-all">🚌 高速巴士 (省¥5,680)</button>
+                        </div>
+                        <button type="button" data-action="reset-budget" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline cursor-pointer px-1">恢復預設</button>
+                    </div>
+                </div>
+                <div id="budget-category-list" class="mt-5 space-y-4"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs">
+                <div class="pb-4 border-b border-slate-100">
+                    <h3 class="text-lg font-black text-slate-800 flex items-center gap-2">
+                        <i data-lucide="calendar-range" class="w-5 h-5 text-[#162F50]"></i>
+                        Day 1 – Day 9 每日預估支出明細表
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-0.5">呈現每天當地支出與住宿分攤，加上行前預付項目後與上方五大類別總計零誤差對帳</p>
+                </div>
+                <div class="overflow-x-auto mt-4">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-200 font-bold text-slate-500 bg-slate-50">
+                                <th class="py-3 px-3.5 rounded-tl-xl whitespace-nowrap">天數 / 城市</th>
+                                <th class="py-3 px-3.5 whitespace-nowrap">當地交通</th>
+                                <th class="py-3 px-3.5 whitespace-nowrap">門票寄物</th>
+                                <th class="py-3 px-3.5 whitespace-nowrap">三餐點心</th>
+                                <th class="py-3 px-3.5 whitespace-nowrap">當晚住宿</th>
+                                <th class="py-3 px-3.5 rounded-tr-xl text-right whitespace-nowrap">當日小計</th>
+                            </tr>
+                        </thead>
+                        <tbody id="daily-budget-tbody" class="divide-y divide-slate-100"></tbody>
+                        <tfoot id="daily-budget-tfoot" class="bg-slate-50/90 font-bold border-t-2 border-slate-200"></tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 分頁 6：天氣預報、行前支付與檢查清單 ==================== -->
+        <section id="panel-checklist" class="tab-panel hidden space-y-6">
+            <!-- 日本氣象廳（JMA）＆ tenki.jp 核對天氣預報專區 -->
+            <div class="bg-white rounded-2xl border-2 border-sky-200 bg-gradient-to-b from-sky-50/60 via-white to-white p-5 sm:p-6 shadow-xs space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sky-100">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-black bg-sky-600 text-white inline-flex items-center gap-1">
+                                <i data-lucide="cloud-sun" class="w-3.5 h-3.5"></i>
+                                已核對日本氣象廳（JMA）＆ 日本氣象協會（tenki.jp）
+                            </span>
+                            <span class="text-[11px] font-bold text-slate-500">資料核對基準：2026/11/24 冬季 3 個月預報 ＋ 1991–2020 逐日平年值</span>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-black text-slate-800 mt-1.5">2027/02/20 – 02/28 行程天氣預報與即時氣象連線</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" data-action="refresh-weather" id="btn-refresh-weather" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#162F50] hover:bg-[#1E3F6B] text-white cursor-pointer transition-colors">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            更新日本即時預報
+                        </button>
+                        <a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200">
+                            氣象廳官網 ↗
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 官方 3 個月預報重點 -->
+                <div class="bg-amber-50/75 border border-amber-200 rounded-xl p-3.5 text-xs sm:text-sm text-amber-950 leading-relaxed">
+                    <strong class="text-amber-900">📢 日本氣象廳（JMA）2026–2027 冬季 3 個月預報（12–2 月）：</strong>
+                    東海地方（名古屋・犬山・岐阜・常滑）整體氣溫<strong>「偏高機率 60%（暖冬傾向）」</strong>，但 2 月下旬寒流南下時早晚仍會降至 2°C 左右且吹伊吹山強風；飛驒高山與飛驒古川整體降雪量為「平年～偏少傾向」，但 2/24–25 仍屬積雪期（平年積雪約 <strong>17–18 cm</strong>、清晨 <strong>-4°C</strong>），防滑雪靴與發熱褲不可少！
+                    <span class="block text-[11px] text-amber-800 mt-1">※ 準確逐日預報將於出發前 14 天（2027/02/06 起）開放，屆時點下方各城市 tenki.jp 或本區即時連線即可看當日降水機率。</span>
+                </div>
+
+                <!-- 即時連線氣象實況（串接 Open-Meteo JMA 日本氣象廳數值模式） -->
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <h3 class="text-sm font-black text-slate-800 flex items-center gap-1.5">
+                            <span>📡 日本 4 大樞紐即時天氣（JMA 氣象模式連線）</span>
+                        </h3>
+                        <span id="weather-live-status" class="text-[11px] font-bold text-slate-500">正在連線日本氣象廳數值模式...</span>
+                    </div>
+                    <div id="weather-live-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                </div>
+
+                <!-- Day 1–9 逐日氣象廳平年預報表 -->
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <h3 class="text-sm font-black text-slate-800">🗓️ Day 1 – Day 9 逐日氣溫預估（JMA 2/20–2/28 平年值）＆ tenki.jp 兩週預報直連</h3>
+                    </div>
+                    <div id="weather-daily-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+                </div>
+            </div>
+
+            <!-- 三星手機支付攻略 -->
+            <div class="bg-white rounded-2xl border-2 border-indigo-200 bg-gradient-to-b from-indigo-50/50 via-white to-white p-5 sm:p-6 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-indigo-100">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-md text-xs font-black bg-indigo-600 text-white inline-flex items-center gap-1">
+                            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                            三星手機（台灣版 Android）專屬實戰攻略
+                        </span>
+                        <h2 class="text-lg sm:text-xl font-black text-slate-800 mt-1.5">日本支付 4 大注意事項（行前必看・不卡關！）</h2>
+                    </div>
+                    <span class="text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-1 rounded-xl">⚠️ 無日本 FeliCa 晶片</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-4 text-xs sm:text-sm leading-relaxed">
+                    <div class="bg-rose-50/60 border border-rose-200/80 rounded-xl p-4">
+                        <div class="font-black text-rose-900 mb-1.5">1. 🚫 無法綁定手機 Suica / ICOCA → 改用實體 IC 卡</div>
+                        <p class="text-slate-700">台灣三星手機沒有日本 FeliCa 晶片，請帶既有的<strong>實體 Suica / ICOCA</strong>，或 Day 1 在中部機場名鐵站用現金買實體 <strong>manaca</strong>（¥2,000 含 ¥500 押金），名古屋地鐵、JR 新快速與名鐵常滑線全都通。</p>
+                    </div>
+                    <div class="bg-sky-50/60 border border-sky-200/80 rounded-xl p-4">
+                        <div class="font-black text-sky-900 mb-1.5">2. 💳 Samsung / Google Wallet 結帳話術</div>
+                        <p class="text-slate-700">用手機感應刷卡時請直接說 <strong>「Credit Card Touch（タッチ決済）」</strong>，不要說 Samsung Pay（避免店員誤按日本限定 iD/QUICPay 導致失敗）。</p>
+                    </div>
+                    <div class="bg-emerald-50/60 border border-emerald-200/80 rounded-xl p-4">
+                        <div class="font-black text-emerald-900 mb-1.5">3. 📲 台灣行動支付掃 PayPay（小店神招）</div>
+                        <p class="text-slate-700">出發前先開通並實名認證 <strong>全支付、街口支付或玉山 Wallet</strong>，在高山老街、岐阜川原町與大須商店街看到「PayPay」立牌直接掃碼，免 1.5% 海外手續費！</p>
+                    </div>
+                    <div class="bg-amber-50/60 border border-amber-200/80 rounded-xl p-4">
+                        <div class="font-black text-amber-900 mb-1.5">4. 💴 雙實體卡 ＋ 日幣現金 ¥30,000–40,000</div>
+                        <p class="text-slate-700">帶 <strong>2 張實體信用卡（Visa ＋ JCB）</strong> 應對舊機台，以及適量現金應付：買／加值實體 IC 卡、名古屋城門票（Cash Only）、宮川朝市與高山攤販、神社御守與車站寄物櫃。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 氣候與 3C 評估卡 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-100 text-sky-800">濃尾平原｜晴冷有風</span>
+                        <span class="text-sm font-black text-slate-700">2°C – 11°C</span>
+                    </div>
+                    <h3 class="text-base font-black text-slate-800">名古屋・犬山・岐阜・常滑</h3>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">白天晴朗乾爽但金華山與常滑靠海風勢較強；室內與地鐵暖氣足，採<strong>洋蔥式穿法</strong>最舒適。</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-800">飛驒雪國｜積雪零下</span>
+                        <span class="text-sm font-black text-slate-700">-4°C – 4°C</span>
+                    </div>
+                    <h3 class="text-base font-black text-slate-800">Day 5–6 飛驒高山＆飛驒古川（2天1夜）</h3>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">只背 2 天 1 夜背包上山（大行李放名古屋站），必穿<strong>防水防滑雪靴、發熱褲、毛帽、圍巾與保暖手套</strong>！</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-amber-200/90 bg-amber-50/40 p-5 shadow-xs">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-200 text-amber-950">📷 雪季 3C ＆ 飛安提醒</span>
+                        <span class="text-xs font-black text-amber-900">必讀</span>
+                    </div>
+                    <h3 class="text-base font-black text-slate-800">相機電池防低溫掉電</h3>
+                    <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">Day 5–6 高山低溫掉電加倍，備用電池放<strong>貼身口袋保暖</strong>；<strong>相機電池與行動電源一律須手提登機、嚴禁托運</strong>。</p>
+                </div>
+            </div>
+
+            <!-- 互動式 4 大分類檢查清單 -->
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <h3 class="text-lg font-black text-slate-800">行前預約・9 天衣物評估・相機 3C 完整檢查清單</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">點擊打勾自動儲存於瀏覽器中（支援 Google Sites 沙盒防呆）</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="pack-progress" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">已完成 0 / 33 項</span>
+                        <button type="button" data-action="reset-checklist" class="text-xs font-semibold text-slate-400 hover:text-slate-600 underline cursor-pointer">重設勾選</button>
+                    </div>
+                </div>
+                <div id="checklist-grid" class="space-y-6 mt-5"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 景點歷史典故互動彈窗 ==================== -->
+        <div id="history-modal" data-action="close-modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+            <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200">
+                <div class="bg-gradient-to-r from-[#0F233C] to-[#1E3F6B] px-6 py-5 text-white flex items-start justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs font-bold text-amber-300 mb-1">
+                            <i data-lucide="scroll-text" class="w-4 h-4"></i>
+                            <span id="history-modal-era">歷史時代背景</span>
+                        </div>
+                        <h3 id="history-modal-title" class="text-xl font-black tracking-tight">景點名稱</h3>
+                    </div>
+                    <button type="button" data-action="close-modal" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer" aria-label="關閉">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+                    <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-4">
+                        <div class="text-xs font-black text-amber-900 mb-1">✨ 必看亮點與看門道</div>
+                        <p id="history-modal-highlight" class="text-xs sm:text-sm font-semibold text-amber-950 leading-relaxed"></p>
+                    </div>
+                    <div>
+                        <div class="text-xs font-black text-slate-400 uppercase tracking-wider mb-1.5">歷史沿革與文化典故</div>
+                        <p id="history-modal-story" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <span id="history-modal-location" class="text-xs font-semibold text-slate-500">地點資訊</span>
+                        <a id="history-modal-map" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200">
+                            在 Google 地圖查看 ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-slate-200/80 bg-white mt-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>網頁-名古屋進出｜2027/02/20 – 02/28 名古屋・犬山・岐阜・飛驒高山2天1夜・常滑 專屬企劃（<strong class="text-slate-700">版本 V7.9</strong>）</span>
+            <span>雙層模組穩定架構・支援直接複製貼上至 Google Sites 內嵌使用 ❄️</span>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         [層級 1：純資料層 DATA LAYER]
+         ========================================================================= -->
+    <script id="app-data">
+        window.TRIP_DATA = {
+            VERSION: "V7.9",
+            // 0. 日本氣象廳（JMA）＆ tenki.jp 核對天氣預報資料
+            WEATHER: {
+                CITIES: [
+                    { id: "nagoya", name: "名古屋市區", sub: "D1–2, D7–8", lat: 35.1815, lon: 136.9066, normal: "2°C ~ 12°C", tenkiUrl: "https://tenki.jp/forecast/5/26/5110/23106/10days.html" },
+                    { id: "gifu", name: "岐阜・犬山", sub: "D3–4", lat: 35.4233, lon: 136.7607, normal: "2°C ~ 11.6°C", tenkiUrl: "https://tenki.jp/forecast/5/24/5210/21201/10days.html" },
+                    { id: "takayama", name: "飛驒高山・古川", sub: "D5–6 雪國", lat: 36.1461, lon: 137.2522, normal: "-4°C ~ 6.4°C", tenkiUrl: "https://tenki.jp/forecast/5/24/5220/21203/10days.html" },
+                    { id: "tokoname", name: "常滑・中部機場", sub: "D9 返台", lat: 34.8892, lon: 136.8350, normal: "3°C ~ 12.4°C", tenkiUrl: "https://tenki.jp/forecast/5/26/5110/23216/10days.html" }
+                ],
+                DAILY: {
+                    1: { icon: "🌤️", city: "名古屋", min: 1.8, max: 11.2, note: "傍晚抵達氣溫略降，帶防風外套", tenkiUrl: "https://tenki.jp/forecast/5/26/5110/23106/10days.html" },
+                    2: { icon: "☀️", city: "名古屋", min: 1.9, max: 11.3, note: "日照 6.4h 晴冷乾燥，洋蔥式穿法", tenkiUrl: "https://tenki.jp/forecast/5/26/5110/23106/10days.html" },
+                    3: { icon: "🌤️", city: "犬山・榮", min: 2.1, max: 11.5, note: "木曾川畔與天守頂樓風大，加圍巾", tenkiUrl: "https://tenki.jp/forecast/5/26/5110/23215/10days.html" },
+                    4: { icon: "🌤️", city: "岐阜・大須", min: 2.2, max: 11.6, note: "晴天率 57%，金華山山頂風勢強", tenkiUrl: "https://tenki.jp/forecast/5/24/5210/21201/10days.html" },
+                    5: { icon: "❄️", city: "飛驒高山", min: -4.0, max: 6.2, note: "JMA 平年積雪 18cm！必穿雪靴＋發熱褲", isSnow: true, tenkiUrl: "https://tenki.jp/forecast/5/24/5220/21203/10days.html" },
+                    6: { icon: "🌨️", city: "飛驒古川→名站", min: -3.8, max: 6.4, note: "早市 -4°C 積雪 17cm → 晚回名站升溫至 12°C", isSnow: true, tenkiUrl: "https://tenki.jp/forecast/5/24/5220/21217/10days.html" },
+                    7: { icon: "☀️", city: "名古屋", min: 2.7, max: 12.1, note: "室內場館暖氣足，內層穿透氣發熱衣", tenkiUrl: "https://tenki.jp/forecast/5/26/5110/23106/10days.html" },
+                    8: { icon: "🌤️", city: "名古屋", min: 2.8, max: 12.3, note: "白鳥庭園與覺王山散步體感舒適", tenkiUrl: "https://tenki.jp/forecast/5/26/5110/23106/10days.html" },
+                    9: { icon: "🌤️", city: "常滑・機場", min: 2.9, max: 12.4, note: "知多半島靠海風大，外套防風最關鍵", tenkiUrl: "https://tenki.jp/forecast/5/26/5110/23216/10days.html" }
+                }
+            },
+            // 1. 純景點精準 GPS 座標（100% 鎖定日本座標，絕不跳回台灣定位）
+            GEO: {
+                nagoyaSta: "35.1709,136.8815",
+                esca: "35.1710,136.8797",
+                horaikenJingu: "35.1252,136.9094",
+                atsutaJingu: "35.1274,136.9087",
+                nagoyaCastle: "35.1848,136.8997",
+                inuyamaCastle: "35.3884,136.9392",
+                sankoInari: "35.3867,136.9390",
+                towerHotel: "35.1723,136.9083",
+                chunichiBldg: "35.1686,136.9088",
+                yamamotoya: "35.1659,136.9046",
+                kinkazanRopeway: "35.4328,136.7745",
+                gifuDaibutsu: "35.4326,136.7720",
+                izumiya: "35.4358,136.7723",
+                shishimaru: "35.1729,136.8791",
+                takayamaJinya: "36.1397,137.2576",
+                sanmachi: "36.1419,137.2602",
+                ajikura: "36.1405,137.2530",
+                miyagawa: "36.1449,137.2587",
+                setoCanal: "36.2379,137.1869",
+                konparu: "35.1706,136.8837",
+                shirotoriGarden: "35.1258,136.9012",
+                osuKannon: "35.1597,136.8996",
+                miwaShrine: "35.1604,136.9062",
+                kurobutaya: "35.1669,136.9056",
+                toyotaMuseum: "35.1825,136.8763",
+                noritake: "35.1803,136.8819",
+                tokugawaArt: "35.1838,136.9333",
+                futabakan: "35.1821,136.9154",
+                harbsSakae: "35.1706,136.9096",
+                unafuji: "35.1695,136.8884",
+                kissaMorning: "35.1687,136.8780",
+                nittaiji: "35.1689,136.9565",
+                yokiso: "35.1695,136.9522",
+                scienceMuseum: "35.1652,136.8997",
+                maruya: "35.1707,136.8824",
+                tokonameWalk: "34.8920,136.8404",
+                tokonyan: "34.8913,136.8398",
+                flightOfDreams: "34.8594,136.8124"
+            },
+
+            // 2. 15 組景點歷史典故資料庫
+            HISTORY: {
+                atsuta_jingu: {
+                    title: "熱田神宮（三神器・草薙神劍鎮座）",
+                    era: "古墳時代｜西元 113 年創建",
+                    location: "愛知縣名古屋市熱田區神宮1-1-1",
+                    mapUrl: "https://maps.google.com/?cid=12291755161046017723",
+                    highlight: "日本三大神宮之一，奉祀三神器「草薙神劍」；織田信長出征桶狹間之戰前曾在此祈願並大勝，戰後捐贈著名的「信長塀」。社務所還有特色「旅行安全御守」！",
+                    story: "相傳日本武尊東征歸來後將草薙神劍留在此地由宮簀媛命建社奉祀。境內樹齡逾千年的大楠神木與清幽森林參道，是名古屋最具靈氣的能量聖地。"
+                },
+                nagoya_castle: {
+                    title: "名古屋城 ＆ 本丸御殿（尾張德川家）",
+                    era: "江戶時代初期｜1610 年德川家康築城",
+                    location: "愛知縣名古屋市中區本丸1-1",
+                    mapUrl: "https://maps.google.com/?cid=13390302821165147767",
+                    highlight: "天守閣屋頂的一對「金鯱」是名古屋象徵；本丸御殿依當年未燒毀的精確設計圖，耗資 150 億日圓以傳統木造復原金碧輝煌的狩野派障壁畫。",
+                    story: "關原之戰後德川家康下令天下普請修築名古屋城，交由第九子德川義直任初代尾張藩主。雖然天守閣目前不開放登閣，但走進本丸御殿猶如置身江戶將軍行宮，非常震撼。"
+                },
+                inuyama_castle: {
+                    title: "國寶犬山城（現存最古老木造天守）",
+                    era: "室町時代｜1537 年織田信康築城",
+                    location: "愛知縣犬山市犬山北古券65-2",
+                    mapUrl: "https://maps.google.com/?cid=2907911676265494069",
+                    highlight: "日本現存 12 座木造天守之一，更是直到 2004 年前皆由私人家族（成瀨家）世代持有的國寶名城！頂樓迴廊可 360° 俯瞰木曾川與濃尾平原。",
+                    story: "由織田信長叔父織田信康建造，俯瞰木曾川懸崖地勢險要。內部木造樓梯極為陡峭且須脫鞋，建議穿著好穿脫的保暖厚襪。"
+                },
+                sanko_inari: {
+                    title: "三光稻荷神社（倍增洗錢池與千本鳥居）",
+                    era: "戰國時代｜犬山城主守護神",
+                    location: "愛知縣犬山市犬山北古券41-1",
+                    mapUrl: "https://www.google.com/maps/search/?api=1&query=Sanko+Inari+Shrine+Inuyama",
+                    highlight: "相傳以境內「錢洗池」神水清洗紙鈔或硬幣可讓財富加倍奉還；山麓朱紅色千本鳥居與粉紅愛心繪馬也是必拍亮點。",
+                    story: "自戰國時代起即作為犬山城主織田信康與江戶時代成瀨家的守護神，參拜完犬山城下山順道洗錢祈福是最經典的城下町儀式。"
+                },
+                gifu_kinkazan: {
+                    title: "金華山纜車 ＆ 岐阜城（天下布武起點）",
+                    era: "戰國時代｜1567 年織田信長改名「岐阜」",
+                    location: "岐阜縣岐阜市千畳敷下257",
+                    mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ9V26c2OpA2AR28ZYNDG8KLY",
+                    highlight: "金華山纜車於 2027/02/17 剛保養重開！4 分鐘登頂即可在 270° 展望台俯瞰長良川、濃尾平原與遠方名古屋車站雙塔（提醒：岐阜城天守閣整修至 2027/10 不開）。",
+                    story: "1567 年織田信長攻克稻葉山城後取周文王岐山典故更名為「岐阜」，並在此宣告「天下布武」。山頂亦可順遊松鼠村與蓋百大名城章。"
+                },
+                gifu_daibutsu: {
+                    title: "正法寺（岐阜大佛）＆ 川原町古街",
+                    era: "江戶時代｜1832 年開光・長良川河港古街",
+                    location: "岐阜縣岐阜市大佛町8 / 玉井町",
+                    mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJSwQZV2GpA2AR2JgKa_wQTWU",
+                    highlight: "日本最大「乾漆佛像」（高 13.7 公尺），以銀杏木為骨、竹編和紙塗漆貼金箔打造；散步 5 分鐘即達紅格子木造「川原町古街」。",
+                    story: "與奈良、鎌倉大佛並稱日本三大佛，神情慈祥莊嚴。一旁的川原町昔日因長良川水運與鵜飼漁業而繁盛，古民家餐廳「川原町泉屋」的香魚料理極富盛名。"
+                },
+                takayama_sanmachi: {
+                    title: "高山陣屋 ＆ 飛驒高山古街（上三之町）",
+                    era: "江戶時代｜1692 年幕府直轄天領代官所 × 飛驒小京都",
+                    location: "岐阜縣高山市八軒町1-5 / 上三之町",
+                    mapUrl: "https://www.google.com/maps/search/?api=1&query=Takayama+Jinya",
+                    highlight: "高山陣屋為日本唯一現存主要建築群的江戶幕府代官所；一旁的上三之町古街保留深色木格柵與百年酒造「杉玉」，更是品嚐頂級飛驒牛握壽司與蓋飯的美食天堂！",
+                    story: "因飛驒盛產優質木材與礦產，德川幕府將其收為直轄天領並設高山陣屋。入夜後入住溫泉飯店泡湯賞雪，比一日遊多了一份靜謐雪國情調。"
+                },
+                hida_furukawa: {
+                    title: "飛驒古川・瀨戶川白壁土藏街（《你的名字》聖地）",
+                    era: "安土桃山至江戶時代｜距高山站僅 15 分鐘車程",
+                    location: "岐阜縣飛驒市古川町壱之町",
+                    mapUrl: "https://www.google.com/maps/search/?api=1&query=Seto+Canal+Hida+Furukawa",
+                    highlight: "比起高山更加清幽雅致的雪國水鄉，也是新海誠動畫《你的名字》男主角瀧尋找三葉的關鍵取景地（車站跨線橋、氣多若宮神社與白壁土藏街）！",
+                    story: "1589 年金森可重修築增島城並開鑿瀨戶川作為農業與防火水道。沿河整齊排列的白色土藏倉庫在白雪映襯下宛如水墨畫，非常適合 Day 6 上午慢步探索。"
+                },
+                shirotori_garden: {
+                    title: "白鳥庭園（名古屋最大池泉迴遊式庭園）",
+                    era: "平成 3 年（1991 年）開園｜門票 ¥300",
+                    location: "愛知縣名古屋市熱田區熱田西町2-5",
+                    mapUrl: "https://www.google.com/maps/search/?api=1&query=Shirotori+Garden+Nagoya",
+                    highlight: "以中部地形為藍本——築山象徵御嶽山、水流象徵木曾川、池塘象徵伊勢灣！冬季還能欣賞雅致的雪吊松樹與本格茶室「清羽亭」。",
+                    story: "佔地 3.7 公頃，是名古屋市內規模最大的日式庭園。相較於熱門觀光區人潮較少，白天散步賞景與品茶格外清幽（提醒：週一公休，排週四最適合）。"
+                },
+                osu_miwa: {
+                    title: "大須觀音・商店街 ＆ 福兔結緣「三輪神社」",
+                    era: "1612 年德川家康遷建大須觀音 × 1570 年創建三輪神社",
+                    location: "愛知縣名古屋市中區大須",
+                    mapUrl: "https://maps.google.com/?cid=2881118202202290152",
+                    highlight: "大須觀音為日本三大觀音之一，一旁商店街藏有「水曜日的愛麗絲」與日本唯一懸吊四向 UFO 紅綠燈；步行 5 分鐘的「三輪神社」滿是可愛兔子繪馬與能帶來好運的「福兔雕像」！",
+                    story: "大須原為德川家康築名古屋城時遷建的門前町，如今融合百年老舖、次文化與異國美食；三輪神社則因神使為白兔而成為超人氣結緣神社，蕾絲御守極具質感。"
+                },
+                toyota_noritake: {
+                    title: "TOYOTA 產業技術紀念館 ＆ 紅磚「則武之森」",
+                    era: "明治 44 年（1911 年）紅磚紡織廠 × 百年骨瓷發源地",
+                    location: "愛知縣名古屋市西區則武新町（⭐口袋名單）",
+                    mapUrl: "https://maps.google.com/?cid=10019175359985003681",
+                    highlight: "完整保存豐田佐吉創立自動織機的紅磚工廠，現場有導覽員操作百年織布機與現代汽車工業演進；步行 5 分鐘即達瓷器名牌 Noritake 紅磚園區「則武之森」。",
+                    story: "這兩處皆在你的 Google Maps 口袋名單中，相距僅 5 分鐘步行路程。冬季安排室內參觀溫暖不吹冷風，極具知識性與美感（週一公休，已安排週五）。"
+                },
+                futabakan: {
+                    title: "文化之道二葉館（百年彩繪玻璃和洋豪邸）",
+                    era: "大正 9 年（1920 年）落成｜國家登錄有形文化財",
+                    location: "愛知縣名古屋市東區橦木町3-23",
+                    mapUrl: "https://www.google.com/maps/search/?api=1&query=Cultural+Path+Futaba+Museum+Nagoya",
+                    highlight: "日本首位女演員「川上貞奴」與電力王「福澤桃介」曾同居的浪漫洋館！玄關壯觀的螺旋木梯、百年彩繪玻璃（初夏＆龍田川楓葉）與百年前配電盤超好拍，門票僅 ¥200！",
+                    story: "融合西洋紅瓦洋房與日式和室客廳的大正浪漫代表作，因知名度較低而人潮稀少，非常適合喜愛建築美學與攝影的獨旅旅人（週一公休）。"
+                },
+                tokugawa_art: {
+                    title: "德川美術館 ＆ 德川園（尾張德川家百年典藏）",
+                    era: "江戶時代大名庭園 × 1935 年開館（⭐口袋名單）",
+                    location: "愛知縣名古屋市東區德川町1017",
+                    mapUrl: "https://maps.google.com/?cid=1790171849965201053",
+                    highlight: "珍藏德川家康遺愛寶物、大名甲冑刀劍、茶道具與國寶《源氏物語繪卷》等上萬件真品；一旁的「德川園」為典雅池泉迴遊庭園，2 月下旬正值梅花綻放期！",
+                    story: "尾張德川家作為德川御三家之首，將世代流傳的武家文化珍品完整留存下來，與名古屋城本丸御殿前後呼應（週一公休，已安排週五）。"
+                },
+                kakuozan_yokiso: {
+                    title: "覺王山日泰寺 ＆ 大正迎賓豪邸「揚輝莊」",
+                    era: "1904 年日泰寺創建 × 1918 年松坂屋初代社長打造揚輝莊",
+                    location: "愛知縣名古屋市千種區法王町",
+                    mapUrl: "https://www.google.com/maps/search/?api=1&query=Yokiso+Villa+Nagoya",
+                    highlight: "日泰寺為全日本唯一不屬特定宗派、供奉泰國贈予真身佛舍利的古剎；步行 5 分鐘的「揚輝莊（聽松閣）」擁有印度風壁畫、地下宴會廳與昭和迎賓雅致建築。",
+                    story: "覺王山參道充滿文青咖啡館與手作甜點小店，比起榮與名站更貼近名古屋在地優雅生活感，非常適合旅程後段放慢步調細細品味。"
+                },
+                tokoname_walk: {
+                    title: "常滑陶瓷散步道（招財貓故鄉・日本六古窯）",
+                    era: "平安時代末期開窯｜距中部國際機場僅 2 站（5 分鐘）",
+                    location: "愛知縣常滑市榮町",
+                    mapUrl: "https://www.google.com/maps/search/?api=1&query=Tokoname+Pottery+Footpath",
+                    highlight: "全日本製招財貓產量第一！必拍寬 6.3 公尺的巨無霸「見守貓（とこにゃん）」、39 隻陶藝家招財貓牆、燒窯土管堆砌的「土管坂」、紅磚煙囪與必喝「常滑牛乳」！",
+                    story: "常滑燒名列日本六大古窯之一，富含鐵質的紅土成就了朱泥茶壺與無數陶瓷工藝。離中部國際機場僅 5 分鐘車程，是離境前最完美、最不趕時間的壓軸小鎮！"
+                }
+            },
+
+            // 3. 9天8夜每日行程（100% 避開所有週一休館與蓬萊軒公休）
+            ITINERARY: [
+                {
+                    day: 1, date: "2/20 (六)", city: "名古屋站", tag: "傍晚抵達", isSpecial: false,
+                    title: "18:00 抵達名古屋站（西檢票口電梯）・買飛驒號車票・吉田きし麵晚餐",
+                    transport: "名鐵特急 μ-SKY（¥1,430｜機場 → 名古屋站 28 分鐘）",
+                    route: { origin: "nagoyaSta", dest: "esca", waypoints: [], mode: "walking" },
+                    summary: "傍晚約 18:00 抵達名鐵名古屋站，不排白天景點！機場先備妥實體 manaca（若無 Suica/ICOCA）→ 抵名鐵名古屋站務必走「西檢票口」搭電梯 → 至 JR 窗口買好 Day 5–6 特急飛驒號指定席（若改搭高速巴士則免買）→ 入住後直接在地下街吃口袋名單「吉田きし麵」。",
+                    food: "吉田きし麵 ESCA店（⭐口袋名單｜備案：驛釜棊子麵）",
+                    hotel: "名古屋車站周邊商務飯店（第 1 晚）",
+                    tip: "旅遊資料超實用提醒：名鐵名古屋站進出務必走「西檢票口」才有電梯，拖大行李超省力！若班機延誤較晚抵達，站內中央通的口袋名單「驛釜棊子麵」營業至 22:00。",
+                    timeline: [
+                        { time: "18:00", step: "抵達名鐵名古屋站（走「西檢票口」電梯）→ 買妥 Day 5–6 飛驒號指定席", detail: "下機後先在機場名鐵站用現金買實體 manaca（若已有實體 Suica/ICOCA 免買），搭 μ-SKY 28 分鐘抵名鐵名古屋站。從西檢票口搭電梯出站後，順路至 JR 窗口買好 Day 5–6 特急飛驒號指定席（若改搭高速巴士省一半則免買）。", spots: [] },
+                        { time: "18:45", step: "入住名古屋站商務飯店（里士滿新幹線口 或 VIA INN 椿町）", detail: "步行 2–4 分鐘抵達新幹線口飯店辦理 Check-in 卸下行李，稍作整頓。", spots: [] },
+                        {
+                            time: "19:15", step: "名古屋站地下街晚餐：百年寬扁烏龍麵（⭐口袋名單）", detail: "就在飯店旁的 ESCA 地下街品嚐「吉田きし麵」，湯頭清甜、暖胃零負擔，早點休息養精蓄銳！", spots: [],
+                            mealRec: {
+                                type: "晚餐推薦", isUserSaved: true, shop: "名古屋寬烏龍 吉田きし麵（ESCA 地下街）",
+                                soloTip: "設有單人吧台席（營業約至 20:30–21:00）；晚到備案為營業至 22:00 的站內「驛釜棊子麵」。",
+                                mapUrl: "https://maps.google.com/?cid=14187842472273545575",
+                                tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E3%81%8D%E3%81%97%E3%82%81%E3%82%93+%E3%82%88%E3%81%97%E3%81%A0+%E3%82%A8%E3%82%B9%E3%82%AB"
+                            }
+                        }
+                    ]
+                },
+                {
+                    day: 2, date: "2/21 (日)", city: "熱田・名城", tag: "景點首日・避公休", isSpecial: false,
+                    title: "熱田神宮祈福・蓬萊軒始祖鰻魚飯（加點玉子燒）・名古屋城本丸御殿",
+                    transport: "名古屋地鐵「週末環保一日券（¥620）」＋ 名城線直達",
+                    route: { origin: "horaikenJingu", dest: "esca", waypoints: ["atsutaJingu", "nagoyaCastle"] },
+                    summary: "早上於地鐵售票機買「週末環保一日券（¥620）」→ 10:15 先至「熱田蓬萊軒 神宮店」登記 11:30 第一輪候位 → 參拜熱田神宮（信長塀、旅行安全御守）→ 11:30 大啖百年始祖鰻魚飯三吃＋鰻魚玉子燒！午後搭名城線直達「名古屋城＆本丸御殿」（環保券折抵門票 ¥100），晚上吃矢場豬排。",
+                    food: "熱田蓬萊軒 神宮店（＋鰻魚玉子燒）、矢場豬排 ESCA店（⭐口袋名單）",
+                    hotel: "名古屋車站周邊商務飯店（第 2 晚）",
+                    tip: "2/22（第 4 週一）蓬萊軒神宮店公休，排 2/21 週日完美避雷！且名古屋城門票為 Cash Only，出示週末環保一日券可現折 ¥100（¥500→¥400）。",
+                    timeline: [
+                        { time: "10:15", step: "先至「熱田蓬萊軒 神宮店」現場登記候位 → 參拜「熱田神宮」", detail: "先領取 11:30 第一輪號碼牌，再從容走進森林參道參拜草薙神劍鎮座地、千年大楠與信長塀，社務所還有特色「旅行安全御守」。", spots: [{ key: "atsuta_jingu", label: "熱田神宮" }] },
+                        {
+                            time: "11:30", step: "午餐：百年始祖「熱田蓬萊軒 神宮店」鰻魚飯三吃＋鰻魚玉子燒", detail: "備長炭現烤焦香鰻魚體驗三吃，強烈推薦加點旅遊資料激推的鹹甜「鰻魚玉子燒」！", spots: [],
+                            mealRec: {
+                                type: "午餐推薦", isUserSaved: true, shop: "熱田蓬萊軒 神宮店（★4.4・熱田神宮南門旁）",
+                                soloTip: "週日正常營業（11:30–14:30），單人入座安排彈性快，先登記再去參拜完全不浪費時間。",
+                                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJAQBwxBh6A2ARcxKia4ZEwwI",
+                                tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E3%81%82%E3%81%A4%E3%81%9F%E8%93%AC%E8%8E%B1%E8%BB%92+%E7%A5%9E%E5%AE%AE%E5%BA%97"
+                            }
+                        },
+                        { time: "13:30", step: "搭地鐵名城線免轉車直達 → 「名古屋城 ＆ 本丸御殿」", detail: "出示週末環保一日券享門票 ¥400 優惠（限現金購票），近距離欣賞金碧輝煌的復原江戶本丸御殿狩野派障壁畫（最後入場 16:00）。", spots: [{ key: "nagoya_castle", label: "名古屋城＆本丸御殿" }] },
+                        {
+                            time: "18:00", step: "名古屋站地下街晚餐：八丁味噌豬排（⭐口袋名單）", detail: "返回名古屋站品嚐你 Google Maps 收藏的「矢場豬排 ESCA店」，熱鐵板淋上甘甜赤味噌醬香氣十足。", spots: [],
+                            mealRec: {
+                                type: "晚餐推薦", isUserSaved: true, shop: "矢場豬排 ESCA店（名古屋站地下街）",
+                                soloTip: "長型單人吧台席友善，就在新幹線口地下街內，回飯店超順路。",
+                                mapUrl: "https://maps.google.com/?cid=4574490854362297709",
+                                tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E7%9F%A2%E5%A0%B4%E3%81%A8%E3%82%93+%E3%82%A8%E3%82%B9%E3%82%AB%E5%BA%97"
+                            }
+                        }
+                    ]
+                },
+                {
+                    day: 3, date: "2/22 (一)", city: "犬山・榮", tag: "鐵塔奢華宿", isSpecial: false,
+                    title: "國寶犬山城登木造天守・三光稻荷・平日價入住鐵塔飯店＆中日大樓觀景台",
+                    transport: "名鐵「犬山城下町套票（¥1,950）」＋ 榮地鐵來回（實體 IC 卡 ¥420）",
+                    route: { origin: "inuyamaCastle", dest: "yamamotoya", waypoints: ["sankoInari", "towerHotel", "chunichiBldg"] },
+                    summary: "早上退房將大行李箱寄放名古屋站（或原飯店），帶過夜包搭名鐵登現存最古老木造天守「國寶犬山城」、三光稻荷神社洗錢祈福＆吃犬山牛太郎 → 傍晚以週一平日價入住「THE TOWER HOTEL NAGOYA」（可順訪對面中日大樓 7F 免費觀景台拍鐵塔夜景）→ 晚餐吃山本屋總本家！",
+                    food: "犬山牛太郎（飛驒牛握壽司）、山本屋總本家（⭐口袋名單）",
+                    hotel: "THE TOWER HOTEL NAGOYA（第 3 晚｜週一平日價省約 NT$4,000+）",
+                    tip: "犬山城下町套票（¥1,950）含來回車票＋犬山城門票 ¥1,000＋3 間美食折價券；鐵塔飯店專屬入口在鐵塔南側，對面中日大樓 7F 觀景台免費開放至 23:00！",
+                    timeline: [
+                        { time: "08:45", step: "退房將大行李箱寄放名古屋站（或原飯店）→ 輕裝搭名鐵赴犬山", detail: "於名鐵名古屋站人工窗口買「犬山城下町套票（¥1,950）」，搭名鐵犬山線約 30 分鐘抵達犬山遊園站。", spots: [] },
+                        { time: "09:30", step: "登現存最古老木造天守「國寶犬山城」", detail: "沿木曾川散步登城，從頂樓木造迴廊 360° 俯瞰濃尾平原（室內樓梯陡峭須脫鞋，建議穿厚襪）。", spots: [{ key: "inuyama_castle", label: "國寶犬山城" }] },
+                        {
+                            time: "11:30", step: "三光稻荷神社洗錢祈福 ＆ 犬山城下町午餐散步", detail: "穿過朱紅千本鳥居在錢洗池洗紙鈔祈福，並於本町通大啖「犬山牛太郎」現炙飛驒牛握壽司。", spots: [{ key: "sanko_inari", label: "三光稻荷神社" }],
+                            mealRec: {
+                                type: "午餐推薦", shop: "犬山牛太郎（犬山城下町本町通）",
+                                soloTip: "兩貫現炙飛驒牛握壽司配脆仙貝邊走邊吃零負擔，還能留胃吃醬油烤團子。",
+                                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJCb4HLYoOA2ARi3jX6CK2ipo",
+                                tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E7%8A%AC%E5%B1%B1%E7%89%9B%E5%A4%AA%E9%83%8E"
+                            }
+                        },
+                        { time: "16:30", step: "入住「THE TOWER HOTEL NAGOYA」＆ 順遊中日大樓 7F 免費觀景台", detail: "享受國家重要文化財鐵塔內的 15 間限定藝術客房，並可步行至對面「中日大樓 7F 免費觀景台（開放至 23:00）」拍整座鐵塔與綠洲 21 夜景！", spots: [] },
+                        {
+                            time: "18:30", step: "榮商圈晚餐：百年老舖味噌鍋燒烏龍麵（⭐口袋名單）", detail: "從鐵塔飯店散步約 8 分鐘至「山本屋總本家 本家」，享受一人一陶鍋滾燙八丁味噌烏龍。", spots: [],
+                            mealRec: {
+                                type: "晚餐推薦", isUserSaved: true, shop: "味噌鍋燒烏龍 山本屋總本家（本家・榮）",
+                                soloTip: "一人一鍋陶鍋現煮，濃郁八丁味噌配硬派彈牙生麵，冬季吃超暖身。",
+                                mapUrl: "https://maps.google.com/?cid=15861995165375423154",
+                                tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E5%B1%B1%E6%9C%AC%E5%B1%8B%E7%B7%8F%E6%9C%AC%E5%AE%B6+%E6%9C%AC%E5%AE%B6"
+                            }
+                        }
+                    ]
+                },
+                {
+                    day: 4, date: "2/23 (二・假日)", city: "岐阜・大須", tag: "輕裝半日＋大須", isSpecial: false,
+                    title: "岐阜金華山纜車・岐阜大佛・川原町 → 返名古屋逛大須＆三輪神社・黑豚屋",
+                    transport: "JR 新快速（名古屋⇄岐阜 ¥960）＋ 岐阜眺望套票（¥1,700）＋ 地鐵大須段（¥420）",
+                    route: { origin: "kinkazanRopeway", dest: "kurobutaya", waypoints: ["gifuDaibutsu", "izumiya", "osuKannon", "miwaShrine"] },
+                    summary: "早上從鐵塔飯店退房回名古屋站領回大行李辦理 1 晚入住寄物，輕裝搭 JR 20 分鐘玩岐阜（金華山纜車、岐阜大佛、川原町香魚）→ 下午返名古屋順逛「大須觀音＆商店街」與福兔結緣「三輪神社」→ 晚餐大啖旅遊資料激推「黑豚屋」滿滿蔥花味噌豬排！",
+                    food: "川原町泉屋（香魚料理）、玉井屋香魚燒、黑豚屋 らむちぃ（蔥花味噌豬排）",
+                    hotel: "名古屋車站周邊商務飯店（第 4 晚）",
+                    tip: "旅遊資料實戰提醒：出 JR 岐阜站拍黃金信長像後，在北口買眺望套票並至 12 或 13 號乘車處搭「藍線 N 字頭公車」直達岐阜公園；晚上整理好 2 天 1 夜小背包，明早大行李箱直接放車站！",
+                    timeline: [
+                        { time: "08:45", step: "鐵塔飯店退房回名站放行李 → 09:15 輕裝搭 JR 新快速 20 分抵「JR 岐阜站」", detail: "回名古屋站原飯店辦理入住寄物後輕裝赴岐阜，北口買眺望套票（¥1,700）並於 12/13 號搭藍線 N 字頭公車赴岐阜公園。", spots: [] },
+                        { time: "10:15", step: "乘「金華山纜車」登頂賞長良川 270° 全景 ＆ 訪松鼠村", detail: "金華山纜車於 2027/02/17 剛保養重開！4 分鐘登頂眺望濃尾平原與長良川（提醒：岐阜城天守閣整修至 2027/10 不開）。", spots: [{ key: "gifu_kinkazan", label: "金華山纜車＆岐阜城" }] },
+                        {
+                            time: "11:45", step: "參拜「岐阜大佛」→ 漫步「川原町古街」吃長良川香魚午餐", detail: "下山瞻仰高 13.7 公尺乾漆大佛，步行 5 分鐘至江戶紅格子古街品嚐「川原町泉屋」香魚料理與玉井屋香魚燒。", spots: [{ key: "gifu_daibutsu", label: "岐阜大佛＆川原町" }],
+                            mealRec: {
+                                type: "岐阜午餐推薦", shop: "川原町泉屋（長良川香魚料理・週二營業）",
+                                soloTip: "古民家名店（週三公休、2/23 週二營業 11:30–13:30），香魚拉麵與香魚雜炊對獨旅超友善！",
+                                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF8WQfd-rA2AR-GCXIBZ6cIk",
+                                tabelogUrl: "https://tabelog.com/gifu/rstLst/?sw=%E5%B7%9D%E5%8E%9F%E7%94%BA%E6%B3%89%E5%B1%8B"
+                            }
+                        },
+                        { time: "15:15", step: "返抵名古屋 → 漫步「大須觀音・商店街」＆ 福兔結緣「三輪神社」", detail: "搭 JR 20 分鐘回名古屋轉地鐵赴大須，參拜日本三大觀音、逛「水曜日的愛麗絲」與萬松寺白龍，步行 5 分鐘到三輪神社摸福兔祈福！", spots: [{ key: "osu_miwa", label: "大須觀音＆三輪神社" }] },
+                        {
+                            time: "18:00", step: "榮商圈晚餐：旅遊資料激推「黑豚屋 らむちぃ」滿滿蔥花味噌豬排", detail: "從大須散步至榮商圈品嚐堆成小山的清甜蔥花味噌豬排，推薦加點比拳頭還大的巨無霸炸蝦！", spots: [],
+                            mealRec: {
+                                type: "晚餐推薦", isUserSaved: true, shop: "黑豚屋 らむちぃ（榮站步行 3 分）",
+                                soloTip: "名古屋超人氣排隊味噌豬排，翻桌快，高麗菜絲配胡麻醬也是一絕。",
+                                mapUrl: "https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E8%B1%9A%E5%B1%8B+%E3%82%89%E3%82%80%E3%81%A1%E3%81%83+%E5%90%8D%E5%8F%A4%E5%B1%8B",
+                                tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E9%BB%92%E8%B1%9A%E5%B1%8B+%E3%82%89%E3%82%80%E3%81%A1%E3%81%83"
+                            }
+                        }
+                    ]
+                },
+                {
+                    day: 5, date: "2/24 (三)", city: "飛驒高山", tag: "🎂 生日2天1夜", isSpecial: true,
+                    title: "🎂 生日特別企劃！背包輕裝赴飛驒高山・高山陣屋・古街・溫泉＆味蔵天国慶生",
+                    transport: "🚆 JR 特急飛驒號 Hida（¥6,140｜2h20m，或名鐵高速巴士 ¥3,300）",
+                    route: { origin: "takayamaJinya", dest: "ajikura", waypoints: ["sanmachi"] },
+                    summary: "🎂 生日自由行玩雪國！早上把大行李箱鎖進名古屋站大型寄物櫃（或免費寄放續住飯店），只背過夜背包搭 JR 特急飛驒號直奔高山 → 訪「高山陣屋」與「上三之町古街」大啖飛驒牛握壽司＆肉の匠家 → 入住「Hotel and Spa Gift TAKAYAMA」泡頂樓露天溫泉 → 🎂「味蔵天国」A5 飛驒牛晚宴慶生！",
+                    food: "飛騨こって牛、肉の匠家、🎂 味蔵天国（JA直營 A5 飛驒牛）",
+                    hotel: "Hotel and Spa Gift TAKAYAMA（★4.7｜頂樓露天溫泉生日宿！）",
+                    tip: "大行李箱放名古屋站寄物櫃（跨日 2 天約 ¥1,600，最長可寄 3 天），只背背包在雪地行動超輕鬆！味蔵天国 2/24（週三）正常營業，建議提早 2–3 週預約！",
+                    timeline: [
+                        { time: "08:40", step: "大行李箱寄放名古屋站寄物櫃 → 只背背包搭 JR 特急飛驒號北上", detail: "將大行李箱鎖進 JR 名古屋站大型寄物櫃（或寄放續住飯店），輕裝搭 JR 特急飛驒號（選左側 A 席賞飛驒川雪白峽谷，約 11:00 抵達高山；若想省錢亦可搭新幹線口名鐵高速巴士）。", spots: [] },
+                        {
+                            time: "11:30", step: "參觀江戶代官所「高山陣屋（¥440）」＆ 上三之町古街飛驒牛午餐", detail: "先逛日本唯一現存幕府代官所「高山陣屋」，接著漫步江戶木造古街，品嚐旅遊資料盛讚入口即化的「飛騨こって牛（C 套餐）」與導遊激推「肉の匠家」飛驒牛三吃蓋飯＆可樂餅！", spots: [{ key: "takayama_sanmachi", label: "高山陣屋＆上三之町古街" }],
+                            mealRec: {
+                                type: "高山午餐推薦", isUserSaved: true, shop: "飛騨こって牛 ＆ 肉の匠家（上三之町古街）",
+                                soloTip: "先買握壽司邊走邊吃，再進肉の匠家坐下來享用熱騰騰飛驒牛三吃蓋飯，時間充裕完全不趕！",
+                                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJGzPYPtq6AmARuNlsMDUleuw",
+                                tabelogUrl: "https://tabelog.com/gifu/rstLst/?sw=%E9%A3%9B%E9%A8%A8+%E3%81%93%E3%81%A3%E3%81%A6%E7%89%9B"
+                            }
+                        },
+                        { time: "15:30", step: "入住「Hotel and Spa Gift TAKAYAMA」＆ 頂樓露天溫泉賞雪", detail: "步行 5 分鐘入住飛驒木質設計溫泉飯店，先泡一場熱呼呼的頂樓露天風呂與桑拿，迎接生日晚宴！", spots: [] },
+                        {
+                            time: "18:30", step: "🎂 生日重頭戲：JA 飛驒直營「味蔵天国」A5 飛驒牛炭火燒肉晚宴", detail: "距離 Gift 飯店步行僅 5 分鐘！看著油花如細雪般的最高等級 A5 飛驒牛在炭火上滋滋作響，為自己獻上最難忘的雪國生日夜！（註：Kitchen Hida 週三公休，味蔵天国週三正常營業）", spots: [],
+                            mealRec: {
+                                type: "🎂 生日晚餐推薦", isUserSaved: true, shop: "味蔵天国（JA 飛驒直營・高山站旁）",
+                                soloTip: "2/24（週三）正常營業（17:00–21:00）！高山站步行 1 分鐘、Gift 飯店步行 5 分鐘，單人也能爽吃頂級 A5 飛驒牛盛合。",
+                                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJq6pqwye7AmARVF1ul0VnSyc",
+                                tabelogUrl: "https://tabelog.com/gifu/A2104/A210401/21000286/"
+                            }
+                        }
+                    ]
+                },
+                {
+                    day: 6, date: "2/25 (四)", city: "飛驒古川 → 名站", tag: "背包輕裝返名站", isSpecial: false,
+                    title: "雪景宮川朝市・《你的名字》飛驒古川漫遊 → 返名站領行李吃「麵家 獅子丸」",
+                    transport: "JR 高山本線（高山⇄飛驒古川 ¥480）＋ JR 特急飛驒號回程（¥6,140，或巴士 ¥3,300）",
+                    route: { origin: "miyagawa", dest: "shishimaru", waypoints: ["setoCanal"] },
+                    summary: "清晨散步雪景「宮川朝市」喝餅乾杯拿鐵 → 搭 JR 高山本線 15 分鐘訪《你的名字》聖地「飛驒古川」漫步瀨戶川白壁土藏街＆吃福全寺手打蕎麥麵 → 下午搭特急飛驒號輕鬆返名古屋站領回大行李箱 Check-in（連住最後 3 晚）→ 晚餐朝聖 T0 神級白湯「麵家 獅子丸」！",
+                    food: "宮川朝市（餅乾杯拿鐵＆牛肉包）、福全寺蕎麦、麵家 獅子丸（白湯拉麵）",
+                    hotel: "名古屋車站周邊商務飯店（後段連住第 1/3 晚）",
+                    tip: "高山 ⇄ 飛驒古川班次約 1 小時 1 班，出發前先查好時刻表；傍晚回名古屋站領回大行李後，步行 4 分鐘就能直接吃「麵家 獅子丸」超順！",
+                    timeline: [
+                        { time: "08:30", step: "雪景「宮川朝市」晨間散策：餅乾杯拿鐵、飛驒牛肉包＆五平餅", detail: "享受高山住一晚才有的晨間餘裕！沿著宮川河畔逛日本三大朝市，買杯餅乾杯熱拿鐵與熱騰騰飛驒牛肉包。", spots: [] },
+                        {
+                            time: "10:15", step: "搭 JR 高山本線 15 分鐘訪「飛驒古川」＆ 手打蕎麥麵午餐", detail: "探訪《你的名字》車站跨線橋與靜謐的瀨戶川白壁土藏街，中午在古川老街小店享用清甜暖胃的「福全寺蕎麦」。", spots: [{ key: "hida_furukawa", label: "飛驒古川・白壁土藏街" }],
+                            mealRec: {
+                                type: "古川午餐推薦", shop: "福全寺蕎麦（飛驒古川老街）",
+                                soloTip: "小巧質樸的在地手打蕎麥麵（10:30–14:00），獨旅一人慢慢吃超愜意。",
+                                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ93yu8O-gAmARi6I9q35feW8",
+                                tabelogUrl: "https://tabelog.com/gifu/rstLst/?sw=%E7%A6%8F%E5%85%A8%E5%AF%BA%E8%95%8E%E9%BA%A6"
+                            }
+                        },
+                        { time: "14:30", step: "搭 JR 特急飛驒號（或高速巴士）返抵名古屋站 → 領回大行李箱入住", detail: "約 17:00 返抵名古屋站，至寄物櫃領回大行李箱並辦理後段 3 晚連住 Check-in。", spots: [] },
+                        {
+                            time: "17:45", step: "名古屋站晚餐：旅遊資料實測 T0 神級「麵家 獅子丸」白湯拉麵", detail: "距離太閤通口飯店步行 4 分鐘！朝聖濃厚鮮美、鹹度剛好的白湯拉麵與嫩口 A5 和牛拼盤。", spots: [],
+                            mealRec: {
+                                type: "晚餐推薦", isUserSaved: true, shop: "麵家 獅子丸（名古屋站太閤通口步行 4 分）",
+                                soloTip: "旅遊資料多支影片評為 T0 必吃！設有單人吧台席，建議 17:30–17:45 前往省去久候。",
+                                mapUrl: "https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%AE%B6+%E7%8D%85%E5%AD%90%E4%B8%B8+%E5%90%8D%E5%8F%A4%E5%B1%8B",
+                                tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E9%BA%BA%E5%AE%B6+%E7%8D%85%E5%AD%90%E4%B8%B8"
+                            }
+                        }
+                    ]
+                },
+                {
+                    day: 7, date: "2/26 (五)", city: "名古屋文化軸", tag: "口袋名單全收齊", isSpecial: false,
+                    title: "TOYOTA 館・則武之森・德川美術館・文化之道二葉館・HARBS＆うな富士",
+                    transport: "觀光路線巴士「Me~guru 一日券（¥500）」（單向順行全串聯！）",
+                    route: { origin: "toyotaMuseum", dest: "unafuji", waypoints: ["noritake", "tokugawaArt", "futabakan", "harbsSakae"] },
+                    summary: "照 Me~guru 觀光巴士單向環線完全順行不走回頭路！依序收齊「TOYOTA 產業技術紀念館」→ 紅磚「則武之森」→「德川美術館＆德川園」→ 大正彩繪玻璃「文化之道二葉館」→ 榮商圈「HARBS 榮本店」水果千層 → 名站晚餐「炭燒うな富士」！",
+                    food: "HARBS 榮本店（水果千層蛋糕）、炭燒うな富士（青鰻鰻魚飯）",
+                    hotel: "名古屋車站周邊商務飯店（後段連住第 2/3 晚）",
+                    tip: "這 4 個場館週一全休，排在週五完美全開！且 Me~guru 為單向環線，「德川園→二葉館→廣小路榮」完全順路，出示一日券還享多處門票折扣。",
+                    timeline: [
+                        { time: "09:30", step: "TOYOTA 產業技術紀念館 ＆ 紅磚「則武之森」（⭐口袋名單）", detail: "從名古屋站搭 Me~guru 首班車（或步行 15 分鐘直達）觀賞百年自動織布機動態展演與豐田汽車工藝，步行 5 分鐘順遊紅磚「則武之森」。", spots: [{ key: "toyota_noritake", label: "TOYOTA館＆則武之森" }] },
+                        { time: "12:15", step: "搭 Me~guru 順行赴「德川美術館 ＆ 德川園」（⭐口袋名單）", detail: "先訪尾張德川家百年典藏與冬末梅花池泉庭園，園內或周邊輕鬆享用午餐。", spots: [{ key: "tokugawa_art", label: "德川美術館＆德川園" }] },
+                        { time: "14:30", step: "續搭 Me~guru 下一站：大正浪漫「文化之道二葉館（¥200）」", detail: "順向往下搭即達百年彩繪玻璃洋房與螺旋樓梯，人潮少又超好拍！", spots: [{ key: "futabakan", label: "文化之道二葉館" }] },
+                        {
+                            time: "16:00", step: "順行直達榮商圈下午茶：HARBS 榮本店 水果千層蛋糕", detail: "搭 Me~guru 至名古屋電視塔／廣小路榮下車即達發源地本店，悠閒品嚐招牌 No.1 新鮮水果千層蛋糕！", spots: [],
+                            mealRec: {
+                                type: "下午茶推薦", shop: "HARBS 榮本店（水果千層發源地）",
+                                soloTip: "鮮奶油清爽不膩、夾滿新鮮哈密瓜與草莓，獨旅享受午後甜點最棒。",
+                                mapUrl: "https://www.google.com/maps/search/?api=1&query=HARBS+%E6%A0%84%E6%9C%AC%E5%BA%97",
+                                tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=HARBS+%E6%A0%84%E6%9C%AC%E5%BA%97"
+                            }
+                        },
+                        {
+                            time: "18:30", step: "晚餐：米其林必比登推薦「炭燒うな富士」厚切青鰻三吃", detail: "嚴選比一般鰻魚厚實 30% 的極品青鰻，生烤炭香十足且幾乎無刺，與蓬萊軒來場頂級鰻魚飯 PK！", spots: [],
+                            mealRec: {
+                                type: "晚餐推薦", isUserSaved: true, shop: "炭燒うな富士 名駅店（名古屋站旁）",
+                                soloTip: "旅遊資料極推名店！離飯店近且可預約，炭香外酥內厚超驚豔。",
+                                mapUrl: "https://www.google.com/maps/search/?api=1&query=%E7%82%AD%E7%84%BC%E3%81%86%E3%81%AA%E5%AF%8C%E5%A3%AB+%E5%90%8D%E9%A7%85%E5%BA%97",
+                                tabelogUrl: "https://tabelog.com/aichi/A2301/A230101/23081097/"
+                            }
+                        }
+                    ]
+                },
+                {
+                    day: 8, date: "2/27 (六)", city: "覺王山・白鳥・伏見", tag: "文青秘境＆名園", isSpecial: false,
+                    title: "喫茶モーニング早餐・覺王山日泰寺＆揚輝莊・白鳥庭園・世界最大球幕天文館",
+                    transport: "名古屋地鐵「週末環保一日券（¥620）」",
+                    route: { origin: "kissaMorning", dest: "maruya", waypoints: ["nittaiji", "yokiso", "shirotoriGarden", "scienceMuseum"] },
+                    summary: "早上體驗「喫茶モーニング」小倉紅豆奶油吐司 → 搭東山線赴文青秘境「覺王山日泰寺」與大正豪邸「揚輝莊」→ 午餐吃老字號「コンパル」炸蝦三明治 → 午後任選慢遊名古屋最大池泉名園「白鳥庭園（¥300）」＆「名古屋市科學館」35 公尺球幕天文館 → 告別晚餐「まるや本店」。",
+                    food: "喫茶モーニング、コンパル（炸蝦三明治）、まるや本店 JR名古屋駅店",
+                    hotel: "名古屋車站周邊商務飯店（後段連住第 3/3 晚）",
+                    tip: "2/27 週六買週末環保一日券（¥620）跑遍東西南北超回本，出示還享名古屋市科學館門票折扣！",
+                    timeline: [
+                        {
+                            time: "08:30", step: "名古屋早餐文化：「喫茶モーニング」小倉紅豆奶油吐司", detail: "旅遊資料激推的復古早餐名店（週二公休、週六 08:00 營業），紅豆泥綿密不甜膩，自助咖啡還可免費續杯一次！", spots: [],
+                            mealRec: {
+                                type: "早餐推薦", shop: "喫茶モーニング（名古屋站太閤通口步行 6 分）",
+                                soloTip: "獨旅吃早餐超有氛圍，推薦點小倉紅豆奶油吐司套餐。",
+                                mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%96%AB%E8%8C%B6%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0+%E5%90%8D%E5%8F%A4%E5%B1%8B",
+                                tabelogUrl: "https://tabelog.com/aichi/A2301/A230101/23070570/"
+                            }
+                        },
+                        { time: "10:00", step: "文青秘境「覺王山日泰寺」＆ 大正豪邸「揚輝莊（¥300）」", detail: "搭地鐵東山線赴覺王山參道散步，參拜供奉佛舍利的日泰寺，並走進松坂屋初代社長打造的迎賓別莊「揚輝莊」聽松閣。", spots: [{ key: "kakuozan_yokiso", label: "覺王山＆揚輝莊" }] },
+                        {
+                            time: "12:15", step: "午餐：名古屋老字號「コンパル」現炸鮮蝦三明治 → 白鳥庭園（¥300）", detail: "品嚐三隻酥脆炸蝦配滑蛋的經典三明治後，搭名城線至西高藏站漫步名古屋最大日式池泉名園「白鳥庭園」，欣賞冬季雪吊松樹與茶室清羽亭。", spots: [{ key: "shirotori_garden", label: "白鳥庭園" }],
+                            mealRec: {
+                                type: "午餐推薦", shop: "コンパル メイチカ店／榮店（炸蝦三明治）",
+                                soloTip: "昭和復古氛圍濃厚，三隻現炸鮮蝦夾滑蛋與高麗菜絲超美味。",
+                                mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%B3%E3%83%91%E3%83%AB+%E3%83%A1%E3%82%A4%E3%83%81%E3%82%AB%E5%BA%97",
+                                tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E3%82%B3%E3%83%B3%E3%83%91%E3%83%AB+%E5%90%8D%E5%8F%A4%E5%B1%8B"
+                            }
+                        },
+                        { time: "15:15", step: "名古屋市科學館：仰望世界最大 35m 球幕天文館", detail: "進駐伏見白川公園的巨型銀色球體，體驗極度逼真的無光害星空投影（出示環保券折抵門票）。", spots: [] },
+                        {
+                            time: "18:30", step: "名古屋告別晚餐：まるや本店（或世界の山ちゃん宵夜）", detail: "最後一晚輕鬆在名古屋站內享用炭烤鰻魚飯或各式名古屋名物，早點整理打包戰利品。", spots: [],
+                            mealRec: {
+                                type: "晚餐推薦", shop: "まるや本店 JR名古屋駅店",
+                                soloTip: "車站直結附單人吧台席，免吹冷風輕鬆收尾。",
+                                mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJDcxFked2A2ARKoF3INiy4CY",
+                                tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E3%81%BE%E3%82%8B%E3%82%84%E6%9C%AC%E5%BA%97+JR%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85%E5%BA%97"
+                            }
+                        }
+                    ]
+                },
+                {
+                    day: 9, date: "2/28 (日)", city: "常滑・機場", tag: "招財貓＆返台", isSpecial: false,
+                    title: "常滑陶瓷散步道（巨無霸招財貓・常滑牛乳）→ 中部機場 Flight of Dreams 返台",
+                    transport: "名鐵常滑線（名古屋→常滑 ¥680 ＋ 常滑→中部機場 ¥330｜實體 IC 卡）",
+                    route: { origin: "tokonameWalk", dest: "flightOfDreams", waypoints: ["tokonyan"] },
+                    summary: "離機場只要 5 分鐘的完美壓軸！退房搭名鐵赴「常滑站」寄放行李 → 漫步日本六古窯「常滑陶瓷散步道」拍 6.3m 巨無霸招財貓、土管坂與喝新鮮「常滑牛乳」→ 搭 2 站直抵中部國際機場，順遊波音 787 實機展館「Flight of Dreams」＆ 4F 買蝦仙貝之里返台！",
+                    food: "常滑牛乳、常滑古民家輕食、中部機場 4F 蝦仙貝之里",
+                    hotel: "溫暖的家 🇹🇼",
+                    tip: "常滑站距離中部國際機場僅 2 站（5 分鐘）完全不趕車！若返台班機較早，亦可直接赴機場逛 4F 藍天城與 Flight of Dreams。",
+                    timeline: [
+                        { time: "09:15", step: "退房搭名鐵常滑線抵「常滑站」寄放行李 → 漫步陶瓷散步道", detail: "走「名鐵名古屋站西檢票口電梯」搭車約 35 分鐘抵常滑站，沿途拍 39 隻招財貓牆、巨無霸「見守貓（とこにゃん）」、土管坂與紅磚煙囪，必買一瓶濃醇「常滑牛乳」！", spots: [{ key: "tokoname_walk", label: "常滑陶瓷散步道" }] },
+                        { time: "12:15", step: "搭名鐵 5 分鐘抵中部國際機場 → Flight of Dreams 看波音 787 實機 ＆ 4F 美食", detail: "領取行李 2 站直抵機場，免費參觀波音 787 實機展館與 4 樓江戶風商店街，買齊「蝦仙貝之里（えびせんべいの里）」綜合蝦餅搭機平安返台 🇹🇼！", spots: [] }
+                    ]
+                }
+            ],
+
+            // 4. 1:1 真實比例手繪地圖（左：全區 20km 等比例主圖 ＋ 右：名古屋市區 14× 放大圖 2km）
+            MAP: {
+                regionalNodes: [
+                    { day: 6, x: 236, y: 58,  label: "D6 飛驒古川→名站", color: "#7C3AED", labelPos: "left" },
+                    { day: 5, x: 256, y: 96,  label: "D5 飛驒高山🎂", color: "#D97706", isBday: true, labelPos: "right" },
+                    { day: 4, x: 184, y: 244, label: "D4 岐阜＆大須", color: "#EA580C", labelPos: "left" },
+                    { day: 3, x: 214, y: 252, label: "D3 犬山城", color: "#4F46E5", labelPos: "right" },
+                    { day: 9, x: 196, y: 368, label: "D9 常滑→機場✈️", color: "#0F172A", labelPos: "right" }
+                ],
+                cityNodes: [
+                    { day: 1, x: 510, y: 250, label: "D1 名古屋站基地", color: "#0284C7", isBase: true, labelPos: "top" },
+                    { day: 7, x: 668, y: 174, label: "D7 德川＆TOYOTA", color: "#059669", labelPos: "top" },
+                    { day: 8, x: 740, y: 254, label: "D8 覺王山＆白鳥", color: "#0D9488", labelPos: "top" },
+                    { day: 2, x: 604, y: 396, label: "D2 熱田＆名城", color: "#0369A1", labelPos: "right" }
+                ],
+                regionalEdges: [
+                    { x1: 205, y1: 300, x2: 184, y2: 244, type: "jr",    label: "JR 20分", lx: 145, ly: 282 },
+                    { x1: 205, y1: 300, x2: 214, y2: 252, type: "local", label: "名鐵 30分", lx: 254, ly: 284 },
+                    { x1: 205, y1: 300, x2: 256, y2: 96,  type: "tour",  label: "飛驒號 2h20m (~120km)", lx: 298, ly: 186 },
+                    { x1: 256, y1: 96,  x2: 236, y2: 58,  type: "jr",    label: "15分", lx: 218, ly: 88 },
+                    { x1: 205, y1: 300, x2: 196, y2: 368, type: "local", label: "名鐵 35分 (~35km)", lx: 132, ly: 344 }
+                ],
+                cityEdges: [
+                    { from: 0, to: 3, type: "local", label: "環保一日券" },
+                    { from: 0, to: 1, type: "local", label: "Me~guru巴士" },
+                    { from: 0, to: 2, type: "local", label: "週六環保券" }
+                ]
+            },
+
+            // 5. 口袋名單 × 旅遊資料比對表
+            SAVED_COMPARE: [
+                { area: "名古屋・鰻魚飯", saved: "熱田蓬萊軒 神宮店（加點玉子燒）＋ 炭燒うな富士", avoid: "—", advice: "✅ 雙強對決！Day 2 吃百年始祖蓬萊軒、Day 7 吃米其林必比登炭燒うな富士。" },
+                { area: "名古屋・拉麵", saved: "麵家 獅子丸（旅遊資料 T0 激推）＋ 吉田きし麵", avoid: "🚫 雷杏拉麵（影片點名湯頭過鹹踩雷）", advice: "✅ Day 1 吃口袋名單吉田きし麵、Day 6 從高山返名站直接吃 T0 神級白湯「麵家 獅子丸」。" },
+                { area: "名古屋・味噌豬排", saved: "矢場豬排 ESCA店 ＋ 黑豚屋 らむちぃ（滿滿蔥花）", avoid: "🚫 世界的山將部分分店（炸過老偏乾）", advice: "✅ Day 2 吃口袋名單矢場、Day 4 逛完大須吃旅遊資料激推「黑豚屋」蔥花味噌豬排＋巨無霸炸蝦！" },
+                { area: "名古屋・早餐甜點", saved: "喫茶モーニング ＋ コンパル ＋ HARBS 榮本店", avoid: "🚫 艾許奶油 ÉCHIRÉ（影片評過甜易膩）", advice: "✅ Day 7 吃 HARBS 水果千層、Day 8 吃喫茶モーニング早餐＋コンパル炸蝦三明治。" },
+                { area: "飛驒高山・飛驒牛", saved: "飛騨こって牛 ＋ 肉の匠家 ＋ 🎂 味蔵天国（JA直營）", avoid: "🚫 Kitchen Hida（週三公休！2/24 撲空）", advice: "✅ Day 5 在高山住一晚！白天吃こって牛＆肉の匠家，晚上在正常營業的「味蔵天国」大啖 A5 飛驒牛慶生！" },
+                { area: "名古屋・文化景點", saved: "TOYOTA 館、則武之森、德川美術館、文化之道二葉館", avoid: "🚫 週一前往（全數公休！）", advice: "✅ 全數避開 2/22 週一，完美集中排在 Day 7（週五）搭 Me~guru 順行巴士一網打盡！" }
+            ],
+
+            // 6. 24 間獨立展開美食卡片（全數驗證 100% 有效連結）
+            FOOD_LIST: [
+                // 名古屋市區 (13)
+                { region: "nagoya", isSaved: true,  dayTag: "Day 1 晚餐", badge: "⭐ 口袋名單", dish: "吉田きし麵（ESCA店）", note: "Day 1 傍晚抵名古屋首選！百年寬扁烏龍麵湯頭清甜、備有單人吧台席。", loc: "名古屋站 ESCA 地下街", mapUrl: "https://maps.google.com/?cid=14187842472273545575", tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E3%81%8D%E3%81%97%E3%82%81%E3%82%93+%E3%82%88%E3%81%97%E3%81%A0+%E3%82%A8%E3%82%B9%E3%82%AB" },
+                { region: "nagoya", isSaved: true,  dayTag: "Day 1 晚到備案", badge: "⭐ 口袋名單", dish: "驛釜棊子麵（名古屋站中央通）", note: "位在 JR 名古屋站內、營業至 22:00！班機延誤時的安心首選。", loc: "JR 名古屋站中央通", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E9%A7%85%E9%87%9C%E3%81%8D%E3%81%97%E3%82%81%E3%82%93+%E5%90%8D%E5%8F%A4%E5%B1%8B", tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E9%A7%85%E9%87%9C%E3%81%8D%E3%81%97%E3%82%81%E3%82%93" },
+                { region: "nagoya", isSaved: true,  dayTag: "Day 2 午餐", badge: "鰻魚三吃始祖", dish: "熱田蓬萊軒 神宮店", note: "10:15 先登記候位再參拜熱田神宮！必吃炭烤鰻魚三吃＋旅遊資料激推「鰻魚玉子燒」。", loc: "熱田神宮南門步行 3 分", mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJAQBwxBh6A2ARcxKia4ZEwwI", tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E3%81%82%E3%81%A4%E3%81%9F%E8%93%AC%E8%8E%B1%E8%BB%92+%E7%A5%9E%E5%AE%AE%E5%BA%97" },
+                { region: "nagoya", isSaved: true,  dayTag: "Day 2 晚餐", badge: "⭐ 口袋名單", dish: "矢場豬排 ESCA店", note: "經典八丁味噌淋上酥脆鐵板里肌豬排，單人吧台席友善。", loc: "名古屋站 ESCA 地下街", mapUrl: "https://maps.google.com/?cid=4574490854362297709", tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E7%9F%A2%E5%A0%B4%E3%81%A8%E3%82%93+%E3%82%A8%E3%82%B9%E3%82%AB%E5%BA%97" },
+                { region: "nagoya", isSaved: true,  dayTag: "Day 3 晚餐", badge: "⭐ 口袋名單", dish: "山本屋總本家（榮本家）", note: "一人一陶鍋滾燙八丁味噌烏龍生麵，距鐵塔飯店步行僅 8 分鐘。", loc: "名古屋市榮 3 丁目", mapUrl: "https://maps.google.com/?cid=15861995165375423154", tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E5%B1%B1%E6%9C%AC%E5%B1%8B%E7%B7%8F%E6%9C%AC%E5%AE%B6+%E6%9C%AC%E5%AE%B6" },
+                { region: "nagoya", isSaved: true,  dayTag: "Day 4 晚餐", badge: "🔥 實測激推豬排", dish: "黑豚屋 らむちぃ（蔥花味噌豬排）", note: "滿滿不嗆青蔥山＋甘甜味噌豬排，推薦加點比拳頭還大的巨無霸炸蝦！", loc: "地鐵榮站步行 3 分", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E8%B1%9A%E5%B1%8B+%E3%82%89%E3%82%80%E3%81%A1%E3%81%83+%E5%90%8D%E5%8F%A4%E5%B1%8B", tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E9%BB%92%E8%B1%9A%E5%B1%8B+%E3%82%89%E3%82%80%E3%81%A1%E3%81%83" },
+                { region: "nagoya", isSaved: true,  dayTag: "Day 6 晚餐", badge: "🔥 實測 T0 必吃", dish: "麵家 獅子丸（白湯拉麵）", note: "旅遊資料一致激推 T0 神店！從高山返名古屋站領完行李步行 4 分鐘即達，A5 和牛與舒肥雞肉超強。", loc: "名古屋站太閤通口步行 4 分", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%AE%B6+%E7%8D%85%E5%AD%90%E4%B8%B8+%E5%90%8D%E5%8F%A4%E5%B1%8B", tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E9%BA%BA%E5%AE%B6+%E7%8D%85%E5%AD%90%E4%B8%B8" },
+                { region: "nagoya", isSaved: false, dayTag: "Day 7 下午茶", badge: "發源地本店", dish: "HARBS 榮本店（水果千層蛋糕）", note: "No.1 水果千層蛋糕發源地！鮮奶油清爽、夾滿哈密瓜與新鮮水果，比東京大阪好排。", loc: "名古屋市榮 3 丁目", mapUrl: "https://www.google.com/maps/search/?api=1&query=HARBS+%E6%A0%84%E6%9C%AC%E5%BA%97", tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=HARBS+%E6%A0%84%E6%9C%AC%E5%BA%97" },
+                { region: "nagoya", isSaved: true,  dayTag: "Day 7 晚餐", badge: "米其林必比登", dish: "炭燒うな富士（厚切青鰻三吃）", note: "嚴選大 30% 的肥美青鰻生烤，炭燒香氣濃郁且幾乎無刺，與蓬萊軒雙強並立！", loc: "名古屋站名駅店", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E7%82%AD%E7%84%BC%E3%81%86%E3%81%AA%E5%AF%8C%E5%A3%AB+%E5%90%8D%E9%A7%85%E5%BA%97", tabelogUrl: "https://tabelog.com/aichi/A2301/A230101/23081097/" },
+                { region: "nagoya", isSaved: false, dayTag: "Day 8 早餐", badge: "人氣早餐文化", dish: "喫茶モーニング（小倉紅豆吐司）", note: "復古可愛水煮蛋人招牌，紅豆奶油吐司綿密不甜膩，自助咖啡還可免費續杯一次。", loc: "名古屋站太閤通口步行 6 分", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%96%AB%E8%8C%B6%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0+%E5%90%8D%E5%8F%A4%E5%B1%8B", tabelogUrl: "https://tabelog.com/aichi/A2301/A230101/23070570/" },
+                { region: "nagoya", isSaved: false, dayTag: "Day 8 午餐", badge: "老字號喫茶", dish: "コンパル（炸蝦三明治）", note: "三隻現炸鮮蝦＋滑蛋＋高麗菜絲，外酥內 Q，名古屋必體驗老牌喫茶店。", loc: "名古屋站地下街 / 榮店", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%B3%E3%83%91%E3%83%AB+%E3%83%A1%E3%82%A4%E3%83%81%E3%82%AB%E5%BA%97", tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E3%82%B3%E3%83%B3%E3%83%91%E3%83%AB+%E5%90%8D%E5%8F%A4%E5%B1%8B" },
+                { region: "nagoya", isSaved: false, dayTag: "Day 8 晚餐", badge: "名站直結名店", dish: "まるや本店 JR名古屋駅店", note: "設單人吧台席的知名鰻魚飯三吃，告別之夜免吹風輕鬆享用。", loc: "JR 名古屋站 うまいもん通り", mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJDcxFked2A2ARKoF3INiy4CY", tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E3%81%BE%E3%82%8B%E3%82%84%E6%9C%AC%E5%BA%97+JR%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85%E5%BA%97" },
+                { region: "nagoya", isSaved: true,  dayTag: "名站備案", badge: "🔥 實測 T0 燒肉", dish: "燒肉 朧（90 分鐘和牛吃到飽）", note: "旅遊資料評為 T0 必吃燒肉吃到飽（¥7,100），蔥鹽牛小排、咖哩飯與杏仁豆腐超強。", loc: "名古屋站周邊", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E8%82%89+%E6%9C%A7+%E5%90%8D%E5%8F%A4%E5%B1%8B", tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E7%84%BC%E8%82%89+%E6%9C%A7+%E5%90%8D%E5%8F%A4%E5%B1%8B" },
+                // 犬山・岐阜 (4)
+                { region: "inuyama_gifu", isSaved: false, dayTag: "Day 3 午餐", badge: "犬山城下町", dish: "犬山牛太郎（飛驒牛握壽司）", note: "參拜犬山城與三光稻荷後必吃！兩貫現炙飛驒牛配脆仙貝邊走邊吃零負擔。", loc: "犬山城下町本町通", mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJCb4HLYoOA2ARi3jX6CK2ipo", tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E7%8A%AC%E5%B1%B1%E7%89%9B%E5%A4%AA%E9%83%8E" },
+                { region: "inuyama_gifu", isSaved: false, dayTag: "Day 4 午餐", badge: "🏯 岐阜古街名店", dish: "川原町泉屋（長良川香魚料理）", note: "百年江戶紅格子老屋名店，香魚拉麵與香魚雜炊對獨旅超友善。", loc: "岐阜市川原町古街", mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF8WQfd-rA2AR-GCXIBZ6cIk", tabelogUrl: "https://tabelog.com/gifu/rstLst/?sw=%E5%B7%9D%E5%8E%9F%E7%94%BA%E6%B3%89%E5%B1%8B" },
+                { region: "inuyama_gifu", isSaved: false, dayTag: "Day 4 午餐備案", badge: "🏯 岐阜站前 ★4.3", dish: "鶏そば 満（Mitsuru 雞白湯拉麵）", note: "JR 岐阜站旁步行 3 分鐘人氣拉麵，香濃雞白湯搭車前暖胃剛剛好。", loc: "JR 岐阜站旁", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E9%B6%8F%E3%81%9D%E3%81%B0+%E6%BA%80+%E5%B2%90%E9%98%9C", tabelogUrl: "https://tabelog.com/gifu/rstLst/?sw=%E9%B6%8F%E3%81%9D%E3%81%B0+%E6%BA%80" },
+                { region: "inuyama_gifu", isSaved: false, dayTag: "Day 4 古街點心", badge: "百年和菓子", dish: "玉井屋本舗（登り鮎 香魚燒）", note: "明治 41 年創業！鬆軟蜂蜜蛋糕皮包著 Q 彈求肥麻糬，散步點心首選。", loc: "岐阜市川原町古街", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E7%8E%89%E4%BA%95%E5%B1%8B%E6%9C%AC%E8%88%97+%E5%B2%90%E9%98%9C", tabelogUrl: "https://tabelog.com/gifu/rstLst/?sw=%E7%8E%89%E4%BA%95%E5%B1%8B%E6%9C%AC%E8%88%97+%E5%B2%90%E9%98%9C" },
+                // 飛驒高山・飛驒古川 (5)
+                { region: "takayama", isSaved: true,  dayTag: "Day 5 午餐必吃", badge: "🔥 實測激推握壽司", dish: "飛騨 こって牛（A5 飛驒牛握壽司）", note: "旅遊資料盛讚入口即化！推 C 套餐（半熟蛋、生薑醬油、竹炭鹽）連綠藻煎餅盤一起吃。", loc: "高山市上三之町古街", mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJGzPYPtq6AmARuNlsMDUleuw", tabelogUrl: "https://tabelog.com/gifu/rstLst/?sw=%E9%A3%9B%E9%A8%A8+%E3%81%93%E3%81%A3%E3%81%A6%E7%89%9B" },
+                { region: "takayama", isSaved: true,  dayTag: "Day 5 午餐", badge: "🔥 實測 T0 蓋飯", dish: "肉の匠家（飛驒牛三吃蓋飯＆可樂餅）", note: "導遊與旅遊資料雙重激推！牛排＋醬燒肉片三吃（原味、山葵、高湯茶泡飯）超銷魂。", loc: "高山市上三之町古街", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E8%82%89%E3%81%AE%E5%8C%A0%E5%AE%B6+%E9%AB%98%E5%B1%B1", tabelogUrl: "https://tabelog.com/gifu/rstLst/?sw=%E8%82%89%E3%81%AE%E5%8C%A0%E5%AE%B6+%E9%AB%98%E5%B1%B1" },
+                { region: "takayama", isSaved: true,  isHighlight: true, dayTag: "🎂 Day 5 生日晚宴", badge: "🎂 JA直營頂級飛驒牛", dish: "味蔵天国（A5 飛驒牛炭火燒肉）", note: "2/24（週三）正常營業！距 Gift 溫泉飯店步行 5 分鐘，油花如雪入口即化。", loc: "JR 高山站步行 1 分鐘", mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJq6pqwye7AmARVF1ul0VnSyc", tabelogUrl: "https://tabelog.com/gifu/A2104/A210401/21000286/" },
+                { region: "takayama", isSaved: false, dayTag: "Day 6 早晨", badge: "宮川朝市名物", dish: "コマコーヒー（餅乾杯拿鐵＆牛肉包）", note: "高山住一晚才逛得到！邊喝熱拿鐵邊啃香脆餅乾杯，再配一顆熱騰騰飛驒牛肉包。", loc: "飛驒高山・宮川朝市河畔", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%9E%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC+%E5%AE%AE%E5%B7%9D%E6%9C%9D%E5%B8%82", tabelogUrl: "https://tabelog.com/gifu/rstLst/?sw=%E3%82%B3%E3%83%9E%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC+%E9%AB%98%E5%B1%B1" },
+                { region: "takayama", isSaved: false, dayTag: "Day 6 午餐", badge: "飛驒古川老街", dish: "福全寺蕎麦（古川手打蕎麥麵）", note: "《你的名字》飛驒古川老街溫馨名店，手打蕎麥麵清甜暖胃，獨旅一人零壓力。", loc: "飛驒市古川町壱之町", mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ93yu8O-gAmARi6I9q35feW8", tabelogUrl: "https://tabelog.com/gifu/rstLst/?sw=%E7%A6%8F%E5%85%A8%E5%AF%BA%E8%95%8E%E9%BA%A6" },
+                // 常滑・中部機場 (2)
+                { region: "tokoname", isSaved: false, dayTag: "Day 9 上午", badge: "常滑名物", dish: "常滑牛乳（低溫殺菌鮮乳）", note: "當天擠乳低溫殺菌、隔天出貨，口感溫和帶有清爽甜香，漫步陶瓷散步道必喝！", loc: "常滑陶瓷散步道周邊", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%B8%B8%E6%BB%91%E7%89%9B%E4%B9%B3+%E5%B8%B8%E6%BB%91", tabelogUrl: "https://tabelog.com/aichi/A2304/A230402/" },
+                { region: "tokoname", isSaved: false, dayTag: "Day 9 機場伴手禮", badge: "中部機場必買", dish: "蝦仙貝之里（えびせんべいの里）", note: "中部國際機場 4F 必買人氣伴手禮，綜合蝦餅口味多元且鹹香酥脆剛剛好！", loc: "中部國際機場第 1 航廈 4F", mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%81%88%E3%81%B3%E3%81%9B%E3%82%93%E3%81%B9%E3%81%84%E3%81%AE%E9%87%8C+%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AC%E3%82%A2", tabelogUrl: "https://tabelog.com/aichi/rstLst/?sw=%E3%81%88%E3%81%B3%E3%81%9B%E3%82%93%E3%81%B9%E3%81%84%E3%81%AE%E9%87%8C+%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AC%E3%82%A2" }
+            ],
+
+            // 7. 零誤差預算試算（總計 ¥326,330 ＝ 當地 ¥243,170 ＋ 行前預付 ¥83,160）
+            BUDGET_DEFAULT: {
+                categories: [
+                    { id: "flight", name: "機票與行前必備", badge: "行前預付", color: "sky", items: [
+                        { id: "f1", label: "台北 ⇄ 名古屋（NGO）單點來回機票（含 23kg 托運）", note: "單點來回票價較省，預估約 NT$13,330", jpy: 62000 },
+                        { id: "f2", label: "日本 9 日無限流量 eSIM ＋ 雪季旅平險", note: "含班機延誤不便險", jpy: 5500 }
+                    ]},
+                    { id: "transport", name: "全程交通票券 ＋ 飛驒高山 2 天 1 夜車資", badge: "免買 JR Pass", color: "emerald", items: [
+                        { id: "t1", label: "🚆 Day 5–6 JR 特急飛驒號來回（¥12,280）＋ 飛驒古川來回（¥480）", note: "💡 若改搭名鐵高速巴士來回（約 ¥6,600），可直接把此欄改為 7080 現省 ¥5,680！", jpy: 12760 },
+                        { id: "t2", label: "Day 1 名鐵 μ-SKY（¥1,430）＋ Day 3 犬山城下町套票（¥1,950）", note: "犬山套票已含犬山城門票 ¥1,000", jpy: 3380 },
+                        { id: "t3", label: "Day 4 JR 新快速來回（¥960）＋ 岐阜眺望套票（¥1,700）＋ 大須地鐵（¥420）", note: "輕裝當日來回岐阜（含纜車來回＋巴士）＋ 下午大須", jpy: 3080 },
+                        { id: "t4", label: "名古屋市區一日券群 ＋ 榮地鐵 ＋ Day 9 名鐵常滑線", note: "D2環保(¥620)＋D3榮(¥420)＋D7巴士(¥500)＋D8環保(¥620)＋D9常滑(¥1,010)", jpy: 3170 }
+                    ]},
+                    { id: "hotel", name: "8 晚精選住宿（大行李放名站・背包住高山溫泉！）", badge: "連住 8 晚", color: "indigo", items: [
+                        { id: "h1", label: "名古屋站商務飯店（共 6 晚｜2/20–22、2/23–24、2/25–28）", note: "推薦同飯店續住（里士滿或 VIA INN），平均每晚 ¥12,000 × 6 晚", jpy: 72000 },
+                        { id: "h2", label: "THE TOWER HOTEL NAGOYA（1 晚｜2/22 週一平日）", note: "平日預估約 NT$17,500（較週六省約 NT$4,300）", jpy: 81400 },
+                        { id: "h3", label: "🎂 Hotel and Spa Gift TAKAYAMA（1 晚｜2/24 高山溫泉生日夜）", note: "JR 高山站步行 5 分鐘・頂樓露天溫泉＋桑拿＋免費宵夜", jpy: 15000 }
+                    ]},
+                    { id: "food", name: "9 天三餐美食（含蓬萊軒、うな富士＆高山味蔵天国）", badge: "含生日宴", color: "amber", items: [
+                        { id: "m1", label: "前段名古屋・犬山・岐阜（D1 吉田、D2 蓬萊軒＋矢場、D3 犬山＋山本屋、D4 泉屋＋黑豚屋）", note: "Day 1–4 全餐飲", jpy: 24000 },
+                        { id: "m2", label: "🎂 飛驒高山 2 天 1 夜（こって牛、肉の匠家、味蔵天国生日宴、朝市、古川蕎麥、獅子丸）", note: "Day 5–6 全餐飲（含 2/24 生日 A5 飛驒牛晚宴）", jpy: 21000 },
+                        { id: "m3", label: "後段名古屋＆常滑（HARBS、うな富士、喫茶モーニング、コンパル、まるや、常滑牛乳）", note: "Day 7–9 全餐飲", jpy: 16000 }
+                    ]},
+                    { id: "tickets", name: "門票、車站大行李寄物櫃與體驗雜支", badge: "含車站寄物", color: "slate", items: [
+                        { id: "k1", label: "名古屋站大行李寄物櫃 2 日（¥1,600）＋ 名古屋城、岐阜大佛、高山陣屋、文化場館與常滑寄物", note: "若續住飯店提供免費隔夜寄放，可直接減去 ¥1,600！", jpy: 7040 }
+                    ]}
+                ],
+                daily: [
+                    { day: "Day 1 (2/20)", city: "名古屋站", transit: 0, ticket: 0, meal: 3200, hotelKey: "h1", hotelDiv: 6, note: "18:00 抵達＋吉田きし麵（μ-SKY列預付）" },
+                    { day: "Day 2 (2/21)", city: "熱田・名城", transit: 620, ticket: 400, meal: 7800, hotelKey: "h1", hotelDiv: 6, note: "環保券(¥620)＋蓬萊軒＋名城折後(¥400)＋矢場" },
+                    { day: "Day 3 (2/22)", city: "犬山・榮", transit: 420, ticket: 0, meal: 7500, hotelKey: "h2", hotelDiv: 1, note: "犬山套票列預付＋榮地鐵(¥420)＋鐵塔飯店平日宿" },
+                    { day: "Day 4 (2/23)", city: "岐阜・大須", transit: 3080, ticket: 200, meal: 5500, hotelKey: "h1", hotelDiv: 6, note: "JR來回＋岐阜套票＋大佛(¥200)＋泉屋＋大須＋黑豚屋" },
+                    { day: "Day 5 (2/24)", city: "🎂 飛驒高山", transit: 0, ticket: 2040, meal: 15500, hotelKey: "h3", hotelDiv: 1, note: "飛驒號列預付＋名站寄物2天(¥1,600)＋陣屋(¥440)＋味蔵天国慶生" },
+                    { day: "Day 6 (2/25)", city: "古川→名站", transit: 480, ticket: 0, meal: 5500, hotelKey: "h1", hotelDiv: 6, note: "飛驒古川來回(¥480)＋宮川朝市＋福全寺蕎麦＋麵家獅子丸" },
+                    { day: "Day 7 (2/26)", city: "文化軸", transit: 500, ticket: 2100, meal: 7800, hotelKey: "h1", hotelDiv: 6, note: "Me~guru(¥500)＋TOYOTA/德川/二葉館＋HARBS＋うな富士" },
+                    { day: "Day 8 (2/27)", city: "覺王山・白鳥", transit: 620, ticket: 1500, meal: 5700, hotelKey: "h1", hotelDiv: 6, note: "環保券(¥620)＋喫茶モーニング＋揚輝莊＋白鳥庭園＋科學館" },
+                    { day: "Day 9 (2/28)", city: "常滑・返台", transit: 1010, ticket: 800, meal: 2500, hotelKey: null, hotelDiv: 1, note: "名鐵常滑線(¥1,010)＋寄物＋常滑牛乳＋機場返台" }
+                ]
+            },
+
+            // 8. 4 大分類 33 項檢查清單
+            CHECKLIST_GROUPS: [
+                {
+                    id: "booking",
+                    title: "🎫 行前預約、證件與三星支付準備",
+                    badge: "出發前必辦",
+                    badgeCls: "bg-indigo-100 text-indigo-800",
+                    items: [
+                        "護照（確認效期 6 個月以上）＆ 預訂「台北 ⇄ 名古屋（NGO）」來回機票",
+                        "提早 3–6 個月預訂 THE TOWER HOTEL NAGOYA（2/22 週一平日）",
+                        "預訂 Day 5（2/24）生日宿「Hotel and Spa Gift TAKAYAMA」＆ 名古屋站飯店（6 晚）",
+                        "預約 Day 5–6 名古屋 ⇄ 高山「JR 特急飛驒號」（或線上訂名鐵高速巴士省一半）",
+                        "預約 2/24 生日晚餐「味蔵天国」A5 飛驒牛（高山站步行 1 分鐘・週三營業）",
+                        "預約 Day 7 晚餐「炭燒うな富士 名駅店」（線上可訂省排隊）",
+                        "備妥實體 Suica / ICOCA（或 Day 1 機場名鐵站用現金買實體 manaca）",
+                        "三星手機開通全支付 / 街口支付（掃 PayPay）＋ 綁妥 Visa 感應刷卡",
+                        "隨身帶 2 張實體信用卡（Visa ＋ JCB）＋ 日幣現金 ¥30,000–40,000",
+                        "備妥 2 天 1 夜輕裝過夜後背包（Day 5 大行李箱寄放名古屋站寄物櫃或飯店）",
+                        "購買日本 9 日無限流量 eSIM ＋ 雪季旅平險"
+                    ]
+                },
+                {
+                    id: "clothing",
+                    title: "🧥 9天8夜冬季穿搭與貼身衣物（依天數＆雪季溫差評估）",
+                    badge: "建議於名站洗 1 次衣",
+                    badgeCls: "bg-sky-100 text-sky-800",
+                    items: [
+                        "內褲 × 8–9 件（體積小帶足免洗最省事；或帶 5 件於後段飯店洗 1 次）",
+                        "厚羊毛襪／保暖中筒襪 × 6–7 雙（登犬山城、高山陣屋須脫鞋踩冰冷木地板，且防高山雪地微濕）",
+                        "發熱衣（內層薄長袖）× 5 件（搭配中途洗 1 次剛好撐 9 天，進室內暖氣房不悶熱）",
+                        "中層上衣（針織毛衣／刷毛衛衣）× 3–4 件（方便洋蔥式穿脫）",
+                        "下身褲子 × 2–3 件（建議 1 件防風防潑水刷毛褲應對 Day 5–6 高山雪地 ＋ 1–2 件好搭長褲）",
+                        "發熱褲／衛生褲 × 2 件（Day 4 金華山山頂吹強風與 Day 5–6 飛驒零下必穿）",
+                        "防風防水羽絨衣／機能大衣 × 1 件（外層主戰力）",
+                        "防水防滑冬季雪靴 × 1 雙（鞋底刻紋深防滑，應對高山與飛驒古川積雪）",
+                        "輕便睡衣／飯店內便服 × 1 套（日本飯店暖氣足，帶薄長袖即可）"
+                    ]
+                },
+                {
+                    id: "tech",
+                    title: "📷 相機、電池、三星手機與充電 3C 裝備",
+                    badge: "電池＆行充嚴禁托運",
+                    badgeCls: "bg-amber-100 text-amber-900",
+                    items: [
+                        "相機本體 ＋ 常用鏡頭 ＋ 相機背帶／手腕帶",
+                        "相機備用電池 × 2–3 顆（雪地低溫掉電加倍，備用電池放貼身口袋保暖，一律手提上機！）",
+                        "SD 記憶卡 × 2 張（確認已清空備份，預留 9 天雪景與美食容量）",
+                        "相機電池充電器 ＋ 拭鏡布＆小吹球（進出雪地與暖氣房防鏡頭起霧）",
+                        "三星手機 ＋ 手機掛繩（拍雪景防手滑）＋ 日本 9 日 eSIM 設定確認",
+                        "行動電源 10,000–20,000 mAh（機身須有清晰 Wh 標示，嚴禁托運、一律手提登機）",
+                        "65W 以上多孔 GaN 快充頭（同時充手機、行動電源與相機，日本插座同台灣免轉接頭）",
+                        "USB-C 快充線 × 2 條 ＋ 耳機／智慧手錶充電線"
+                    ]
+                },
+                {
+                    id: "accessories",
+                    title: "🧣 冬季防寒配件、個人藥品與雜物",
+                    badge: "雪季必備小物",
+                    badgeCls: "bg-teal-100 text-teal-800",
+                    items: [
+                        "毛帽（遮耳款）、圍巾、觸控保暖手套（Day 5–6 高山雪地必戴）",
+                        "耐風摺疊晴雨傘",
+                        "貼式＆手握式暖暖包（放外套口袋兼幫手機／相機電池保暖）",
+                        "高保濕護唇膏、護手霜與乳液（日本冬季與暖氣房極度乾燥）",
+                        "常備感冒腸胃藥、休足時間貼布、輕便洗衣袋（後段飯店洗衣用）"
+                    ]
+                }
+            ]
+        };
+    </script>
+
+    <!-- =========================================================================
+         [層級 2：封閉互動引擎層 ENGINE LAYER]
+         ========================================================================= -->
+    <script id="app-engine">
+        (() => {
+            'use strict';
+
+            const DATA = window.TRIP_DATA;
+            if (!DATA) return;
+
+            const $ = (sel, root = document) => root.querySelector(sel);
+            const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+            const safeRun = (name, fn) => {
+                try { fn(); } catch (err) { console.error(`[TripApp:${name}]`, err); }
+            };
+
+            const safeIcons = () => {
+                try {
+                    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                        window.lucide.createIcons();
+                    }
+                } catch (e) {}
+            };
+
+            const memStore = {};
+            const SafeStorage = {
+                get(key) {
+                    try {
+                        const raw = window.localStorage.getItem(key);
+                        return raw ? JSON.parse(raw) : (memStore[key] || {});
+                    } catch (e) { return memStore[key] || {}; }
+                },
+                set(key, val) {
+                    memStore[key] = val;
+                    try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+                },
+                remove(key) {
+                    delete memStore[key];
+                    try { window.localStorage.removeItem(key); } catch (e) {}
+                }
+            };
+
+            const CHECKLIST_KEY = 'nagoya_roundtrip_checklist_v75';
+
+            const buildGmapRoute = (r) => {
+                if (!r) return '#';
+                const orig = DATA.GEO[r.origin] || r.origin;
+                const dest = DATA.GEO[r.dest] || r.dest;
+                const mode = r.mode || 'driving';
+                let url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(orig)}&destination=${encodeURIComponent(dest)}&travelmode=${mode}`;
+                if (r.waypoints && r.waypoints.length > 0) {
+                    const wps = r.waypoints.map(k => DATA.GEO[k] || k).join('|');
+                    url += `&waypoints=${encodeURIComponent(wps)}`;
+                }
+                return url;
+            };
+
+            DATA.ITINERARY.forEach(item => {
+                item.dailyMapUrl = buildGmapRoute(item.route);
+            });
+
+            const State = {
+                activeTab: 'itinerary',
+                activeDay: 'all',
+                activeFoodRegion: 'all',
+                currency: 'TWD',
+                exchangeRate: 0.215,
+                takayamaMode: 'jr',
+                budget: JSON.parse(JSON.stringify(DATA.BUDGET_DEFAULT))
+            };
+
+            const fmtMoney = (jpy) => State.currency === 'JPY'
+                ? `¥${Math.round(jpy).toLocaleString()}`
+                : `NT$${Math.round(jpy * State.exchangeRate).toLocaleString()}`;
+
+            const fmtSubMoney = (jpy) => State.currency === 'JPY'
+                ? `約 NT$${Math.round(jpy * State.exchangeRate).toLocaleString()}`
+                : `¥${Math.round(jpy).toLocaleString()}`;
+
+            const Modules = {
+                // 1. 分頁切換
+                renderTabs() {
+                    $$('.nav-btn').forEach(btn => {
+                        const isAct = btn.dataset.tab === State.activeTab;
+                        btn.className = isAct
+                            ? 'nav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-[#162F50] text-white shadow-xs cursor-pointer'
+                            : 'nav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100 cursor-pointer';
+                    });
+                    $$('.tab-panel').forEach(panel => {
+                        panel.classList.toggle('hidden', panel.id !== `panel-${State.activeTab}`);
+                    });
+                    if (State.activeTab === 'budget') Modules.renderBudget();
+                    safeIcons();
+                },
+
+                // 2. 手繪互動路線圖（1:1 真實比例主圖 ＋ 名古屋市區 14× 放大圖）
+                renderMap() {
+                    const container = $('#map-canvas');
+                    if (!container) return;
+                    const activeItem = State.activeDay !== 'all'
+                        ? DATA.ITINERARY.find(d => d.day === Number(State.activeDay))
+                        : null;
+
+                    const regionalEdgeSvg = DATA.MAP.regionalEdges.map(e => {
+                        const isTour = e.type === 'tour';
+                        const isJr = e.type === 'jr';
+                        const stroke = isTour ? '#D97706' : (isJr ? '#0284C7' : '#64748B');
+                        const bgPill = isTour ? '#FFFBEB' : (isJr ? '#F0F9FF' : '#F8FAFC');
+                        const pillW = Math.max(72, e.label.length * 7.6 + 14);
+                        return `
+                            <g>
+                                <line x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}" stroke="#FFFFFF" stroke-width="${isTour ? 7 : 5}" stroke-linecap="round" opacity="0.88" />
+                                <line x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}" stroke="${stroke}" stroke-width="${isTour ? 3.5 : 2.3}" stroke-linecap="round" class="${isTour ? '' : 'route-dash'}" opacity="0.92" />
+                                <g filter="url(#pill-shadow)">
+                                    <rect x="${e.lx - pillW / 2}" y="${e.ly - 9.5}" width="${pillW}" height="19" rx="9.5" fill="${bgPill}" stroke="${stroke}" stroke-width="1.1" />
+                                    <text x="${e.lx}" y="${e.ly + 3.2}" text-anchor="middle" font-size="8.6" font-weight="800" fill="${isTour ? '#92400E' : (isJr ? '#0369A1' : '#475569')}">${e.label}</text>
+                                </g>
+                            </g>
+                        `;
+                    }).join('');
+
+                    const cityEdgeSvg = DATA.MAP.cityEdges.map(e => {
+                        const n1 = DATA.MAP.cityNodes[e.from];
+                        const n2 = DATA.MAP.cityNodes[e.to];
+                        const mx = (n1.x + n2.x) / 2;
+                        const my = (n1.y + n2.y) / 2;
+                        const pillW = Math.max(64, e.label.length * 8.2 + 12);
+                        return `
+                            <g>
+                                <line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" opacity="0.85" />
+                                <line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" class="route-dash" opacity="0.88" />
+                                <g filter="url(#pill-shadow)">
+                                    <rect x="${mx - pillW / 2}" y="${my - 9}" width="${pillW}" height="18" rx="9" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1" />
+                                    <text x="${mx}" y="${my + 3}" text-anchor="middle" font-size="8.2" font-weight="800" fill="#475569">${e.label}</text>
+                                </g>
+                            </g>
+                        `;
+                    }).join('');
+
+                    const renderNodeGroup = (n) => {
+                        const dayObj = DATA.ITINERARY.find(d => d.day === n.day) || DATA.ITINERARY[0];
+                        const isSel = Number(State.activeDay) === n.day;
+                        const r = n.isBday ? 16 : (n.isBase ? 15 : 12.5);
+                        const labelW = Math.max(82, n.label.length * 10.6 + 14);
+                        let lx = n.x;
+                        let ly = n.y - r - 24;
+                        let mapX = n.x;
+                        let mapY = n.y + r + 5;
+
+                        if (n.labelPos === 'right') {
+                            lx = n.x + r + labelW / 2 + 8;
+                            ly = n.y - 16;
+                            mapX = n.x + r + 38 + 8;
+                            mapY = n.y + 7;
+                        } else if (n.labelPos === 'left') {
+                            lx = n.x - r - labelW / 2 - 8;
+                            ly = n.y - 16;
+                            mapX = n.x - r - 38 - 8;
+                            mapY = n.y + 7;
+                        }
+
+                        return `
+                            <g class="map-node" data-action="select-day" data-day="${n.day}">
+                                ${(isSel || n.isBday) ? `<circle cx="${n.x}" cy="${n.y}" r="${r + 6}" fill="${n.color}" opacity="0.25" class="pulse-ring" />` : ''}
+                                ${isSel ? `<circle cx="${n.x}" cy="${n.y}" r="${r + 4.5}" fill="none" stroke="${n.color}" stroke-width="2" stroke-dasharray="3 2" opacity="0.85" />` : ''}
+                                <g filter="${n.isBday ? 'url(#bday-glow)' : 'url(#node-shadow)'}">
+                                    <circle cx="${n.x}" cy="${n.y}" r="${r + 2.2}" fill="#FFFFFF" />
+                                    <circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${n.color}" />
+                                </g>
+                                <text x="${n.x}" y="${n.y + 3.5}" text-anchor="middle" font-size="${n.isBday ? 10 : 9.2}" font-weight="900" fill="#FFFFFF">D${n.day}</text>
+                                <g filter="url(#pill-shadow)">
+                                    <rect x="${lx - labelW / 2}" y="${ly}" width="${labelW}" height="20" rx="7" fill="${n.isBday ? '#FFFBEB' : '#0F233C'}" stroke="${n.isBday ? '#F59E0B' : '#334155'}" stroke-width="${n.isBday ? 1.4 : 1}" />
+                                    <text x="${lx}" y="${ly + 13.5}" text-anchor="middle" font-size="9.3" font-weight="800" fill="${n.isBday ? '#92400E' : '#FFFFFF'}">${n.label}</text>
+                                </g>
+                                <a href="${dayObj.dailyMapUrl}" target="_blank" rel="noopener noreferrer" data-stop-node="true">
+                                    <g filter="url(#pill-shadow)">
+                                        <rect x="${mapX - 34}" y="${mapY}" width="68" height="17" rx="8.5" fill="#ECFDF5" stroke="#10B981" stroke-width="1.15" />
+                                        <text x="${mapX}" y="${mapY + 11.5}" text-anchor="middle" font-size="8.4" font-weight="800" fill="#065F46">🗺️ 路線 ↗</text>
+                                    </g>
+                                </a>
+                            </g>
+                        `;
+                    };
+
+                    const nodeSvg = [...DATA.MAP.regionalNodes, ...DATA.MAP.cityNodes].map(renderNodeGroup).join('');
+
+                    container.innerHTML = `
+                        <div class="rounded-2xl border-2 border-amber-200/70 bg-gradient-to-br from-[#FCFBF7] via-[#F7FAFC] to-[#EEF5FA] p-3 sm:p-4 shadow-inner">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <div class="flex flex-wrap items-center gap-3 text-[11px] font-bold text-slate-600">
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-5 h-1.5 rounded-full bg-amber-500 inline-block"></span>D5–6 飛驒高山 2天1夜 (~120km)</span>
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-5 h-1.5 rounded-full bg-sky-600 inline-block"></span>JR 岐阜 / 飛驒古川</span>
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-5 h-0.5 border-t-2 border-dashed border-slate-500 inline-block"></span>名鐵 / 市區地鐵與巴士</span>
+                                    <span class="inline-flex items-center gap-1.5 text-emerald-800">點圓點展開時間軸・點 <span class="px-1.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-400 text-[10px]">🗺️ 路線 ↗</span> 開純景點地圖</span>
+                                </div>
+                                ${activeItem ? `
+                                    <a href="${activeItem.dailyMapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-colors">
+                                        開啟 Day ${activeItem.day} 純景點 Google Maps 路線 ↗
+                                    </a>
+                                ` : ''}
+                            </div>
+                            <div class="w-full overflow-x-auto rounded-xl border border-slate-200/80 bg-[#FCFBF7]">
+                                <svg viewBox="0 0 820 500" class="w-full min-w-[680px] h-auto select-none">
+                                    <defs>
+                                        <linearGradient id="paper-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#FFFDF8" />
+                                            <stop offset="55%" stop-color="#F9F7F1" />
+                                            <stop offset="100%" stop-color="#F2F6FA" />
+                                        </linearGradient>
+                                        <linearGradient id="sea-bay" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.85" />
+                                            <stop offset="100%" stop-color="#E0F2FE" stop-opacity="0.4" />
+                                        </linearGradient>
+                                        <linearGradient id="snow-peak" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#FFFFFF" />
+                                            <stop offset="50%" stop-color="#E2E8F0" />
+                                            <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.45" />
+                                        </linearGradient>
+                                        <filter id="node-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                                            <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0F233C" flood-opacity="0.22" />
+                                        </filter>
+                                        <filter id="pill-shadow" x="-20%" y="-20%" width="140%" height="150%">
+                                            <feDropShadow dx="0" dy="1.8" stdDeviation="1.8" flood-color="#0F233C" flood-opacity="0.12" />
+                                        </filter>
+                                        <filter id="bday-glow" x="-40%" y="-40%" width="180%" height="180%">
+                                            <feDropShadow dx="0" dy="0" stdDeviation="4.5" flood-color="#F59E0B" flood-opacity="0.65" />
+                                        </filter>
+                                    </defs>
+
+                                    <rect x="0" y="0" width="820" height="500" fill="url(#paper-bg)" />
+
+                                    <!-- ==================== 左側：1:1 全區真實公里等比例圖 ==================== -->
+                                    <g>
+                                        <rect x="10" y="10" width="388" height="480" rx="14" fill="#FCFBF7" stroke="#CBD5E1" stroke-width="1.2" />
+                                        <rect x="20" y="20" width="212" height="24" rx="8" fill="#0F233C" />
+                                        <text x="126" y="35.5" text-anchor="middle" font-size="10" font-weight="900" fill="#FFFFFF">全區 1:1 實際公里比例（上北下南）</text>
+
+                                        <path d="M 10 340 Q 95 322 150 342 Q 176 355 180 398 Q 186 445 140 490 L 10 490 Z" fill="url(#sea-bay)" />
+                                        <path d="M 225 490 Q 214 422 222 375 Q 246 378 278 415 L 285 490 Z" fill="url(#sea-bay)" opacity="0.6" />
+                                        <text x="84" y="422" text-anchor="middle" font-size="11" font-weight="800" fill="#0369A1" opacity="0.65" letter-spacing="2">伊勢灣</text>
+
+                                        <path d="M 162 248 Q 188 260 228 242" fill="none" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
+                                        <text x="148" y="268" font-size="8.2" font-weight="700" fill="#3B82F6" opacity="0.75">長良川・木曾川</text>
+
+                                        <g opacity="0.85">
+                                            <path d="M 290 120 L 325 65 L 360 120 Z" fill="url(#snow-peak)" />
+                                            <path d="M 325 65 L 315 80 L 322 77 L 326 83 L 331 78 L 336 80 Z" fill="#FFFFFF" />
+                                            <path d="M 325 126 L 358 76 L 390 126 Z" fill="url(#snow-peak)" />
+                                            <text x="342" y="138" text-anchor="middle" font-size="8.5" font-weight="800" fill="#64748B">飛驒雪國群峰</text>
+                                        </g>
+
+                                        <rect x="197" y="292" width="16" height="16" rx="3" fill="#0284C7" fill-opacity="0.22" stroke="#0284C7" stroke-width="1.8" />
+                                        <circle cx="205" cy="300" r="3" fill="#0284C7" />
+                                        <text x="205" y="319" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0369A1">名古屋市區 (7×7km)</text>
+
+                                        <line x1="213" y1="292" x2="414" y2="10" stroke="#0284C7" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.65" />
+                                        <line x1="213" y1="308" x2="414" y2="490" stroke="#0284C7" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.65" />
+
+                                        <g transform="translate(26, 456)">
+                                            <line x1="0" y1="12" x2="42" y2="12" stroke="#0F233C" stroke-width="2" />
+                                            <line x1="0" y1="7" x2="0" y2="15" stroke="#0F233C" stroke-width="1.5" />
+                                            <line x1="42" y1="7" x2="42" y2="15" stroke="#0F233C" stroke-width="1.5" />
+                                            <text x="21" y="5" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0F233C">20 km</text>
+                                        </g>
+                                        <g transform="translate(362, 42)" opacity="0.82">
+                                            <circle cx="0" cy="0" r="15" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" />
+                                            <polygon points="0,-11 3,-2 0,-4 -3,-2" fill="#DC2626" />
+                                            <polygon points="0,11 3,2 0,4 -3,2" fill="#475569" />
+                                            <text x="0" y="-17" text-anchor="middle" font-size="8" font-weight="900" fill="#0F233C">N</text>
+                                        </g>
+                                    </g>
+
+                                    <!-- ==================== 右側：名古屋市區 14× 真實比例放大圖 ==================== -->
+                                    <g>
+                                        <rect x="414" y="10" width="396" height="480" rx="14" fill="#F8FAFC" stroke="#0284C7" stroke-width="1.6" />
+                                        <rect x="426" y="20" width="268" height="24" rx="8" fill="#0284C7" />
+                                        <text x="560" y="35.5" text-anchor="middle" font-size="10" font-weight="900" fill="#FFFFFF">🔍 名古屋市區 14× 放大圖（同樣按真實經緯比例）</text>
+
+                                        <g stroke="#E2E8F0" stroke-width="1" opacity="0.65">
+                                            <line x1="414" y1="120" x2="810" y2="120" />
+                                            <line x1="414" y1="244" x2="810" y2="244" />
+                                            <line x1="414" y1="368" x2="810" y2="368" />
+                                            <line x1="525" y1="54" x2="525" y2="490" />
+                                            <line x1="650" y1="54" x2="650" y2="490" />
+                                        </g>
+
+                                        <g transform="translate(432, 456)">
+                                            <line x1="0" y1="12" x2="58" y2="12" stroke="#0369A1" stroke-width="2" />
+                                            <line x1="0" y1="7" x2="0" y2="15" stroke="#0369A1" stroke-width="1.5" />
+                                            <line x1="58" y1="7" x2="58" y2="15" stroke="#0369A1" stroke-width="1.5" />
+                                            <text x="29" y="5" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0369A1">2 km</text>
+                                        </g>
+
+                                        <g transform="translate(612, 462)">
+                                            <rect x="0" y="0" width="194" height="24" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+                                            <text x="97" y="15.5" text-anchor="middle" font-size="8.8" font-weight="800" fill="#475569">1:1 實際比例｜地圖 ${DATA.VERSION || 'V7.9'}</text>
+                                        </g>
+                                    </g>
+
+                                    ${regionalEdgeSvg}
+                                    ${cityEdgeSvg}
+                                    ${nodeSvg}
+                                </svg>
+                            </div>
+                        </div>
+                    `;
+                },
+
+                // 3. 天數篩選列與每日行程卡片
+                renderDayFilter() {
+                    const bar = $('#day-filter-bar');
+                    if (!bar) return;
+                    const allBtn = `<button type="button" data-action="select-day" data-day="all" class="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition-all ${State.activeDay === 'all' ? 'bg-[#162F50] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">全部 9 天</button>`;
+                    const dayBtns = DATA.ITINERARY.map(d => {
+                        const isSel = Number(State.activeDay) === d.day;
+                        const cls = isSel
+                            ? 'bg-[#162F50] text-white'
+                            : (d.isSpecial ? 'bg-amber-100 text-amber-900 hover:bg-amber-200' : 'bg-slate-100 text-slate-600 hover:bg-slate-200');
+                        return `<button type="button" data-action="select-day" data-day="${d.day}" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition-all ${cls}">${d.isSpecial ? '🎂 ' : ''}D${d.day} ${d.city}</button>`;
+                    }).join('');
+                    bar.innerHTML = allBtn + dayBtns;
+                },
+
+                renderItinerary() {
+                    const container = $('#itinerary-list');
+                    if (!container) return;
+
+                    if (State.activeDay === 'all') {
+                        container.innerHTML = `
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                ${DATA.ITINERARY.map(item => {
+                                    const border = item.isSpecial
+                                        ? 'border-2 border-amber-400 bg-gradient-to-b from-amber-50/60 via-white to-white'
+                                        : 'border border-slate-200/80 bg-white hover:border-slate-300';
+                                    const badge = item.isSpecial ? 'bg-amber-400 text-slate-900' : 'bg-slate-100 text-slate-700';
+                                    const wx = DATA.WEATHER && DATA.WEATHER.DAILY[item.day];
+                                    return `
+                                    <article class="rounded-2xl ${border} p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2 mb-2">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-black bg-[#162F50] text-white">DAY ${item.day}</span>
+                                                    <span class="text-xs font-bold text-slate-500">${item.date}</span>
+                                                </div>
+                                                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${badge}">${item.tag}</span>
+                                            </div>
+                                            ${wx ? `
+                                                <div class="mb-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${wx.isSnow ? 'bg-indigo-50 text-indigo-800 border border-indigo-200' : 'bg-sky-50 text-sky-800 border border-sky-200/80'}">
+                                                    <span>${wx.icon} ${wx.min}°C ~ ${wx.max}°C</span>
+                                                    <span class="opacity-70">(${wx.isSnow ? '雪國平年' : 'JMA平年'})</span>
+                                                </div>
+                                            ` : ''}
+                                            <h3 class="text-base font-black text-slate-800 leading-snug mb-2">${item.title}</h3>
+                                            <p class="text-xs text-slate-600 leading-relaxed mb-4">${item.summary}</p>
+                                        </div>
+                                        <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                                            <div class="text-[11px] text-slate-500 truncate">🚆 ${item.transport}</div>
+                                            <div class="text-[11px] font-semibold text-slate-500 truncate">🏨 ${item.hotel}</div>
+                                            <div class="flex items-center justify-between gap-2 pt-1">
+                                                <a href="${item.dailyMapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-colors">
+                                                    🗺️ 景點路線 ↗
+                                                </a>
+                                                <button type="button" data-action="select-day" data-day="${item.day}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#162F50] hover:bg-[#1E3F6B] text-white cursor-pointer transition-colors">
+                                                    詳細時間軸 →
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </article>
+                                    `;
+                                }).join('')}
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    const filtered = DATA.ITINERARY.filter(d => d.day === Number(State.activeDay));
+                    container.innerHTML = filtered.map(item => {
+                        const border = item.isSpecial
+                            ? 'border-2 border-amber-400 bg-gradient-to-br from-amber-50/60 via-white to-white'
+                            : 'border border-slate-200/80 bg-white';
+                        const badge = item.isSpecial ? 'bg-amber-400 text-slate-900' : 'bg-slate-100 text-slate-700';
+                        const wx = DATA.WEATHER && DATA.WEATHER.DAILY[item.day];
+
+                        return `
+                        <article class="rounded-2xl ${border} p-5 sm:p-6 shadow-xs">
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-slate-100">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-[#162F50] text-white">DAY ${item.day}</span>
+                                    <span class="text-xs sm:text-sm font-bold text-slate-500">${item.date}</span>
+                                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-sky-50 text-sky-700">${item.city}</span>
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${badge}">${item.tag}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <a href="${item.dailyMapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-colors">
+                                        🗺️ 當日景點路線 ↗
+                                    </a>
+                                    <button type="button" data-action="select-day" data-day="all" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer transition-colors">
+                                        返回 9 日總覽
+                                    </button>
+                                </div>
+                            </div>
+
+                            <h3 class="text-lg sm:text-xl font-black text-slate-800 mt-3.5">${item.title}</h3>
+                            <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                                <div class="bg-slate-50 rounded-xl px-3.5 py-2.5 border border-slate-200/60 flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700">
+                                    <i data-lucide="train" class="w-4 h-4 text-sky-600 shrink-0"></i>
+                                    <span>主要交通：${item.transport}</span>
+                                </div>
+                                ${wx ? `
+                                    <div class="${wx.isSnow ? 'bg-indigo-50/70 border-indigo-200 text-indigo-950' : 'bg-sky-50/70 border-sky-200 text-sky-950'} rounded-xl px-3.5 py-2.5 border flex items-center justify-between gap-2 text-xs">
+                                        <div>
+                                            <span class="font-black">${wx.icon} JMA 平年 ${wx.min}°C ~ ${wx.max}°C</span>
+                                            <span class="text-slate-600 ml-1">・${wx.note}</span>
+                                        </div>
+                                        <a href="${wx.tenkiUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-white border border-sky-200 font-bold text-sky-800 hover:bg-sky-100 shrink-0">tenki.jp ↗</a>
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            <div class="mt-5 relative pl-6 border-l-2 border-slate-200 space-y-5">
+                                ${(item.timeline || []).map(t => `
+                                    <div class="relative">
+                                        <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-[#162F50] ring-4 ring-white"></span>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="px-2 py-0.5 rounded-md text-xs font-black bg-sky-100 text-sky-900 font-mono">${t.time}</span>
+                                            <h4 class="text-sm sm:text-base font-bold text-slate-800">${t.step}</h4>
+                                        </div>
+                                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${t.detail}</p>
+                                        ${t.spots && t.spots.length > 0 ? `
+                                            <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                                                ${t.spots.map(sp => `
+                                                    <button type="button" data-action="open-history" data-spot="${sp.key}" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300/80 cursor-pointer transition-all">
+                                                        📖 ${sp.label}・歷史典故
+                                                    </button>
+                                                `).join('')}
+                                            </div>
+                                        ` : ''}
+                                        ${t.mealRec ? `
+                                            <div class="mt-3 rounded-xl ${t.mealRec.isUserSaved ? 'bg-amber-50/70 border-2 border-amber-300' : 'bg-emerald-50/60 border border-emerald-200'} p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                                <div class="space-y-0.5">
+                                                    <div class="flex flex-wrap items-center gap-1.5">
+                                                        <span class="px-2 py-0.5 rounded text-[11px] font-black ${t.mealRec.isUserSaved ? 'bg-amber-500 text-white' : 'bg-emerald-600 text-white'}">${t.mealRec.type}</span>
+                                                        <span class="text-xs sm:text-sm font-black text-slate-800">${t.mealRec.shop}</span>
+                                                    </div>
+                                                    <p class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                                                        <strong class="${t.mealRec.isUserSaved ? 'text-amber-900' : 'text-emerald-900'}">獨旅友善：</strong>${t.mealRec.soloTip}
+                                                    </p>
+                                                </div>
+                                                <div class="flex items-center gap-1.5 shrink-0">
+                                                    <a href="${t.mealRec.mapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-200">地圖</a>
+                                                    <a href="${t.mealRec.tabelogUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white hover:bg-amber-100 text-amber-900 border border-amber-200">Tabelog</a>
+                                                </div>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-5 pt-4 border-t border-slate-100 text-xs">
+                                <div class="text-slate-600"><strong class="text-slate-800">🍽️ 餐食亮點：</strong>${item.food}</div>
+                                <div class="text-slate-600"><strong class="text-slate-800">🏨 當晚住宿：</strong>${item.hotel}</div>
+                            </div>
+                            <div class="mt-3 text-xs text-slate-600 bg-amber-50/60 border border-amber-200/70 rounded-xl px-3.5 py-2.5">
+                                💡 <strong>獨旅貼士：</strong>${item.tip}
+                            </div>
+
+                            <!-- 單日快速切換上下天按鈕 -->
+                            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                                ${item.day > 1 ? `
+                                    <button type="button" data-action="select-day" data-day="${item.day - 1}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer transition-colors">
+                                        ← 上一天 (Day ${item.day - 1})
+                                    </button>
+                                ` : '<span></span>'}
+                                <button type="button" data-action="select-day" data-day="all" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 cursor-pointer transition-colors">
+                                    全部 9 天
+                                </button>
+                                ${item.day < DATA.ITINERARY.length ? `
+                                    <button type="button" data-action="select-day" data-day="${item.day + 1}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#162F50] hover:bg-[#1E3F6B] text-white cursor-pointer transition-colors">
+                                        下一天 (Day ${item.day + 1}) →
+                                    </button>
+                                ` : '<span></span>'}
+                            </div>
+                        </article>
+                        `;
+                    }).join('');
+                    safeIcons();
+                },
+
+                // 4. 美食比對與 24 間美食網格
+                renderFoodCompare() {
+                    const tbody = $('#saved-compare-tbody');
+                    if (tbody) {
+                        tbody.innerHTML = DATA.SAVED_COMPARE.map(r => `
+                            <tr class="hover:bg-amber-50/30">
+                                <td class="py-3 px-3.5 font-bold text-slate-700 whitespace-nowrap">${r.area}</td>
+                                <td class="py-3 px-3.5 font-black text-amber-900">⭐ ${r.saved}</td>
+                                <td class="py-3 px-3.5 text-rose-700 font-semibold">${r.avoid}</td>
+                                <td class="py-3 px-3.5 text-xs text-slate-700 leading-relaxed">${r.advice}</td>
+                            </tr>
+                        `).join('');
+                    }
+                },
+
+                renderFoodCounts() {
+                    const F = DATA.FOOD_LIST;
+                    const labels = {
+                        all: `全部美食 (${F.length})`,
+                        saved: `⭐ 口袋名單＆實測大推 (${F.filter(f => f.isSaved).length})`,
+                        nagoya: `🌸 名古屋市區 (${F.filter(f => f.region === 'nagoya').length})`,
+                        inuyama_gifu: `🏯 犬山・岐阜 (${F.filter(f => f.region === 'inuyama_gifu').length})`,
+                        takayama: `🏔️ 飛驒高山・古川 (${F.filter(f => f.region === 'takayama').length})`,
+                        tokoname: `🐱 常滑・機場 (${F.filter(f => f.region === 'tokoname').length})`
+                    };
+                    $$('.food-chip').forEach(chip => {
+                        if (labels[chip.dataset.region]) chip.textContent = labels[chip.dataset.region];
+                    });
+                },
+
+                renderFoodGrid() {
+                    const region = State.activeFoodRegion;
+                    $$('.food-chip').forEach(chip => {
+                        const isAct = chip.dataset.region === region;
+                        if (isAct) {
+                            chip.className = 'food-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#162F50] text-white cursor-pointer';
+                        } else if (chip.dataset.region === 'saved') {
+                            chip.className = 'food-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 cursor-pointer';
+                        } else {
+                            chip.className = 'food-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
+                        }
+                    });
+
+                    const grid = $('#food-grid');
+                    if (!grid) return;
+                    const list = region === 'all'
+                        ? DATA.FOOD_LIST
+                        : (region === 'saved' ? DATA.FOOD_LIST.filter(f => f.isSaved) : DATA.FOOD_LIST.filter(f => f.region === region));
+
+                    grid.innerHTML = list.map(f => {
+                        const cardCls = f.isHighlight || f.isSaved
+                            ? 'border-2 border-amber-300 bg-gradient-to-b from-amber-50/40 via-white to-white'
+                            : 'border border-slate-200/80 bg-white';
+                        const badgeCls = f.isHighlight
+                            ? 'bg-amber-400 text-slate-900'
+                            : (f.isSaved ? 'bg-amber-200 text-amber-950' : 'bg-slate-100 text-slate-600');
+                        return `
+                        <div class="rounded-2xl ${cardCls} p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-bold ${badgeCls}">${f.badge}</span>
+                                    ${f.dayTag ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-50 text-sky-800 border border-sky-200/70">${f.dayTag}</span>` : ''}
+                                </div>
+                                <h3 class="font-black text-slate-800 text-base mt-3 mb-1.5">${f.dish}</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${f.note}</p>
+                            </div>
+                            <div>
+                                <div class="pt-3 border-t border-slate-100 text-xs font-semibold text-slate-500 mb-3">📍 ${f.loc}</div>
+                                <div class="flex items-center gap-2">
+                                    <a href="${f.mapUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200">Google Maps</a>
+                                    <a href="${f.tabelogUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200">Tabelog</a>
+                                </div>
+                            </div>
+                        </div>
+                        `;
+                    }).join('');
+                },
+
+                // 5. 預算試算（零誤差即時對帳）
+                renderBudget() {
+                    const sumEl = $('#budget-summary-cards');
+                    const catEl = $('#budget-category-list');
+                    const tbody = $('#daily-budget-tbody');
+                    const tfoot = $('#daily-budget-tfoot');
+                    if (!sumEl || !catEl) return;
+
+                    const bT = $('#curr-btn-TWD');
+                    const bJ = $('#curr-btn-JPY');
+                    if (bT && bJ) {
+                        bT.className = State.currency === 'TWD' ? 'flex-1 py-1 px-2 rounded-md bg-amber-400 text-slate-900 cursor-pointer' : 'flex-1 py-1 px-2 rounded-md text-slate-300 hover:text-white cursor-pointer';
+                        bJ.className = State.currency === 'JPY' ? 'flex-1 py-1 px-2 rounded-md bg-amber-400 text-slate-900 cursor-pointer' : 'flex-1 py-1 px-2 rounded-md text-slate-300 hover:text-white cursor-pointer';
+                    }
+
+                    const btnJr = $('#taka-btn-jr');
+                    const btnBus = $('#taka-btn-bus');
+                    if (btnJr && btnBus) {
+                        btnJr.className = State.takayamaMode === 'jr'
+                            ? 'px-2.5 py-1 rounded-lg bg-[#162F50] text-white cursor-pointer transition-all'
+                            : 'px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer transition-all';
+                        btnBus.className = State.takayamaMode === 'bus'
+                            ? 'px-2.5 py-1 rounded-lg bg-emerald-600 text-white cursor-pointer transition-all'
+                            : 'px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer transition-all';
+                    }
+
+                    const totals = {};
+                    let grand = 0;
+                    State.budget.categories.forEach(c => {
+                        const s = c.items.reduce((acc, it) => acc + it.jpy, 0);
+                        totals[c.id] = s;
+                        grand += s;
+                    });
+
+                    sumEl.innerHTML = `
+                        <div class="col-span-2 lg:col-span-1 bg-amber-400/20 border border-amber-300/40 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-amber-200">9天8夜・全包總花費</div>
+                            <div class="text-xl sm:text-2xl font-black text-amber-300 mt-1">${fmtMoney(grand)}</div>
+                            <div class="text-[11px] text-amber-100/80 mt-0.5">${fmtSubMoney(grand)}</div>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+                            <div class="text-xs text-slate-300">平均每日 (÷9天)</div>
+                            <div class="text-lg font-black text-white mt-1">${fmtMoney(grand / 9)}</div>
+                            <div class="text-[11px] text-slate-300 mt-0.5">${fmtSubMoney(grand / 9)}</div>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+                            <div class="text-xs text-slate-300">機票＋保險</div>
+                            <div class="text-lg font-black text-sky-300 mt-1">${fmtMoney(totals.flight)}</div>
+                            <div class="text-[11px] text-slate-300 mt-0.5">${fmtSubMoney(totals.flight)}</div>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+                            <div class="text-xs text-slate-300">8晚住宿＋全程交通</div>
+                            <div class="text-lg font-black text-emerald-300 mt-1">${fmtMoney(totals.hotel + totals.transport)}</div>
+                            <div class="text-[11px] text-slate-300 mt-0.5">${fmtSubMoney(totals.hotel + totals.transport)}</div>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+                            <div class="text-xs text-slate-300">9天餐費＋門票</div>
+                            <div class="text-lg font-black text-amber-200 mt-1">${fmtMoney(totals.food + totals.tickets)}</div>
+                            <div class="text-[11px] text-slate-300 mt-0.5">${fmtSubMoney(totals.food + totals.tickets)}</div>
+                        </div>
+                    `;
+
+                    const badgeMap = { sky: 'bg-sky-100 text-sky-800', emerald: 'bg-emerald-100 text-emerald-800', indigo: 'bg-indigo-100 text-indigo-800', amber: 'bg-amber-100 text-amber-900', slate: 'bg-slate-100 text-slate-700' };
+                    catEl.innerHTML = State.budget.categories.map(cat => {
+                        const s = totals[cat.id];
+                        const pct = grand > 0 ? Math.round((s / grand) * 100) : 0;
+                        return `
+                        <div class="rounded-2xl border border-slate-200/80 overflow-hidden">
+                            <div class="bg-slate-50 px-4 py-3 border-b border-slate-200/70 flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-md text-xs font-bold ${badgeMap[cat.color] || 'bg-slate-100'}">${cat.badge}</span>
+                                    <h4 class="font-black text-slate-800 text-sm">${cat.name}</h4>
+                                    <span class="text-xs text-slate-400">佔 ${pct}%</span>
+                                </div>
+                                <div class="font-black text-slate-900 text-sm">${fmtMoney(s)} <span class="text-xs font-normal text-slate-500">(${fmtSubMoney(s)})</span></div>
+                            </div>
+                            <div class="divide-y divide-slate-100">
+                                ${cat.items.map(it => `
+                                    <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                        <div>
+                                            <div class="text-xs sm:text-sm font-bold text-slate-800">${it.label}</div>
+                                            <div class="text-xs text-slate-500">${it.note}</div>
+                                        </div>
+                                        <div class="flex items-center gap-2.5 self-end sm:self-center shrink-0">
+                                            <div class="flex items-center gap-1 bg-slate-100 rounded-lg px-2 py-1 border border-slate-200">
+                                                <span class="text-xs font-bold text-slate-500">¥</span>
+                                                <input type="number" step="100" min="0" value="${it.jpy}" data-action="edit-budget" data-cat="${cat.id}" data-item="${it.id}" class="w-20 bg-transparent text-right text-xs font-black text-slate-800 focus:outline-none">
+                                            </div>
+                                            <div class="w-20 text-right text-xs font-bold text-slate-600">NT$${Math.round(it.jpy * State.exchangeRate).toLocaleString()}</div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        `;
+                    }).join('');
+
+                    if (tbody && tfoot) {
+                        const hotelCat = State.budget.categories.find(c => c.id === 'hotel');
+                        const getHotelJpy = (key) => {
+                            if (!key || !hotelCat) return 0;
+                            const found = hotelCat.items.find(i => i.id === key);
+                            return found ? found.jpy : 0;
+                        };
+
+                        let st = 0, sk = 0, sm = 0, sh = 0, sall = 0;
+                        tbody.innerHTML = State.budget.daily.map(r => {
+                            const hotelAmt = r.hotelKey ? Math.round(getHotelJpy(r.hotelKey) / (r.hotelDiv || 1)) : 0;
+                            const tot = r.transit + r.ticket + r.meal + hotelAmt;
+                            st += r.transit; sk += r.ticket; sm += r.meal; sh += hotelAmt; sall += tot;
+                            const isBday = r.day.includes('2/24');
+                            return `
+                            <tr class="${isBday ? 'bg-amber-50/70' : 'hover:bg-slate-50'}">
+                                <td class="py-2.5 px-3.5">
+                                    <div class="font-bold text-slate-800 text-xs">${r.day}・${r.city}</div>
+                                    <div class="text-[11px] text-slate-500">${r.note}</div>
+                                </td>
+                                <td class="py-2.5 px-3.5 text-xs text-slate-700">${r.transit > 0 ? fmtMoney(r.transit) : '<span class="text-slate-400">預付/飛驒號</span>'}</td>
+                                <td class="py-2.5 px-3.5 text-xs text-slate-700">${r.ticket > 0 ? fmtMoney(r.ticket) : '-'}</td>
+                                <td class="py-2.5 px-3.5 text-xs ${isBday ? 'font-black text-amber-800' : 'text-slate-700'}">${fmtMoney(r.meal)}</td>
+                                <td class="py-2.5 px-3.5 text-xs text-slate-700">${hotelAmt > 0 ? fmtMoney(hotelAmt) : '<span class="text-slate-400">返台</span>'}</td>
+                                <td class="py-2.5 px-3.5 text-right font-black text-xs text-slate-900">${fmtMoney(tot)}</td>
+                            </tr>
+                            `;
+                        }).join('');
+
+                        const prepaid = Math.max(0, grand - sall);
+                        tfoot.innerHTML = `
+                            <tr>
+                                <td class="py-2.5 px-3.5 text-xs">9 天當地支出小計</td>
+                                <td class="py-2.5 px-3.5 text-xs">${fmtMoney(st)}</td>
+                                <td class="py-2.5 px-3.5 text-xs">${fmtMoney(sk)}</td>
+                                <td class="py-2.5 px-3.5 text-xs">${fmtMoney(sm)}</td>
+                                <td class="py-2.5 px-3.5 text-xs">${fmtMoney(sh)}</td>
+                                <td class="py-2.5 px-3.5 text-right text-xs">${fmtMoney(sall)}</td>
+                            </tr>
+                            <tr class="bg-sky-50/70 text-sky-900">
+                                <td colspan="5" class="py-2.5 px-3.5 text-xs">＋ 行前預付項目（機票、D5–6 飛驒號來回、μ-SKY、犬山套票與保險）</td>
+                                <td class="py-2.5 px-3.5 text-right text-xs">${fmtMoney(prepaid)}</td>
+                            </tr>
+                            <tr class="bg-[#162F50] text-white">
+                                <td colspan="5" class="py-3 px-3.5 text-xs sm:text-sm font-black rounded-bl-xl">全趟 9天8夜 總計花費</td>
+                                <td class="py-3 px-3.5 text-right text-sm font-black text-amber-300 rounded-br-xl">${fmtMoney(grand)}</td>
+                            </tr>
+                        `;
+                    }
+                },
+
+                // 6. 4 大分類檢查清單
+                renderChecklist() {
+                    const container = $('#checklist-grid');
+                    const prog = $('#pack-progress');
+                    if (!container) return;
+                    const st = SafeStorage.get(CHECKLIST_KEY);
+                    let total = 0;
+                    let done = 0;
+
+                    container.innerHTML = DATA.CHECKLIST_GROUPS.map(group => {
+                        const groupTotal = group.items.length;
+                        let groupDone = 0;
+                        const itemsHtml = group.items.map((txt, idx) => {
+                            const key = `${group.id}-${idx}`;
+                            const ok = !!st[key];
+                            total++;
+                            if (ok) { done++; groupDone++; }
+                            return `
+                            <button type="button" data-action="toggle-check" data-key="${key}" class="w-full text-left flex items-start gap-3 p-3 rounded-xl border ${ok ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900' : 'bg-slate-50/70 border-slate-200 text-slate-700 hover:bg-slate-100'} cursor-pointer transition-colors select-none">
+                                <span class="w-5 h-5 mt-0.5 rounded-md flex items-center justify-center border ${ok ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-300'} shrink-0 text-xs font-black">${ok ? '✓' : ''}</span>
+                                <span class="text-xs sm:text-sm font-semibold leading-snug ${ok ? 'line-through opacity-75' : ''}">${txt}</span>
+                            </button>
+                            `;
+                        }).join('');
+
+                        return `
+                        <div class="rounded-2xl border border-slate-200/80 p-4 bg-white">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-slate-100">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h4 class="font-black text-slate-800 text-sm sm:text-base">${group.title}</h4>
+                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${group.badgeCls}">${group.badge}</span>
+                                </div>
+                                <span class="text-xs font-bold text-slate-500">${groupDone} / ${groupTotal}</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                                ${itemsHtml}
+                            </div>
+                        </div>
+                        `;
+                    }).join('');
+
+                    if (prog) prog.textContent = `已完成 ${done} / ${total} 項`;
+                },
+
+                // 6.5 天氣預報面板（JMA 逐日平年值 ＋ Open-Meteo JMA 即時預報連線）
+                wmoInfo(code) {
+                    if (code === 0) return { icon: '☀️', text: '晴朗' };
+                    if (code <= 3) return { icon: '⛅', text: '多雲時晴' };
+                    if (code === 45 || code === 48) return { icon: '🌫️', text: '有霧' };
+                    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { icon: '🌧️', text: '有雨' };
+                    if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) return { icon: '❄️', text: '降雪' };
+                    if (code >= 95) return { icon: '⛈️', text: '雷雨' };
+                    return { icon: '🌤️', text: '多雲' };
+                },
+
+                renderWeatherDaily() {
+                    const grid = $('#weather-daily-grid');
+                    if (!grid || !DATA.WEATHER) return;
+                    grid.innerHTML = DATA.ITINERARY.map(item => {
+                        const wx = DATA.WEATHER.DAILY[item.day];
+                        if (!wx) return '';
+                        return `
+                        <div class="rounded-xl border ${wx.isSnow ? 'border-indigo-200 bg-indigo-50/40' : 'border-slate-200/80 bg-white'} p-3 flex flex-col justify-between gap-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-black ${item.isSpecial ? 'bg-amber-400 text-slate-900' : 'bg-[#162F50] text-white'}">D${item.day}</span>
+                                    <span class="text-xs font-bold text-slate-700">${item.date}・${wx.city}</span>
+                                </div>
+                                <span class="text-xs font-black ${wx.isSnow ? 'text-indigo-800' : 'text-sky-800'}">${wx.icon} ${wx.min}°C~${wx.max}°C</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 text-[11px]">
+                                <span class="text-slate-600">${wx.note}</span>
+                                <a href="${wx.tenkiUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 hover:underline shrink-0">14天預報 ↗</a>
+                            </div>
+                        </div>
+                        `;
+                    }).join('');
+                },
+
+                renderWeatherLiveCards(resultsMap = null) {
+                    const grid = $('#weather-live-grid');
+                    if (!grid || !DATA.WEATHER) return;
+                    grid.innerHTML = DATA.WEATHER.CITIES.map(c => {
+                        const live = resultsMap && resultsMap[c.id];
+                        const isSnowCity = c.id === 'takayama';
+                        if (live) {
+                            const w = Modules.wmoInfo(live.code);
+                            return `
+                            <div class="rounded-xl border ${isSnowCity ? 'border-indigo-200 bg-indigo-50/40' : 'border-sky-200/80 bg-white'} p-3.5 flex flex-col justify-between gap-2">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <div class="text-xs font-black text-slate-800">${c.name}</div>
+                                        <div class="text-[11px] text-slate-500">${c.sub}</div>
+                                    </div>
+                                    <span class="text-2xl leading-none">${w.icon}</span>
+                                </div>
+                                <div class="flex items-baseline justify-between">
+                                    <div class="text-lg font-black ${isSnowCity ? 'text-indigo-900' : 'text-sky-900'}">${live.temp}°C</div>
+                                    <div class="text-[11px] font-bold text-slate-600">${w.text}｜今日 ${live.min}°~${live.max}°C</div>
+                                </div>
+                                <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                    <span class="text-slate-500">2月下旬平年 ${c.normal}</span>
+                                    <a href="${c.tenkiUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 hover:underline">tenki.jp ↗</a>
+                                </div>
+                            </div>
+                            `;
+                        }
+                        return `
+                        <div class="rounded-xl border ${isSnowCity ? 'border-indigo-200 bg-indigo-50/40' : 'border-slate-200/80 bg-white'} p-3.5 flex flex-col justify-between gap-2">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="text-xs font-black text-slate-800">${c.name}</div>
+                                    <div class="text-[11px] text-slate-500">${c.sub}</div>
+                                </div>
+                                <span class="text-xl">${isSnowCity ? '❄️' : '🌤️'}</span>
+                            </div>
+                            <div class="text-xs font-bold text-slate-700">2月下旬 JMA 平年：${c.normal}</div>
+                            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400">點右上角連線即時氣象</span>
+                                <a href="${c.tenkiUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 hover:underline">tenki.jp ↗</a>
+                            </div>
+                        </div>
+                        `;
+                    }).join('');
+                },
+
+                async fetchLiveWeather() {
+                    const statusEl = $('#weather-live-status');
+                    if (statusEl) statusEl.textContent = '🔄 正在向日本氣象廳模式（JMA）抓取即時天氣...';
+                    Modules.renderWeatherLiveCards(null);
+                    try {
+                        const results = {};
+                        await Promise.all(DATA.WEATHER.CITIES.map(async (c) => {
+                            const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                            const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+                            try {
+                                const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=3`;
+                                const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+                                if (!res.ok) throw new Error('HTTP ' + res.status);
+                                const json = await res.json();
+                                results[c.id] = {
+                                    temp: Math.round(json.current.temperature_2m * 10) / 10,
+                                    code: json.current.weather_code,
+                                    max: Math.round(json.daily.temperature_2m_max[0]),
+                                    min: Math.round(json.daily.temperature_2m_min[0])
+                                };
+                            } finally {
+                                if (timer) clearTimeout(timer);
+                            }
+                        }));
+                        Modules.renderWeatherLiveCards(results);
+                        if (statusEl) {
+                            const now = new Date();
+                            const hh = String(now.getHours()).padStart(2, '0');
+                            const mm = String(now.getMinutes()).padStart(2, '0');
+                            statusEl.textContent = `✅ 已同步日本氣象廳（JMA）即時資料（更新時間 ${hh}:${mm}）`;
+                        }
+                    } catch (err) {
+                        if (statusEl) {
+                            statusEl.textContent = '⚠️ 目前環境無法外部連線，已顯示 JMA 核對平年值（可點各城市 tenki.jp 查詢）';
+                        }
+                    }
+                },
+
+                // 7. 歷史典故彈窗
+                openHistory(spotKey) {
+                    const info = DATA.HISTORY[spotKey];
+                    if (!info) return;
+                    $('#history-modal-era').textContent = info.era;
+                    $('#history-modal-title').textContent = info.title;
+                    $('#history-modal-highlight').textContent = info.highlight;
+                    $('#history-modal-story').textContent = info.story;
+                    $('#history-modal-location').textContent = info.location;
+                    $('#history-modal-map').href = info.mapUrl;
+                    const modal = $('#history-modal');
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    safeIcons();
+                },
+
+                closeHistory() {
+                    const modal = $('#history-modal');
+                    if (!modal) return;
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            };
+
+            // 統一事件委派控制器
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('[data-stop-node="true"]')) return;
+
+                const el = e.target.closest('[data-action]');
+                if (!el) return;
+                const action = el.dataset.action;
+
+                if (action === 'switch-tab') {
+                    State.activeTab = el.dataset.tab;
+                    safeRun('Tabs', Modules.renderTabs);
+                } else if (action === 'select-day') {
+                    State.activeDay = el.dataset.day === 'all' ? 'all' : Number(el.dataset.day);
+                    safeRun('Map', Modules.renderMap);
+                    safeRun('DayFilter', Modules.renderDayFilter);
+                    safeRun('Itinerary', Modules.renderItinerary);
+                } else if (action === 'open-history') {
+                    safeRun('HistoryOpen', () => Modules.openHistory(el.dataset.spot));
+                } else if (action === 'close-modal' || (action === 'close-modal-backdrop' && e.target === el)) {
+                    safeRun('HistoryClose', Modules.closeHistory);
+                } else if (action === 'filter-food') {
+                    State.activeFoodRegion = el.dataset.region;
+                    safeRun('FoodGrid', Modules.renderFoodGrid);
+                } else if (action === 'set-currency') {
+                    State.currency = el.dataset.currency;
+                    safeRun('Budget', Modules.renderBudget);
+                } else if (action === 'set-takayama-mode') {
+                    const mode = el.dataset.mode;
+                    State.takayamaMode = mode;
+                    const tCat = State.budget.categories.find(c => c.id === 'transport');
+                    const t1 = tCat && tCat.items.find(i => i.id === 't1');
+                    if (t1) {
+                        if (mode === 'bus') {
+                            t1.jpy = 7080;
+                            t1.label = '🚌 Day 5–6 名鐵高速巴士來回（¥6,600）＋ 飛驒古川來回（¥480）';
+                            t1.note = '已切換為高速巴士省錢模式（較 JR 飛驒號現省 ¥5,680！）';
+                        } else {
+                            t1.jpy = 12760;
+                            t1.label = '🚆 Day 5–6 JR 特急飛驒號來回（¥12,280）＋ 飛驒古川來回（¥480）';
+                            t1.note = '💡 可點上方按鈕一鍵切換高速巴士（¥7,080，現省 ¥5,680）';
+                        }
+                    }
+                    safeRun('Budget', Modules.renderBudget);
+                } else if (action === 'reset-budget') {
+                    State.takayamaMode = 'jr';
+                    State.budget = JSON.parse(JSON.stringify(DATA.BUDGET_DEFAULT));
+                    safeRun('Budget', Modules.renderBudget);
+                } else if (action === 'toggle-check') {
+                    const key = el.dataset.key;
+                    const st = SafeStorage.get(CHECKLIST_KEY);
+                    st[key] = !st[key];
+                    SafeStorage.set(CHECKLIST_KEY, st);
+                    safeRun('Checklist', Modules.renderChecklist);
+                } else if (action === 'reset-checklist') {
+                    SafeStorage.remove(CHECKLIST_KEY);
+                    safeRun('Checklist', Modules.renderChecklist);
+                } else if (action === 'refresh-weather') {
+                    safeRun('WeatherLive', () => Modules.fetchLiveWeather());
+                }
+            });
+
+            document.addEventListener('change', (e) => {
+                const el = e.target.closest('[data-action]');
+                if (!el) return;
+                const action = el.dataset.action;
+
+                if (action === 'change-rate') {
+                    const parsed = parseFloat(el.value);
+                    if (!isNaN(parsed) && parsed > 0) {
+                        State.exchangeRate = parsed;
+                        safeRun('Budget', Modules.renderBudget);
+                    }
+                } else if (action === 'edit-budget') {
+                    const val = parseInt(el.value, 10);
+                    if (isNaN(val) || val < 0) return;
+                    const cat = State.budget.categories.find(c => c.id === el.dataset.cat);
+                    const item = cat && cat.items.find(i => i.id === el.dataset.item);
+                    if (item) {
+                        item.jpy = val;
+                        safeRun('Budget', Modules.renderBudget);
+                    }
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') safeRun('HistoryClose', Modules.closeHistory);
+            });
+
+            function bootstrap() {
+                safeRun('Map', Modules.renderMap);
+                safeRun('DayFilter', Modules.renderDayFilter);
+                safeRun('Itinerary', Modules.renderItinerary);
+                safeRun('FoodCompare', Modules.renderFoodCompare);
+                safeRun('FoodCounts', Modules.renderFoodCounts);
+                safeRun('FoodGrid', Modules.renderFoodGrid);
+                safeRun('Budget', Modules.renderBudget);
+                safeRun('Checklist', Modules.renderChecklist);
+                safeRun('WeatherDaily', Modules.renderWeatherDaily);
+                safeRun('WeatherLive', () => Modules.fetchLiveWeather());
+                safeIcons();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bootstrap);
+            } else {
+                bootstrap();
+            }
+        })();
+    </script>
+</body>
+</html>
