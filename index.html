@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>名古屋・新穗高雪山＆平湯溫泉 9 天 8 夜冬季獨旅攻略｜V8.3 定案版</title>
+  <title>名古屋・新穗高雪山＆平湯溫泉 9 天 8 夜冬季獨旅攻略｜V8.4 實戰強化版</title>
   <!-- Google Fonts: Inter + JetBrains Mono + Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -410,6 +410,8 @@
     .btn-amber:hover { background: var(--outline); color: var(--primary); }
     .btn-pos { background: var(--positive-bg); color: var(--positive); border-color: var(--positive); }
     .btn-pos:hover { background: var(--positive); color: #FFFFFF; }
+    .btn-danger { background: var(--error-bg); color: var(--error); border-color: var(--error); }
+    .btn-danger:hover { background: var(--error); color: #FFFFFF; }
     .btn-sm { min-height: 36px; padding: 0.35rem 0.65rem; font-size: 0.8125rem; }
 
     /* Stamps */
@@ -430,6 +432,93 @@
     .stamp-brass { background: var(--amber-fill); border-color: var(--outline); color: var(--tertiary); }
     .stamp-sky { background: var(--secondary-soft); border-color: var(--secondary); color: var(--secondary); }
     .stamp-pos { background: var(--positive-bg); border-color: var(--positive); color: var(--positive); }
+    .stamp-err { background: var(--error-bg); border-color: var(--error); color: var(--error); }
+
+    /* V8.4 Sub-tabs, Progress Bar & Fullscreen Point-and-Show JP Modal */
+    .subtab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--positive);
+      transition: width 240ms var(--ease-out), background-color 240ms var(--ease-out);
+    }
+    .progress-fill.is-warn { background: var(--amber-border); }
+    .progress-fill.is-over { background: var(--error); }
+    .plan-switch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--secondary-soft);
+      border: 1.5px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: 0.75rem 1rem;
+      margin-bottom: var(--space-md);
+    }
+    .plan-switch-bar.is-planb {
+      background: var(--amber-fill);
+      border-color: var(--amber-border);
+    }
+    .jp-point-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--leaf-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .jp-fullscreen-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: #0B192C;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .jp-fullscreen-backdrop.is-open { display: flex; }
+    .jp-fullscreen-card {
+      background: #FFFFFF;
+      color: #0F233C;
+      border: 4px solid var(--outline);
+      border-radius: 1rem;
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: clamp(1.25rem, 3vw, 2.5rem);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .jp-big-text {
+      font-size: clamp(1.55rem, 4.2vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.45;
+      color: #0F233C;
+      letter-spacing: 0.02em;
+      word-break: break-word;
+    }
 
     /* Timeline */
     .timeline-list {
@@ -521,7 +610,7 @@
     /* Form Controls */
     .field-group { display: flex; flex-direction: column; gap: 0.25rem; }
     .field-label { font-family: var(--font-label); font-size: var(--label-size); font-weight: 600; color: var(--on-surface-variant); }
-    .field-input {
+    .field-input, .field-select, .field-textarea {
       min-height: 44px;
       padding: 0.5rem 0.75rem;
       background: var(--surface-container-low);
@@ -530,7 +619,8 @@
       color: var(--on-surface);
       font-size: 0.9375rem;
     }
-    .field-input:focus { border-color: var(--primary); outline: 2px solid var(--primary-container); }
+    .field-textarea { min-height: 72px; resize: vertical; line-height: 1.5; }
+    .field-input:focus, .field-select:focus, .field-textarea:focus { border-color: var(--primary); outline: 2px solid var(--primary-container); }
 
     /* Checklist item */
     .check-row {
@@ -611,12 +701,12 @@
   <header class="title-band" id="page-top">
     <div class="title-band-inner">
       <div class="hero-kicker">
-        <span class="v83-badge">V8.3 定案版</span>
+        <span class="v83-badge">V8.4 實戰強化版</span>
         <span>2027/02/20 (六) – 02/28 (日)｜9 天 8 夜冬季獨旅｜台北 ⇄ 名古屋 NGO 單點進出</span>
       </div>
       <h1 class="hero-title">名古屋・新穗高雪山＆平湯溫泉 9 天 8 夜戰術手冊</h1>
       <p class="hero-lede">
-        結合 JR 東海「飛驒地區自由乘車券（巴士方案｜¥12,370）」3 日雪山溫泉遠征、週一平日入住 THE TOWER HOTEL NAGOYA、週四平日高島屋採買＆週六岐阜＋三輪神社＆大須雙贏動線，專為台灣版三星手機（無 FeliCa）實戰優化。
+        結合 JR 東海「飛驒地區自由乘車券（巴士方案｜¥12,370）」3 日雪山溫泉遠征、週一平日入住 THE TOWER HOTEL NAGOYA、週四高島屋＆週六三輪神社大須雙贏動線，並內建 <strong>旅途記帳本、日文大字指讀卡、訂位代號收納盒與 Day 5 雪天備案</strong>。
       </p>
       <div class="kpi-grid" id="hero-kpi-grid">
         <div class="figure-card">
@@ -659,10 +749,13 @@
         <i data-lucide="utensils" class="w-4 h-4"></i><span>美食＆口袋名單比對</span>
       </button>
       <button type="button" class="tab-btn" data-action="switch-tab" data-tab="panel-budget">
-        <i data-lucide="wallet" class="w-4 h-4"></i><span>預估花費試算</span>
+        <i data-lucide="wallet" class="w-4 h-4"></i><span>預估花費＆記帳本</span>
       </button>
       <button type="button" class="tab-btn" data-action="switch-tab" data-tab="panel-checklist">
         <i data-lucide="cloud-snow" class="w-4 h-4"></i><span>天氣・衣物準備＆清單</span>
+      </button>
+      <button type="button" class="tab-btn" data-action="switch-tab" data-tab="panel-toolkit">
+        <i data-lucide="briefcase" class="w-4 h-4"></i><span>隨身工具（指讀卡・訂位盒）</span>
       </button>
     </div>
   </nav>
@@ -728,19 +821,19 @@
       <div class="section-head">
         <div>
           <h2 class="section-title">實測口袋名單 vs. 避雷對照 ＆ 全區 27 間必吃攻略</h2>
-          <p class="section-sub">整合實測評價（T0 獅子丸、黑豚屋らむちぃ、味蔵天国）與避雷清單，每間皆附 Google Maps 與 Tabelog 直連。</p>
+          <p class="section-sub">嚴格整合影片實測評價（T0 獅子丸、黑豚屋らむちぃ、味蔵天国）與避雷清單，皆附 Google Maps 與 Tabelog 直連。</p>
         </div>
         <span class="stamp stamp-pos">總計收錄 27 間獨立美食卡片</span>
       </div>
       <div id="food-content-area"></div>
     </section>
 
-    <!-- PANEL 5: BUDGET CALCULATOR (ZERO ERROR RECONCILIATION) -->
+    <!-- PANEL 5: BUDGET CALCULATOR + EXPENSE LEDGER -->
     <section id="panel-budget" class="tab-panel">
       <div class="section-head">
         <div>
-          <h2 class="section-title">預估花費試算（五大類別 × 每日明細零誤差對帳）</h2>
-          <p class="section-sub">支援台幣 NT$ / 日圓 ¥ 切換、匯率微調、單項金額編輯與 CSV 匯出，即時連動每日住宿分攤並維持誤差 ¥0。</p>
+          <h2 class="section-title">預估花費零誤差試算 ＆ 旅途即時記帳本</h2>
+          <p class="section-sub">支援五大類別零誤差試算（誤差 ¥0）、實際支出記帳對照、隨身日幣現金水位追蹤與 CSV 下載。</p>
         </div>
         <span class="stamp stamp-pos" id="budget-reconcile-badge">對帳誤差：¥0（完全一致）</span>
       </div>
@@ -759,12 +852,24 @@
       <div id="checklist-content-area"></div>
     </section>
 
+    <!-- PANEL 7: V8.4 PRACTICAL TOOLKIT (JP POINT-AND-SHOW CARDS + BOOKING VAULT) -->
+    <section id="panel-toolkit" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">隨身實戰工具箱｜日文大字指讀溝通卡 ＆ 個人訂位代號收納盒</h2>
+          <p class="section-sub">專為日本現場單手操作設計：點一下放大日文給店員看、本機集中管理機票飯店預約碼並支援整站 JSON 備份。</p>
+        </div>
+        <span class="stamp stamp-brass" id="toolkit-status-badge">10 張指讀卡 · 8 組訂位槽</span>
+      </div>
+      <div id="toolkit-content-area"></div>
+    </section>
+
   </main>
 
   <!-- Footer -->
   <footer class="border-t border-slate-200 bg-white mt-6">
     <div class="max-w-[1240px] mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-      <span>名古屋進出 V8.3 冬季獨旅戰術手冊（2027/02/20 – 02/28｜Charter 獨立部署版）</span>
+      <span>名古屋進出 V8.4 冬季獨旅戰術手冊（2027/02/20 – 02/28｜Charter 實戰強化版）</span>
       <span>支援 GitHub Pages / Google Sites / 手機加入主畫面離線使用 ❄️</span>
     </div>
   </footer>
@@ -785,6 +890,37 @@
     </div>
   </div>
 
+  <!-- Full-Screen Japanese Point-and-Show Modal -->
+  <div class="jp-fullscreen-backdrop" id="jp-card-backdrop" role="dialog" aria-modal="true" aria-labelledby="jp-fs-title">
+    <div class="jp-fullscreen-card">
+      <div class="flex items-center justify-between gap-3 border-b-2 border-slate-200 pb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="stamp stamp-navy" id="jp-fs-cat">情境分類</span>
+          <span class="text-sm font-bold text-slate-600" id="jp-fs-title">卡片標題</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" data-action="close-jp-fullscreen">
+          <i data-lucide="x" class="w-4 h-4"></i><span>關閉大字卡</span>
+        </button>
+      </div>
+      <div class="py-2">
+        <div class="jp-big-text" id="jp-fs-japanese">日文內容</div>
+        <div class="mt-4 p-3 rounded bg-slate-100 text-sm font-mono text-slate-600" id="jp-fs-kana">讀音提示</div>
+      </div>
+      <div class="border-t border-slate-200 pt-3 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-sm font-bold text-slate-800" id="jp-fs-zh">中文意思</div>
+          <div class="text-xs text-amber-800 mt-0.5" id="jp-fs-tip">實戰提醒</div>
+        </div>
+        <button type="button" class="btn btn-amber btn-sm" id="jp-fs-copy-btn" data-action="copy-text" data-copy="">
+          <i data-lucide="copy" class="w-4 h-4"></i><span>複製日文</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for JSON backup restore -->
+  <input type="file" id="json-import-input" accept=".json,application/json" style="display:none;">
+
   <!-- Toast feedback -->
   <div class="toast-msg" id="app-toast" role="status" aria-live="polite"></div>
 
@@ -792,12 +928,12 @@
   <script id="app-data">
     window.TRIP_DATA = {
       meta: {
-        version: 'V8.3 定案版',
+        version: 'V8.4 實戰強化版',
         dateRange: '2027/02/20 (六) – 02/28 (日)',
         defaultRate: 0.215
       },
 
-      /* 51 組精準日本經緯度座標 */
+      /* 55 組精準日本經緯度座標（含 Day 5 Plan B 備案點位） */
       geo: {
         ngoAirport: { name: '中部國際機場 (NGO)', lat: 34.8584, lng: 136.8053 },
         meitetsuWest: { name: '名鐵名古屋站 西檢票口電梯', lat: 35.1695, lng: 136.8837 },
@@ -849,7 +985,26 @@
         osuKannon: { name: '大須商店街 ＆ 大須觀音', lat: 35.1597, lng: 136.8996 },
         kurobutaya: { name: '黑豚屋 らむちぃ (蔥花味噌豬排)', lat: 35.1670, lng: 136.9068 },
         tokonameWalk: { name: '常滑陶瓷散步道 (見守貓/土管坂)', lat: 34.8902, lng: 136.8386 },
-        flightOfDreams: { name: 'Flight of Dreams ＆ 蝦仙貝之里', lat: 34.8599, lng: 136.8091 }
+        flightOfDreams: { name: 'Flight of Dreams ＆ 蝦仙貝之里', lat: 34.8599, lng: 136.8091 },
+        hidaLimestoneCave: { name: '飛驒大鍾乳洞 (室內恆溫 12°C)', lat: 36.1714, lng: 137.4167 },
+        geroOnsen: { name: '下呂溫泉街 ＆ 免費足湯', lat: 35.8062, lng: 137.2439 },
+        geroGassho: { name: '下呂溫泉合掌村 (雪中合掌屋)', lat: 35.8141, lng: 137.2535 },
+        takayamaCafe1969: { name: '飛驒高山 1969 復古喫茶老店', lat: 36.1412, lng: 137.2589 }
+      },
+
+      /* Day 5 強風停駛・雪天備案（Plan B）完整資料 */
+      day5PlanB: {
+        title: '〔Plan B 雪天備案〕平湯之森深度泡湯＋飛驒大鍾乳洞 ／ 或 JR 免費南下「下呂溫泉」＋ 味蔵天国慶生',
+        ticket: '飛驒套票 D2（濃飛 2 日券搭至平湯＆鍾乳洞 OR 免費搭 JR 特急自由席赴下呂溫泉）',
+        savingsNote: '☔ 已啟動新穗高強風停駛備案！免付新穗高雙層纜車 ¥3,800（現省約 ¥3,000–3,800），18:30 生日晚餐「味蔵天国」完全不受影響！',
+        geoKeys: ['takayamaBus', 'hirayuNoMori', 'hidaLimestoneCave', 'geroOnsen', 'geroGassho', 'ajikuraTengoku'],
+        events: [
+          { time: '08:00', title: '查官網確認新穗高第 2 纜車因強風／暴雪停駛 → 立即啟動 Plan B', tag: '即時應變', desc: '奧飛驒冬季山岳風速變化快，若官網公告停駛或視線歸零，直接從以下「路線 B-1（溫泉＋鍾乳洞）」或「路線 B-2（免費搭 JR 去下呂溫泉）」二選一，完全不浪費生日！' },
+          { time: '09:30', title: '【路線 B-1】平湯之森雪見深度泡湯 ＋ 飛驒大鍾乳洞（洞內恆溫 12°C）', tag: '用濃飛 2 日券', desc: '免早起！搭 09:40 濃飛巴士僅坐到平湯溫泉（1 小時），於「平湯之森（¥700）」在紛飛大雪中盡情泡湯 2 小時＋享用飛驒牛咖哩午餐；回程中停「飛驒大鍾乳洞（室內恆溫 12°C 完全不受風雪影響）」賞冰柱與鐘乳石奇觀！', loreKey: 'hirayu' },
+          { time: '09:30', title: '【路線 B-2】憑飛驒套票免費搭 JR 南下「日本三大名湯・下呂溫泉」', tag: 'JR 全程免費', desc: '若暴雪不想搭山路巴士，直接走進 JR 高山站憑飛驒套票免費搭特急自由席南下 45 分鐘赴「下呂溫泉」！逛溫泉街免費足湯、訪「下呂溫泉合掌村（¥800）」看雪中合掌屋、吃「ゆあみ屋」溫泉蛋霜淇淋＆焦糖布丁！' },
+          { time: '15:30', title: '返抵高山・1969 復古喫茶喝手沖咖啡＆飯店投幣洗衣', tag: '悠閒整裝', desc: '不論選 B-1 或 B-2，皆於 15:30–16:00 從容返抵高山。可造訪 1969 年開業的復古喫茶老店暖身喝杯咖啡，再回 Gift 飯店洗衣泡湯。' },
+          { time: '18:30', title: '🎂 生日晚宴照常舉行：JA 飛驒直營「味蔵天国」炭火燒肉', tag: '風雨無阻', desc: '距飯店步行僅 5 分鐘！準時入座大啖極上 A5 飛驒牛盛合炭火燒肉慶生，完美收尾！' }
+        ]
       },
 
       /* 16 組歷史典故彈窗（含地圖連結） */
@@ -1461,6 +1616,92 @@
             '備份電子版飯店確認單、飛驒套票時間表與本 V8.3 離線手冊'
           ]
         }
+      ],
+
+      /* V8.4 隨身工具 ①：10 張本趟行程專屬日文大字指讀溝通卡 */
+      jpCards: [
+        {
+          id: 'jp_1', cat: '支付', title: '💳 三星手機感應刷卡（必用！）',
+          jp: 'クレジットカードのタッチ決済でお願いします。',
+          kana: 'Kurejitto kādo no tacchi kessai de onegaishimasu.',
+          zh: '我要用信用卡感應結帳（請勿說 Samsung Pay，避免店員誤按 iD/QUICPay）。',
+          tip: '超商、百貨、藥妝、高島屋與餐飲結帳萬用神句！'
+        },
+        {
+          id: 'jp_2', cat: '支付', title: '📲 詢問是否支援 PayPay 掃碼（全支付/街口）',
+          jp: 'PayPay（ペイペイ）で支払えますか？',
+          kana: 'Peipei de shiharaemasu ka?',
+          zh: '請問這裡可以用 PayPay 付款嗎？',
+          tip: '高山老街、岐阜川原町、大須商店街看到紅白 PayPay 立牌直接問！'
+        },
+        {
+          id: 'jp_3', cat: '交通劃位', title: '🚆 JR 窗口買飛驒套票＆劃左側 A 席',
+          jp: '「飛騨エリアフリーきっぷ（バスコース）」を1枚購入したいです。特急ひだの指定席は進行方向の左側（A席）をお願いします。',
+          kana: 'Hida eria furī kippu (basu kōsu) o ichimai kōnyū shitai desu. Tokkyū Hida no shiteiseki wa hidarigawa (A-seki) o onegaishimasu.',
+          zh: '我要買 1 張「飛驒地區自由乘車券（巴士方案）」。特急飛驒號指定席請幫我劃行進方向的左側（A 席）。',
+          tip: 'Day 1 18:20 抵 JR 名古屋站綠色窗口直接秀給站務員看，一次搞定 D4 去程與 D6 回程！'
+        },
+        {
+          id: 'jp_4', cat: '交通劃位', title: '🚌 高山濃飛巴士兌換「新穗高 2 日券」',
+          jp: 'この引換券で「高山＆新穂高フリー乗車券」に交換してください。',
+          kana: 'Kono hikikaeken de "Takayama & Shinhotaka furī jōshaken" ni kōkan shite kudasai.',
+          zh: '請幫我用這張引換券兌換「高山＆新穗高 2 日自由乘車券」。',
+          tip: 'Day 4 12:00 抵達高山站後，第一站走進旁邊濃飛巴士總站櫃檯使用。'
+        },
+        {
+          id: 'jp_5', cat: '飯店行李', title: '🧳 續住飯店詢問跨段寄放大行李箱（D4–D6）',
+          jp: '2月25日にまたこちらに宿泊します。それまでスーツケースを1つ預かっていただけますか？',
+          kana: 'Nigatsu nijūgonichi ni mata kochira ni shukuhaku shimasu. Sore made sūtsukēsu o hitotsu azukatte itadakemasu ka?',
+          zh: '我 2 月 25 日會再回來入住貴飯店，請問那之前可以免費寄放 1 個行李箱嗎？',
+          tip: '若飯店答應免費寄放，立刻現省名古屋站 3 日大型寄物櫃 ¥2,400！'
+        },
+        {
+          id: 'jp_6', cat: '餐廳泡湯', title: '🍽️ 熱田蓬萊軒現場登記 11:30 第一輪（獨旅 1 位）',
+          jp: '1名です。名前を記入して、11時半の案内を待ってもよろしいでしょうか？',
+          kana: 'Ichimei desu. Namae o kinyū shite, jūichiji-han no annai o matte mo yoroshii deshō ka?',
+          zh: '我 1 位。請問可以先登記姓名，等 11:30 第一輪帶位嗎？',
+          tip: 'Day 2 10:15 抵達熱田蓬萊軒神宮店門口時使用，登記完即可去逛熱田神宮！'
+        },
+        {
+          id: 'jp_7', cat: '餐廳泡湯', title: '🥩 味蔵天国／うな富士預約報到（自動代入姓氏）',
+          jp: '予約している {LASTNAME} です。1名です。',
+          kana: 'Yoyaku shite iru {LASTNAME} desu. Ichimei desu.',
+          zh: '我是有預約的 {LASTNAME}，1 位用餐。',
+          tip: '請先在上方填入護照英文姓氏，就會自動代入！Day 5 味蔵天国與 Day 7 うな富士報到必備。'
+        },
+        {
+          id: 'jp_8', cat: '餐廳泡湯', title: '♨️ 平湯之森日歸泡湯＋購買小毛巾',
+          jp: '日帰り入浴1名と、フェイスタオルを1枚お願いします。',
+          kana: 'Higaeri nyūyoku ichimei to, feisu taoru o ichimai onegaishimasu.',
+          zh: '請問日歸泡湯 1 位，再加買 1 條洗臉毛巾（¥700 + ¥200）。',
+          tip: 'Day 5 13:30 抵達平湯之森櫃檯直接出示（備妥現金 ¥900）。'
+        },
+        {
+          id: 'jp_9', cat: '交通劃位', title: '🏯 出示一日券詢問門票折扣（名古屋城／文化館）',
+          jp: 'この一日乗車券を提示すると割引はありますか？',
+          kana: 'Kono ichinichi jōshaken o teiji suru to waribiki wa arimasu ka?',
+          zh: '請問出示這張一日乘車券有門票折扣嗎？',
+          tip: 'Day 2 名古屋城出示週末環保券（¥500→¥400）、Day 7 TOYOTA 館＆德川園出示 Me~guru 券必用！'
+        },
+        {
+          id: 'jp_10', cat: '支付', title: '🛍️ 高島屋／大須／藥妝免稅結帳（Tax-Free）',
+          jp: '免税（タックスフリー）の手続きをお願いします。パスポートはこちらです。',
+          kana: 'Menzei (takkusu furī) no tetsuzuki o onegaishimasu. Pasupōto wa kochira desu.',
+          zh: '請問可以辦理免稅手續嗎？這是我的護照。',
+          tip: 'Day 6 高島屋、Day 8 大須商店街與藥妝單店滿 ¥5,500（含稅）結帳必備。'
+        }
+      ],
+
+      /* V8.4 隨身工具 ②：8 組個人訂位代號收納盒預設槽位 */
+      bookingDefaults: [
+        { id: 'vk_flight', icon: '✈️', title: '台北 ⇄ 名古屋（NGO）來回機票', sub: '2/20 去程 · 2/28 回程（星宇／華航／長榮）', code: '', detail: '航班號 / 起降時間 / 航廈 / 座位：', status: '待預訂' },
+        { id: 'vk_h_ng1', icon: '🏨', title: '名古屋站大本營飯店（前段 2 晚）', sub: '2/20 (六) – 2/22 (一)｜里士滿或 VIA INN', code: '', detail: '訂房平台 / 確認信箱 / Check-in 18:45：', status: '待預訂' },
+        { id: 'vk_h_tower', icon: '🗼', title: 'THE TOWER HOTEL NAGOYA（週一平日 1 晚）', sub: '2/22 (一) – 2/23 (二)｜鐵塔南側專屬入口', code: '', detail: '房型 / 是否含早餐 / 備註：', status: '待預訂' },
+        { id: 'vk_h_gift', icon: '♨️', title: 'Hotel and Spa Gift TAKAYAMA（連住 2 晚）', sub: '2/23 (二) – 2/25 (四)｜含 2/24 🎂 生日夜', code: '', detail: '房型 / 頂樓露天溫泉＆宵夜時段：', status: '待預訂' },
+        { id: 'vk_h_ng2', icon: '🏨', title: '名古屋站大本營飯店（後段連住 3 晚）', sub: '2/25 (四) – 2/28 (日)｜同飯店續住', code: '', detail: '大行李箱 D4–D6 寄放確認紀錄：', status: '待預訂' },
+        { id: 'vk_hida', icon: '🚆', title: 'JR 飛驒套票 e5489 取票碼 ＆ 飛驒號指定席', sub: 'D4 去程左側 A 席 · D6 回程左側 A 席', code: '', detail: '取票密碼 / D4 車次座位 / D6 車次座位：', status: '待預訂' },
+        { id: 'vk_dining', icon: '🎂', title: '重點餐廳預約代號（味蔵天国／うな富士）', sub: '2/24 18:30 味蔵天国 · 2/26 18:30 炭燒うな富士', code: '', detail: '預約姓名 / 確認號碼 / 備註：', status: '待預訂' },
+        { id: 'vk_esim', icon: '🛡️', title: '日本 9 日 eSIM ＆ 雪季旅平險保單', sub: 'Visit Japan Web · 海外急難救助專線', code: '', detail: '保單號碼 / 24H 急難專線 / eSIM ICCID：', status: '待預訂' }
       ]
     };
   </script>
@@ -1473,14 +1714,15 @@
       var DATA = window.TRIP_DATA;
       if (!DATA) return;
 
-      var STORAGE_KEY = 'nagoya_v83_charter_state';
+      var STORAGE_KEY = 'nagoya_v84_charter_state';
+      var LEGACY_KEY = 'nagoya_v83_charter_state';
       var memStore = {};
 
       /* SafeStorage: 支援 GitHub Pages (localStorage) + iFrame/沙盒降級記憶體 */
       var SafeStorage = {
         load: function () {
           try {
-            var raw = window.localStorage.getItem(STORAGE_KEY);
+            var raw = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem(LEGACY_KEY);
             if (raw) return JSON.parse(raw);
           } catch (e) {}
           return memStore[STORAGE_KEY] || null;
@@ -1496,14 +1738,25 @@
       var appState = {
         activeTab: 'panel-itinerary',
         selectedDay: 0,
+        day5Mode: 'planA', // 'planA' | 'planB'
         foodRegion: 'ALL',
         foodQuery: '',
         currency: 'TWD',
         rate: DATA.meta.defaultRate,
+        budgetSubTab: 'estimate', // 'estimate' | 'expenses'
         budgetOverrides: {},
+        cashInitialJpy: 35000,
+        expenses: [],
+        expenseFilterDay: 'ALL',
+        expenseFilterCat: 'ALL',
         weatherScenario: 'normal',
         checkedItems: {},
-        hideChecked: false
+        hideChecked: false,
+        toolkitSubTab: 'jpcards', // 'jpcards' | 'vault'
+        jpCardCat: 'ALL',
+        passportLastName: '',
+        customJpCards: [],
+        bookings: JSON.parse(JSON.stringify(DATA.bookingDefaults))
       };
 
       var liveWeatherCache = null;
@@ -1587,9 +1840,32 @@
         } catch (e) {}
       }
 
+      /* 依 Day 5 Plan A / Plan B 取得當日有效景點座標清單 */
+      function getEffectiveDayData(dayObj) {
+        if (dayObj && dayObj.day === 5 && appState.day5Mode === 'planB' && DATA.day5PlanB) {
+          return {
+            day: 5,
+            date: dayObj.date,
+            hub: '奧飛驒・下呂（雪天備案）',
+            tempRange: dayObj.tempRange,
+            tempNote: dayObj.tempNote,
+            tenkiUrl: dayObj.tenkiUrl,
+            hotel: dayObj.hotel,
+            title: DATA.day5PlanB.title,
+            ticket: DATA.day5PlanB.ticket,
+            geoKeys: DATA.day5PlanB.geoKeys,
+            events: DATA.day5PlanB.events,
+            isPlanB: true,
+            savingsNote: DATA.day5PlanB.savingsNote
+          };
+        }
+        return dayObj;
+      }
+
       /* 建立官方 Google Maps 純景點路線網址 */
       function buildDailyMapUrl(dayObj) {
-        var pts = dayObj.geoKeys.map(function (k) { return DATA.geo[k]; }).filter(Boolean);
+        var eff = getEffectiveDayData(dayObj);
+        var pts = eff.geoKeys.map(function (k) { return DATA.geo[k]; }).filter(Boolean);
         if (pts.length < 2) {
           if (pts.length === 1) {
             return 'https://www.google.com/maps/search/?api=1&query=' + pts[0].lat + ',' + pts[0].lng;
@@ -1780,9 +2056,10 @@
           return;
         }
 
-        var d = DATA.days.find(function (x) { return x.day === appState.selectedDay; });
-        if (!d) return;
-        var dailyUrl = buildDailyMapUrl(d);
+        var dRaw = DATA.days.find(function (x) { return x.day === appState.selectedDay; });
+        if (!dRaw) return;
+        var d = getEffectiveDayData(dRaw);
+        var dailyUrl = buildDailyMapUrl(dRaw);
 
         var out = [];
         out.push('<article class="panel-card mb-4">');
@@ -1802,6 +2079,20 @@
         out.push('<button type="button" class="btn btn-amber btn-sm" data-action="open-gps" data-day="' + d.day + '"><i data-lucide="map-pin" class="w-4 h-4"></i><span>GPS 座標 (' + d.geoKeys.length + ' 站)</span></button>');
         out.push('</div>');
         out.push('</div>');
+
+        /* V8.4 功能 ④：Day 5 新穗高強風停駛 Plan A / Plan B 一鍵切換器 */
+        if (d.day === 5) {
+          var isB = appState.day5Mode === 'planB';
+          out.push('<div class="plan-switch-bar' + (isB ? ' is-planb' : '') + '">');
+          out.push('<div class="text-xs sm:text-sm font-bold ' + (isB ? 'text-amber-950' : 'text-sky-950') + '">');
+          out.push(isB ? escapeHtml(d.savingsNote) : '🚡 <strong>新穗高纜車天氣應變開關：</strong>若當早 08:00 遇強風停駛，點右側按鈕立即切換雪天備案（平湯大鍾乳洞／免費 JR 下呂溫泉）！');
+          out.push('</div>');
+          out.push('<div class="flex flex-wrap gap-2 shrink-0">');
+          out.push('<button type="button" class="btn btn-secondary btn-sm' + (!isB ? ' is-active' : '') + '" data-action="set-day5-mode" data-mode="planA">🚡 Plan A：新穗高纜車</button>');
+          out.push('<button type="button" class="btn btn-amber btn-sm' + (isB ? ' is-active' : '') + '" data-action="set-day5-mode" data-mode="planB">☔ Plan B：強風停駛備案</button>');
+          out.push('</div>');
+          out.push('</div>');
+        }
 
         out.push('<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm mb-4 bg-slate-50 p-3 rounded border border-slate-200">');
         out.push('<div><strong>使用交通票券：</strong>' + escapeHtml(d.ticket) + '</div>');
@@ -2153,6 +2444,19 @@
         updateHeroTotals(m);
 
         var out = [];
+
+        /* V8.4 子分頁切換：預算試算 vs. 旅途即時記帳本 */
+        var expTotalJpy = appState.expenses.reduce(function (acc, it) { return acc + (Number(it.jpy) || 0); }, 0);
+        out.push('<div class="subtab-bar">');
+        out.push('<button type="button" class="btn btn-secondary btn-sm' + (appState.budgetSubTab === 'estimate' ? ' is-active' : '') + '" data-action="set-budget-subtab" data-subtab="estimate"><i data-lucide="calculator" class="w-4 h-4"></i><span>預算試算＆零誤差對帳</span></button>');
+        out.push('<button type="button" class="btn btn-secondary btn-sm' + (appState.budgetSubTab === 'expenses' ? ' is-active' : '') + '" data-action="set-budget-subtab" data-subtab="expenses"><i data-lucide="receipt" class="w-4 h-4"></i><span>旅途即時記帳本 (' + appState.expenses.length + ' 筆 · ' + formatMoney(expTotalJpy) + ')</span></button>');
+        out.push('</div>');
+
+        if (appState.budgetSubTab === 'expenses') {
+          renderExpenseLedger(area, out, m);
+          return;
+        }
+
         out.push('<div class="panel-card mb-6 grid grid-cols-1 md:grid-cols-4 gap-4 items-end">');
         out.push('<div class="field-group"><span class="field-label">顯示幣別切換</span><div class="flex gap-2">');
         out.push('<button type="button" class="btn btn-secondary flex-1' + (appState.currency === 'TWD' ? ' is-active' : '') + '" data-action="set-currency" data-cur="TWD">台幣 NT$</button>');
@@ -2273,6 +2577,111 @@
               '<tr><td colspan="5">對帳總和（當地小計 ＋ 行前預付 ＝ 五大類別總計）｜對帳誤差：¥' + formatNumber(m.errorDelta) + '</td><td class="num text-emerald-800">' + formatMoney(m.reconciledTotal) + '</td></tr>';
           }
         }
+      }
+
+      /* ================= V8.4 功能 ①：旅途即時記帳本（實際花費 vs. 預算對照） ================= */
+      function renderExpenseLedger(area, prefixHtml, budgetModel) {
+        var out = prefixHtml || [];
+        var budgetTotal = budgetModel.grandTotal;
+        var spentTotal = 0;
+        var cashSpent = 0;
+        var payTotals = { '💴 日幣現金': 0, '💳 信用卡感應': 0, '🚃 實體IC卡': 0, '📲 PayPay': 0 };
+        var catTotals = { '餐飲': 0, '交通': 0, '住宿': 0, '門票溫泉寄物': 0, '購物伴手禮': 0, '其他': 0 };
+
+        appState.expenses.forEach(function (ex) {
+          var v = Number(ex.jpy) || 0;
+          spentTotal += v;
+          if (ex.payment === '💴 日幣現金') cashSpent += v;
+          payTotals[ex.payment] = (payTotals[ex.payment] || 0) + v;
+          catTotals[ex.category] = (catTotals[ex.category] || 0) + v;
+        });
+
+        var remainBudget = budgetTotal - spentTotal;
+        var pctUsed = budgetTotal > 0 ? Math.round((spentTotal / budgetTotal) * 100) : 0;
+        var cashRemain = (Number(appState.cashInitialJpy) || 35000) - cashSpent;
+        var barCls = pctUsed > 100 ? ' is-over' : (pctUsed >= 85 ? ' is-warn' : '');
+
+        /* 4 KPI Cards */
+        out.push('<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">');
+        out.push('<div class="figure-card"><div class="figure-label"><span>目前實際總支出</span><i data-lucide="receipt" class="w-4 h-4"></i></div><div class="figure-value">' + formatMoney(spentTotal) + '</div><div class="figure-delta">' + (appState.currency === 'TWD' ? '¥' + formatNumber(spentTotal) : 'NT$' + formatNumber(spentTotal * appState.rate)) + '（共 ' + appState.expenses.length + ' 筆）</div></div>');
+        out.push('<div class="figure-card"><div class="figure-label"><span>預算剩餘額度 (vs ' + formatMoney(budgetTotal) + ')</span></div><div class="figure-value ' + (remainBudget < 0 ? 'text-rose-700' : 'text-emerald-800') + '">' + (remainBudget < 0 ? '-' : '') + formatMoney(Math.abs(remainBudget)) + '</div><div class="figure-delta">已消耗總預算 ' + pctUsed + '%</div></div>');
+        out.push('<div class="figure-card"><div class="figure-label"><span>💴 隨身日幣現金剩餘水位</span></div><div class="figure-value ' + (cashRemain < 5000 ? 'text-rose-700' : 'text-sky-800') + '" data-role="cash-remain-val">¥' + formatNumber(cashRemain) + '</div><div class="figure-delta" data-role="cash-remain-sub">已花現金 ¥' + formatNumber(cashSpent) + ' / 初始 ¥' + formatNumber(appState.cashInitialJpy) + '</div></div>');
+        out.push('<div class="figure-card"><div class="figure-label"><span>自訂攜帶日幣現金基準 (¥)</span></div><input type="number" min="0" step="1000" value="' + appState.cashInitialJpy + '" data-action="edit-cash-initial" class="field-input font-mono w-full" style="min-height:38px;padding:0.25rem 0.5rem;"><div class="figure-delta">預設建議帶 ¥35,000（名城/寄物/平湯）</div></div>');
+        out.push('</div>');
+
+        /* Progress Bar */
+        out.push('<div class="panel-card mb-6">');
+        out.push('<div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5"><span>全趟預算消耗進度（基準 ¥' + formatNumber(budgetTotal) + '）</span><span>' + pctUsed + '%</span></div>');
+        out.push('<div class="progress-track"><div class="progress-fill' + barCls + '" style="width:' + Math.min(100, pctUsed) + '%;"></div></div>');
+        out.push('<div class="flex flex-wrap gap-3 mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600">');
+        Object.keys(payTotals).forEach(function (pk) {
+          out.push('<span class="stamp">' + pk + '：<strong>¥' + formatNumber(payTotals[pk]) + '</strong></span>');
+        });
+        out.push('</div>');
+        out.push('</div>');
+
+        /* Quick Add Expense Form */
+        var dayOpts = ['行前預付', 'Day 1 (2/20)', 'Day 2 (2/21)', 'Day 3 (2/22)', 'Day 4 (2/23)', 'Day 5 (2/24🎂)', 'Day 6 (2/25)', 'Day 7 (2/26)', 'Day 8 (2/27)', 'Day 9 (2/28)'];
+        var catOpts = ['餐飲', '交通', '門票溫泉寄物', '購物伴手禮', '住宿', '其他'];
+        var payOpts = ['💴 日幣現金', '💳 信用卡感應', '🚃 實體IC卡', '📲 PayPay'];
+
+        out.push('<form id="expense-add-form" class="panel-card mb-6" data-action="submit-expense">');
+        out.push('<h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2"><i data-lucide="plus-circle" class="w-4 h-4 text-sky-700"></i>快速記一筆旅途支出（自動存入本機）</h3>');
+        out.push('<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">');
+        out.push('<div class="field-group"><label class="field-label" for="exp-day">日期</label><select id="exp-day" class="field-select">' + dayOpts.map(function (o) { return '<option value="' + o + '">' + o + '</option>'; }).join('') + '</select></div>');
+        out.push('<div class="field-group"><label class="field-label" for="exp-cat">分類</label><select id="exp-cat" class="field-select">' + catOpts.map(function (o) { return '<option value="' + o + '">' + o + '</option>'; }).join('') + '</select></div>');
+        out.push('<div class="field-group"><label class="field-label" for="exp-pay">支付方式</label><select id="exp-pay" class="field-select">' + payOpts.map(function (o) { return '<option value="' + o + '">' + o + '</option>'; }).join('') + '</select></div>');
+        out.push('<div class="field-group lg:col-span-2"><label class="field-label" for="exp-label">品項說明</label><input id="exp-label" type="text" class="field-input" placeholder="例如：味蔵天国飛驒牛、平湯之森溫泉..." required></div>');
+        out.push('<div class="field-group"><label class="field-label" for="exp-jpy">金額 (日圓 ¥)</label><input id="exp-jpy" type="number" min="1" step="1" class="field-input font-mono" placeholder="例：3800" required></div>');
+        out.push('</div>');
+        out.push('<div class="mt-3 flex flex-wrap items-center justify-between gap-2">');
+        out.push('<span class="text-xs text-slate-500">提示：選擇「💴 日幣現金」會自動從上方隨身現金水位扣除！</span>');
+        out.push('<button type="submit" class="btn btn-primary btn-sm"><i data-lucide="plus" class="w-4 h-4"></i><span>新增支出紀錄</span></button>');
+        out.push('</div>');
+        out.push('</form>');
+
+        /* Filter & Actions */
+        out.push('<div class="flex flex-wrap items-center justify-between gap-2 mb-3">');
+        out.push('<div class="flex flex-wrap items-center gap-2">');
+        out.push('<select data-action="filter-expense-day" class="field-select" style="min-height:36px;padding:0.25rem 0.5rem;font-size:0.8125rem;"><option value="ALL"' + (appState.expenseFilterDay === 'ALL' ? ' selected' : '') + '>全部天數</option>' + dayOpts.map(function (o) { return '<option value="' + o + '"' + (appState.expenseFilterDay === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select>');
+        out.push('<select data-action="filter-expense-cat" class="field-select" style="min-height:36px;padding:0.25rem 0.5rem;font-size:0.8125rem;"><option value="ALL"' + (appState.expenseFilterCat === 'ALL' ? ' selected' : '') + '>全部分類</option>' + catOpts.map(function (o) { return '<option value="' + o + '"' + (appState.expenseFilterCat === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select>');
+        out.push('</div>');
+        out.push('<div class="flex flex-wrap gap-2">');
+        out.push('<button type="button" class="btn btn-secondary btn-sm" data-action="export-expenses-csv"><i data-lucide="download" class="w-4 h-4"></i><span>下載記帳 CSV</span></button>');
+        if (appState.expenses.length > 0) {
+          out.push('<button type="button" class="btn btn-danger btn-sm" data-action="clear-expenses" data-armed="false">清空紀錄</button>');
+        }
+        out.push('</div>');
+        out.push('</div>');
+
+        var filtered = appState.expenses.filter(function (ex) {
+          var okD = appState.expenseFilterDay === 'ALL' || ex.day === appState.expenseFilterDay;
+          var okC = appState.expenseFilterCat === 'ALL' || ex.category === appState.expenseFilterCat;
+          return okD && okC;
+        });
+
+        if (filtered.length === 0) {
+          out.push('<div class="panel-card text-center py-8 text-sm text-slate-500">目前尚無符合條件的實際支出紀錄，出發後隨手記一筆即可自動追蹤預算與現金水位！</div>');
+        } else {
+          var filtSum = filtered.reduce(function (a, b) { return a + (Number(b.jpy) || 0); }, 0);
+          out.push('<div class="data-table-wrap"><table class="data-table">');
+          out.push('<thead><tr><th>天數</th><th>分類</th><th>品項說明</th><th>支付方式</th><th class="num">日圓 (¥)</th><th class="num">台幣 (NT$)</th><th class="num">操作</th></tr></thead><tbody>');
+          filtered.forEach(function (ex) {
+            out.push('<tr>');
+            out.push('<td class="font-mono text-xs whitespace-nowrap">' + escapeHtml(ex.day) + '</td>');
+            out.push('<td><span class="stamp stamp-navy">' + escapeHtml(ex.category) + '</span></td>');
+            out.push('<td class="font-semibold text-slate-900">' + escapeHtml(ex.label) + '</td>');
+            out.push('<td class="text-xs whitespace-nowrap">' + escapeHtml(ex.payment) + '</td>');
+            out.push('<td class="num font-bold">¥' + formatNumber(ex.jpy) + '</td>');
+            out.push('<td class="num text-sky-800">NT$' + formatNumber(ex.jpy * appState.rate) + '</td>');
+            out.push('<td class="num"><button type="button" class="btn btn-secondary btn-sm" style="min-height:28px;padding:0.15rem 0.45rem;font-size:0.75rem;" data-action="delete-expense" data-id="' + escapeHtml(ex.id) + '">刪除</button></td>');
+            out.push('</tr>');
+          });
+          out.push('</tbody><tfoot><tr><td colspan="4">目前篩選小計（共 ' + filtered.length + ' 筆）</td><td class="num">¥' + formatNumber(filtSum) + '</td><td class="num">NT$' + formatNumber(filtSum * appState.rate) + '</td><td></td></tr></tfoot></table></div>');
+        }
+
+        area.innerHTML = out.join('');
+        refreshIcons();
       }
 
       /* ================= TAB 6: LIVE JMA WEATHER, GEAR, WARNINGS, SAMSUNG, 36-ITEM CHECKLIST ================= */
@@ -2485,6 +2894,173 @@
         refreshIcons();
       }
 
+      /* ================= TAB 7: V8.4 TOOLKIT (JP POINT-AND-SHOW CARDS + BOOKING VAULT) ================= */
+      function formatJpText(raw) {
+        var name = (appState.passportLastName || '').trim() || '（您的姓氏）';
+        return String(raw).replace(/\{LASTNAME\}/g, name);
+      }
+
+      function getAllJpCards() {
+        return DATA.jpCards.concat(appState.customJpCards || []);
+      }
+
+      function openJpFullscreen(cardId) {
+        var card = getAllJpCards().find(function (c) { return c.id === cardId; });
+        if (!card) return;
+        var backdrop = document.getElementById('jp-card-backdrop');
+        if (!backdrop) return;
+        var jpFormatted = formatJpText(card.jp);
+        var kanaFormatted = formatJpText(card.kana || '');
+        var zhFormatted = formatJpText(card.zh || '');
+        document.getElementById('jp-fs-cat').textContent = card.cat;
+        document.getElementById('jp-fs-title').textContent = card.title;
+        document.getElementById('jp-fs-japanese').textContent = jpFormatted;
+        document.getElementById('jp-fs-kana').textContent = kanaFormatted || '直接將螢幕畫面給日本店員閱讀即可';
+        document.getElementById('jp-fs-zh').textContent = '中文意思：' + zhFormatted;
+        document.getElementById('jp-fs-tip').textContent = card.tip ? ('💡 ' + card.tip) : '';
+        var copyBtn = document.getElementById('jp-fs-copy-btn');
+        if (copyBtn) copyBtn.setAttribute('data-copy', jpFormatted);
+        backdrop.classList.add('is-open');
+        refreshIcons();
+      }
+
+      function closeJpFullscreen() {
+        var backdrop = document.getElementById('jp-card-backdrop');
+        if (backdrop) backdrop.classList.remove('is-open');
+      }
+
+      function renderToolkit() {
+        var area = document.getElementById('toolkit-content-area');
+        var badge = document.getElementById('toolkit-status-badge');
+        var allCards = getAllJpCards();
+        var bookings = appState.bookings || [];
+        var doneBookings = bookings.filter(function (b) { return b.status === '已預訂' || b.status === '已完成'; }).length;
+        if (badge) {
+          badge.textContent = allCards.length + ' 張指讀卡 · 訂位已備妥 ' + doneBookings + '/' + bookings.length;
+        }
+        if (!area) return;
+
+        var out = [];
+        out.push('<div class="subtab-bar">');
+        out.push('<button type="button" class="btn btn-secondary btn-sm' + (appState.toolkitSubTab === 'jpcards' ? ' is-active' : '') + '" data-action="set-toolkit-subtab" data-subtab="jpcards"><i data-lucide="message-square" class="w-4 h-4"></i><span>🗣️ 日文大字指讀溝通卡 (' + allCards.length + ')</span></button>');
+        out.push('<button type="button" class="btn btn-secondary btn-sm' + (appState.toolkitSubTab === 'vault' ? ' is-active' : '') + '" data-action="set-toolkit-subtab" data-subtab="vault"><i data-lucide="key-round" class="w-4 h-4"></i><span>🔐 個人訂位代號收納盒 (' + doneBookings + '/' + bookings.length + ') ＆ JSON 備份</span></button>');
+        out.push('</div>');
+
+        if (appState.toolkitSubTab === 'jpcards') {
+          /* Passport Last Name + Category Filter */
+          out.push('<div class="panel-card mb-4 flex flex-wrap items-end justify-between gap-4">');
+          out.push('<div class="field-group" style="min-width:240px;flex:1;">');
+          out.push('<label class="field-label" for="passport-lastname-input">我的護照英文姓氏（自動代入餐廳預約報到卡）</label>');
+          out.push('<input id="passport-lastname-input" type="text" class="field-input font-mono" value="' + escapeHtml(appState.passportLastName) + '" placeholder="例如：CHEN 或 LIN" data-action="edit-passport-name">');
+          out.push('</div>');
+          out.push('<div class="flex flex-wrap gap-2">');
+          ['ALL', '支付', '交通劃位', '飯店行李', '餐廳泡湯', '自訂'].forEach(function (cat) {
+            var count = cat === 'ALL' ? allCards.length : allCards.filter(function (c) { return c.cat === cat; }).length;
+            var label = cat === 'ALL' ? '全部' : cat;
+            out.push('<button type="button" class="btn btn-secondary btn-sm' + (appState.jpCardCat === cat ? ' is-active' : '') + '" data-action="filter-jp-cat" data-cat="' + cat + '">' + label + ' (' + count + ')</button>');
+          });
+          out.push('</div>');
+          out.push('</div>');
+
+          var filteredCards = allCards.filter(function (c) {
+            return appState.jpCardCat === 'ALL' || c.cat === appState.jpCardCat;
+          });
+
+          out.push('<div class="card-grid-2 mb-6">');
+          filteredCards.forEach(function (c) {
+            var jpTxt = formatJpText(c.jp);
+            var zhTxt = formatJpText(c.zh);
+            out.push('<article class="jp-point-card">');
+            out.push('<div>');
+            out.push('<div class="flex items-center justify-between gap-2 mb-2">');
+            out.push('<span class="stamp stamp-navy">' + escapeHtml(c.cat) + '</span>');
+            if (c.isCustom) {
+              out.push('<button type="button" class="text-xs text-rose-700 font-semibold underline bg-transparent border-0 cursor-pointer" data-action="delete-jp-card" data-id="' + escapeHtml(c.id) + '">刪除自訂卡</button>');
+            }
+            out.push('</div>');
+            out.push('<h3 class="text-base font-bold text-slate-900 mb-2">' + escapeHtml(c.title) + '</h3>');
+            out.push('<div class="p-3 rounded bg-slate-50 border border-slate-200 text-base font-bold text-slate-900 leading-snug mb-2" data-jp-raw="' + escapeHtml(c.jp) + '">' + escapeHtml(jpTxt) + '</div>');
+            out.push('<p class="text-xs text-slate-600 m-0" data-zh-raw="' + escapeHtml(c.zh) + '">' + escapeHtml(zhTxt) + '</p>');
+            if (c.tip) {
+              out.push('<p class="text-xs text-amber-800 mt-1 mb-0">💡 ' + escapeHtml(c.tip) + '</p>');
+            }
+            out.push('</div>');
+            out.push('<div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">');
+            out.push('<button type="button" class="btn btn-primary btn-sm flex-1" data-action="open-jp-fullscreen" data-id="' + escapeHtml(c.id) + '"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span>全螢幕放大給店員看</span></button>');
+            out.push('<button type="button" class="btn btn-secondary btn-sm" data-action="copy-text" data-copy="' + escapeHtml(jpTxt) + '"><i data-lucide="copy" class="w-3.5 h-3.5"></i><span>複製</span></button>');
+            out.push('</div>');
+            out.push('</article>');
+          });
+          out.push('</div>');
+
+          /* Add Custom JP Card Form */
+          out.push('<form id="jp-custom-form" class="panel-card" data-action="submit-jp-card">');
+          out.push('<h3 class="text-base font-bold text-slate-900 mb-3">＋ 新增自訂日文指讀卡（現場臨時溝通超方便）</h3>');
+          out.push('<div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">');
+          out.push('<div class="field-group"><label class="field-label" for="jp-new-title">卡片標題</label><input id="jp-new-title" type="text" class="field-input" placeholder="例：請幫我少冰去蔥" required></div>');
+          out.push('<div class="field-group md:col-span-2"><label class="field-label" for="jp-new-jp">日文顯示內容</label><input id="jp-new-jp" type="text" class="field-input" placeholder="例：氷少なめでお願いします。" required></div>');
+          out.push('</div>');
+          out.push('<div class="flex flex-wrap items-end justify-between gap-3">');
+          out.push('<div class="field-group flex-1" style="min-width:220px;"><label class="field-label" for="jp-new-zh">中文備註（選填）</label><input id="jp-new-zh" type="text" class="field-input" placeholder="給自己看的中文說明"></div>');
+          out.push('<button type="submit" class="btn btn-amber btn-sm"><i data-lucide="plus" class="w-4 h-4"></i><span>加入我的指讀卡</span></button>');
+          out.push('</div>');
+          out.push('</form>');
+        } else {
+          /* Sub-tab 2: Booking Vault + JSON Backup */
+          out.push('<div class="callout-navy mb-4 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">');
+          out.push('<div><strong>🔒 100% 本機隱私存檔：</strong>所有機票、飯店與餐廳訂位代號僅儲存於您本機瀏覽器，絕不上傳伺服器。換手機或清除快取前建議匯出 <code>.json</code> 備份檔。</div>');
+          out.push('<div class="flex flex-wrap gap-2 shrink-0">');
+          out.push('<button type="button" class="btn btn-primary btn-sm" data-action="export-backup-json"><i data-lucide="download" class="w-4 h-4"></i><span>匯出整站備份 (.json)</span></button>');
+          out.push('<button type="button" class="btn btn-secondary btn-sm" data-action="trigger-import-json"><i data-lucide="upload" class="w-4 h-4"></i><span>匯入備份檔 (.json)</span></button>');
+          out.push('</div>');
+          out.push('</div>');
+
+          out.push('<div class="card-grid-2 mb-6">');
+          bookings.forEach(function (bk) {
+            var stCls = bk.status === '已完成' ? 'stamp-pos' : (bk.status === '已預訂' ? 'stamp-sky' : 'stamp-brass');
+            out.push('<article class="figure-card flex flex-col gap-3">');
+            out.push('<div class="flex items-start justify-between gap-2">');
+            out.push('<div>');
+            out.push('<h3 class="text-base font-bold text-slate-900 m-0">' + escapeHtml(bk.icon || '📌') + ' ' + escapeHtml(bk.title) + '</h3>');
+            out.push('<p class="text-xs text-slate-500 m-0 mt-0.5">' + escapeHtml(bk.sub || '') + '</p>');
+            out.push('</div>');
+            out.push('<div class="flex items-center gap-1.5 shrink-0">');
+            out.push('<select data-action="edit-booking-status" data-id="' + escapeHtml(bk.id) + '" class="field-select ' + stCls + '" style="min-height:32px;padding:0.15rem 0.45rem;font-size:0.75rem;">');
+            ['待預訂', '已預訂', '已完成'].forEach(function (opt) {
+              out.push('<option value="' + opt + '"' + (bk.status === opt ? ' selected' : '') + '>' + opt + '</option>');
+            });
+            out.push('</select>');
+            if (bk.isCustom) {
+              out.push('<button type="button" class="text-xs text-rose-700 font-semibold underline bg-transparent border-0 cursor-pointer" data-action="delete-booking" data-id="' + escapeHtml(bk.id) + '">刪</button>');
+            }
+            out.push('</div>');
+            out.push('</div>');
+
+            out.push('<div class="flex items-end gap-2">');
+            out.push('<div class="field-group flex-1"><label class="field-label">訂位代號 / 確認碼</label><input type="text" class="field-input font-mono font-bold" style="min-height:38px;" value="' + escapeHtml(bk.code || '') + '" placeholder="輸入 PNR / 訂房編號 / 確認碼..." data-action="edit-booking-field" data-id="' + escapeHtml(bk.id) + '" data-field="code"></div>');
+            out.push('<button type="button" class="btn btn-secondary btn-sm" style="min-height:38px;" data-action="copy-booking-code" data-id="' + escapeHtml(bk.id) + '"><i data-lucide="copy" class="w-3.5 h-3.5"></i><span>複製</span></button>');
+            out.push('</div>');
+
+            out.push('<div class="field-group"><label class="field-label">航班・車次・時間與備註</label><textarea class="field-textarea text-xs" data-action="edit-booking-field" data-id="' + escapeHtml(bk.id) + '" data-field="detail" placeholder="填寫詳細時間、地址或備註...">' + escapeHtml(bk.detail || '') + '</textarea></div>');
+            out.push('</article>');
+          });
+          out.push('</div>');
+
+          /* Add Custom Booking Slot */
+          out.push('<form id="booking-add-form" class="panel-card" data-action="submit-booking">');
+          out.push('<h3 class="text-base font-bold text-slate-900 mb-3">＋ 新增自訂訂位／票券收納槽</h3>');
+          out.push('<div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">');
+          out.push('<div class="field-group"><label class="field-label" for="bk-new-title">項目名稱</label><input id="bk-new-title" type="text" class="field-input" placeholder="例：中部機場貴賓室 / 伴手禮預約" required></div>');
+          out.push('<div class="field-group"><label class="field-label" for="bk-new-code">預約代號（選填）</label><input id="bk-new-code" type="text" class="field-input font-mono" placeholder="例：ABC12345"></div>');
+          out.push('<button type="submit" class="btn btn-amber"><i data-lucide="plus" class="w-4 h-4"></i><span>新增收納槽</span></button>');
+          out.push('</div>');
+          out.push('</form>');
+        }
+
+        area.innerHTML = out.join('');
+        refreshIcons();
+      }
+
       /* ================= MODALS: LORE & GPS WAYPOINTS ================= */
       function openModal(tag, title, bodyHtml) {
         var backdrop = document.getElementById('info-modal-backdrop');
@@ -2505,30 +3081,29 @@
       }
 
       function openGpsModal(dayNum) {
-        var d = DATA.days.find(function (x) { return x.day === dayNum; });
-        if (!d) return;
+        var dRaw = DATA.days.find(function (x) { return x.day === dayNum; });
+        if (!dRaw) return;
+        var d = getEffectiveDayData(dRaw);
         var points = d.geoKeys.map(function (k) { return DATA.geo[k]; }).filter(Boolean);
         var coordText = points.map(function (p, i) {
           return (i + 1) + '. ' + p.name + ' (' + p.lat + ', ' + p.lng + ')';
         }).join('\n');
-        var dailyMapUrl = buildDailyMapUrl(d);
+        var dailyMapUrl = buildDailyMapUrl(dRaw);
 
         var html = [];
-        html.push('<p class="text-xs text-slate-600">以下為 Day ' + d.day + ' 純景點精準經緯度座標（共 ' + points.length + ' 站），可直接點擊開啟 Google Maps 導航或複製座標：</p>');
+        html.push('<p class="text-xs text-slate-600">以下為 Day ' + d.day + ' 純景點精準經緯度座標（共 ' + points.length + ' 站），可直接開啟 Google Maps 導航或複製座標：</p>');
         html.push('<div class="space-y-2">');
         points.forEach(function (p, idx) {
           var singleUrl = 'https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng;
-          html.push('<div class="flex items-center justify-between gap-2 p-2.5 bg-slate-50 rounded border border-slate-200">');
+          html.push('<div class="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-slate-50 rounded border border-slate-200">');
           html.push('<div><div class="font-bold text-slate-900">' + (idx + 1) + '. ' + escapeHtml(p.name) + '</div><div class="font-mono text-xs text-sky-800">' + p.lat + ', ' + p.lng + '</div></div>');
-          html.push('<div class="flex gap-1.5 shrink-0">');
-          html.push('<a href="' + singleUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-pos btn-sm">地圖 ↗</a>');
-          html.push('<button type="button" class="btn btn-secondary btn-sm" data-action="copy-text" data-copy="' + p.lat + ',' + p.lng + '">複製</button>');
-          html.push('</div></div>');
+          html.push('<div class="flex gap-1.5"><a href="' + singleUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-pos btn-sm">地圖 ↗</a><button type="button" class="btn btn-secondary btn-sm" data-action="copy-text" data-copy="' + p.lat + ',' + p.lng + '">複製</button></div>');
+          html.push('</div>');
         });
         html.push('</div>');
         html.push('<div class="pt-3 border-t border-slate-200 flex flex-wrap justify-end gap-2">');
-        html.push('<button type="button" class="btn btn-secondary btn-sm" data-action="copy-text" data-copy="' + escapeHtml(coordText) + '"><i data-lucide="copy" class="w-4 h-4"></i><span>複製全部座標</span></button>');
-        html.push('<a href="' + escapeHtml(dailyMapUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"><i data-lucide="navigation" class="w-4 h-4"></i><span>直接開啟 Google Maps 導航 ↗</span></a>');
+        html.push('<a href="' + escapeHtml(dailyMapUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-pos btn-sm"><i data-lucide="navigation" class="w-4 h-4"></i><span>開啟本日 Google Maps 導航 ↗</span></a>');
+        html.push('<button type="button" class="btn btn-primary btn-sm" data-action="copy-text" data-copy="' + escapeHtml(coordText) + '"><i data-lucide="copy" class="w-4 h-4"></i><span>複製完整座標清單</span></button>');
         html.push('</div>');
 
         openModal('Day ' + d.day + ' 純景點 GPS 座標路線', d.title, html.join(''));
@@ -2536,6 +3111,8 @@
 
       /* ================= TAB SWITCHING ================= */
       function switchTab(tabId) {
+        var panel = document.getElementById(tabId);
+        if (!panel) tabId = 'panel-itinerary';
         appState.activeTab = tabId;
         var buttons = document.querySelectorAll('#main-tabs-bar [data-action="switch-tab"]');
         buttons.forEach(function (b) {
@@ -2548,7 +3125,24 @@
         persistState();
       }
 
-      /* ================= REAL BROWSER CSV DOWNLOAD ================= */
+      /* ================= REAL BROWSER CSV & JSON DOWNLOADS ================= */
+      function triggerFileDownload(content, filename, mimeType) {
+        try {
+          var blob = new Blob([content], { type: mimeType });
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement('a');
+          link.href = url;
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
       function downloadBudgetCsv() {
         var m = computeBudgetModel();
         var rows = [['分類', '項目', '日圓(JPY)', '台幣(TWD)']];
@@ -2561,19 +3155,44 @@
           return r.map(function (c) { return '"' + c.replace(/"/g, '""') + '"'; }).join(',');
         }).join('\n');
 
-        try {
-          var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-          var url = URL.createObjectURL(blob);
-          var link = document.createElement('a');
-          link.href = url;
-          link.download = 'nagoya_v83_budget.csv';
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-          showToast('已下載預算試算表（nagoya_v83_budget.csv）');
-        } catch (err) {
+        if (triggerFileDownload(csv, 'nagoya_v84_budget.csv', 'text/csv;charset=utf-8;')) {
+          showToast('已下載預算試算表（nagoya_v84_budget.csv）');
+        } else {
           copyToClipboard(csv);
+        }
+      }
+
+      function downloadExpensesCsv() {
+        var rows = [['日期', '分類', '品項說明', '支付方式', '日圓(JPY)', '台幣(TWD)']];
+        var sumJpy = 0;
+        appState.expenses.forEach(function (ex) {
+          var v = Number(ex.jpy) || 0;
+          sumJpy += v;
+          rows.push([ex.day, ex.category, ex.label, ex.payment, String(v), String(Math.round(v * appState.rate))]);
+        });
+        rows.push(['合計', '共 ' + appState.expenses.length + ' 筆', '', '', String(sumJpy), String(Math.round(sumJpy * appState.rate))]);
+        var csv = '\uFEFF' + rows.map(function (r) {
+          return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(',');
+        }).join('\n');
+
+        if (triggerFileDownload(csv, 'nagoya_v84_actual_expenses.csv', 'text/csv;charset=utf-8;')) {
+          showToast('已下載旅途記帳明細（nagoya_v84_actual_expenses.csv）');
+        } else {
+          copyToClipboard(csv);
+        }
+      }
+
+      function exportBackupJson() {
+        var payload = {
+          app: 'nagoya_v84_charter',
+          exportedAt: new Date().toISOString(),
+          state: appState
+        };
+        var jsonStr = JSON.stringify(payload, null, 2);
+        if (triggerFileDownload(jsonStr, 'nagoya_v84_backup.json', 'application/json;charset=utf-8;')) {
+          showToast('已匯出整站本機備份檔（nagoya_v84_backup.json）');
+        } else {
+          copyToClipboard(jsonStr);
         }
       }
 
@@ -2582,6 +3201,7 @@
         var target = e.target.closest('[data-action]');
         if (!target) {
           if (e.target.id === 'info-modal-backdrop') closeModal();
+          if (e.target.id === 'jp-card-backdrop') closeJpFullscreen();
           return;
         }
         var action = target.getAttribute('data-action');
@@ -2615,6 +3235,14 @@
             return;
           }
 
+          if (action === 'set-day5-mode') {
+            appState.day5Mode = target.getAttribute('data-mode') === 'planB' ? 'planB' : 'planA';
+            renderItineraryContent();
+            persistState();
+            showToast(appState.day5Mode === 'planB' ? '已切換為 Day 5 強風停駛雪天備案（Plan B）' : '已切回 Day 5 新穗高雙層纜車（Plan A）');
+            return;
+          }
+
           if (action === 'open-lore') {
             var loreKey = target.getAttribute('data-lore');
             var loreObj = DATA.lore[loreKey];
@@ -2635,6 +3263,16 @@
 
           if (action === 'close-modal') {
             closeModal();
+            return;
+          }
+
+          if (action === 'open-jp-fullscreen') {
+            openJpFullscreen(target.getAttribute('data-id'));
+            return;
+          }
+
+          if (action === 'close-jp-fullscreen') {
+            closeJpFullscreen();
             return;
           }
 
@@ -2662,6 +3300,100 @@
             appState.currency = target.getAttribute('data-cur') === 'JPY' ? 'JPY' : 'TWD';
             renderBudget();
             persistState();
+            return;
+          }
+
+          if (action === 'set-budget-subtab') {
+            appState.budgetSubTab = target.getAttribute('data-subtab') === 'expenses' ? 'expenses' : 'estimate';
+            renderBudget();
+            persistState();
+            return;
+          }
+
+          if (action === 'delete-expense') {
+            var delId = target.getAttribute('data-id');
+            appState.expenses = appState.expenses.filter(function (x) { return x.id !== delId; });
+            renderBudget();
+            persistState();
+            showToast('已刪除該筆支出紀錄');
+            return;
+          }
+
+          if (action === 'clear-expenses') {
+            if (target.dataset.armed !== 'true') {
+              target.dataset.armed = 'true';
+              target.textContent = '再點一次確認清空';
+              setTimeout(function () {
+                if (target) {
+                  target.dataset.armed = 'false';
+                  target.textContent = '清空紀錄';
+                }
+              }, 3000);
+              return;
+            }
+            appState.expenses = [];
+            renderBudget();
+            persistState();
+            showToast('已清空所有旅途記帳紀錄');
+            return;
+          }
+
+          if (action === 'export-expenses-csv') {
+            downloadExpensesCsv();
+            return;
+          }
+
+          if (action === 'set-toolkit-subtab') {
+            appState.toolkitSubTab = target.getAttribute('data-subtab') === 'vault' ? 'vault' : 'jpcards';
+            renderToolkit();
+            persistState();
+            return;
+          }
+
+          if (action === 'filter-jp-cat') {
+            appState.jpCardCat = target.getAttribute('data-cat') || 'ALL';
+            renderToolkit();
+            persistState();
+            return;
+          }
+
+          if (action === 'delete-jp-card') {
+            var jpId = target.getAttribute('data-id');
+            appState.customJpCards = (appState.customJpCards || []).filter(function (c) { return c.id !== jpId; });
+            renderToolkit();
+            persistState();
+            showToast('已刪除自訂指讀卡');
+            return;
+          }
+
+          if (action === 'copy-booking-code') {
+            var bkId = target.getAttribute('data-id');
+            var foundBk = (appState.bookings || []).find(function (b) { return b.id === bkId; });
+            if (foundBk && foundBk.code) {
+              copyToClipboard(foundBk.code);
+            } else {
+              showToast('此項目尚未填入訂位代號');
+            }
+            return;
+          }
+
+          if (action === 'delete-booking') {
+            var delBkId = target.getAttribute('data-id');
+            appState.bookings = (appState.bookings || []).filter(function (b) { return b.id !== delBkId; });
+            renderToolkit();
+            persistState();
+            showToast('已刪除自訂收納槽');
+            return;
+          }
+
+          if (action === 'export-backup-json') {
+            exportBackupJson();
+            return;
+          }
+
+          if (action === 'trigger-import-json') {
+            var fileInput = document.getElementById('json-import-input');
+            if (fileInput) fileInput.click();
             return;
           }
 
@@ -2752,24 +3484,170 @@
             updateBudgetDerivedUI();
             persistState();
           }
+        } else if (action === 'edit-cash-initial') {
+          var cashVal = parseInt(target.value, 10);
+          if (!isNaN(cashVal) && cashVal >= 0) {
+            appState.cashInitialJpy = cashVal;
+            var cashSpent = appState.expenses.reduce(function (a, b) { return a + (b.payment === '💴 日幣現金' ? (Number(b.jpy) || 0) : 0); }, 0);
+            var remain = cashVal - cashSpent;
+            var valEl = document.querySelector('[data-role="cash-remain-val"]');
+            var subEl = document.querySelector('[data-role="cash-remain-sub"]');
+            if (valEl) valEl.textContent = '¥' + formatNumber(remain);
+            if (subEl) subEl.textContent = '已花現金 ¥' + formatNumber(cashSpent) + ' / 初始 ¥' + formatNumber(cashVal);
+            persistState();
+          }
+        } else if (action === 'edit-passport-name') {
+          appState.passportLastName = target.value;
+          document.querySelectorAll('[data-jp-raw]').forEach(function (el) {
+            el.textContent = formatJpText(el.getAttribute('data-jp-raw'));
+          });
+          document.querySelectorAll('[data-zh-raw]').forEach(function (el) {
+            el.textContent = formatJpText(el.getAttribute('data-zh-raw'));
+          });
+          persistState();
+        } else if (action === 'edit-booking-field') {
+          var bId = target.getAttribute('data-id');
+          var field = target.getAttribute('data-field');
+          var bkObj = (appState.bookings || []).find(function (b) { return b.id === bId; });
+          if (bkObj && field) {
+            bkObj[field] = target.value;
+            persistState();
+          }
         }
+      });
+
+      document.addEventListener('submit', function (e) {
+        var form = e.target;
+        if (!form || !form.getAttribute) return;
+        var action = form.getAttribute('data-action');
+        if (!action) return;
+        e.preventDefault();
+
+        safeRun(action, function () {
+          if (action === 'submit-expense') {
+            var day = document.getElementById('exp-day').value;
+            var cat = document.getElementById('exp-cat').value;
+            var pay = document.getElementById('exp-pay').value;
+            var label = document.getElementById('exp-label').value.trim();
+            var jpy = parseInt(document.getElementById('exp-jpy').value, 10);
+            if (!label || isNaN(jpy) || jpy <= 0) {
+              showToast('請輸入品項名稱與有效日圓金額');
+              return;
+            }
+            appState.expenses.unshift({
+              id: 'ex_' + Date.now(),
+              day: day,
+              category: cat,
+              payment: pay,
+              label: label,
+              jpy: jpy
+            });
+            renderBudget();
+            persistState();
+            showToast('已記帳：' + label + '（¥' + formatNumber(jpy) + '）');
+            return;
+          }
+
+          if (action === 'submit-jp-card') {
+            var title = document.getElementById('jp-new-title').value.trim();
+            var jp = document.getElementById('jp-new-jp').value.trim();
+            var zh = document.getElementById('jp-new-zh').value.trim() || title;
+            if (!title || !jp) return;
+            appState.customJpCards = appState.customJpCards || [];
+            appState.customJpCards.push({
+              id: 'jp_c_' + Date.now(),
+              cat: '自訂',
+              title: '✨ ' + title,
+              jp: jp,
+              kana: '',
+              zh: zh,
+              tip: '個人自訂指讀卡',
+              isCustom: true
+            });
+            appState.jpCardCat = 'ALL';
+            renderToolkit();
+            persistState();
+            showToast('已新增自訂日文指讀卡');
+            return;
+          }
+
+          if (action === 'submit-booking') {
+            var bTitle = document.getElementById('bk-new-title').value.trim();
+            var bCode = document.getElementById('bk-new-code').value.trim();
+            if (!bTitle) return;
+            appState.bookings = appState.bookings || [];
+            appState.bookings.push({
+              id: 'vk_c_' + Date.now(),
+              icon: '📌',
+              title: bTitle,
+              sub: '自訂收納項目',
+              code: bCode,
+              detail: '',
+              status: bCode ? '已預訂' : '待預訂',
+              isCustom: true
+            });
+            renderToolkit();
+            persistState();
+            showToast('已新增訂位收納槽：' + bTitle);
+          }
+        });
       });
 
       document.addEventListener('change', function (e) {
         var target = e.target;
-        if (!target || !target.getAttribute) return;
-        if (target.getAttribute('data-action') === 'toggle-check') {
+        if (!target) return;
+        if (target.id === 'json-import-input') {
+          var file = target.files && target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            safeRun('import-json', function () {
+              var parsed = JSON.parse(ev.target.result);
+              var st = parsed && parsed.state ? parsed.state : parsed;
+              if (!st || typeof st !== 'object') throw new Error('格式不符');
+              applySavedState(st);
+              persistState();
+              renderAllPanels();
+              showToast('✅ 已成功匯入本機備份資料！');
+            });
+          };
+          reader.readAsText(file);
+          target.value = '';
+          return;
+        }
+        if (!target.getAttribute) return;
+        var action = target.getAttribute('data-action');
+        if (action === 'toggle-check') {
           var key = target.getAttribute('data-key');
           if (key) {
             appState.checkedItems[key] = !!target.checked;
             renderChecklist();
             persistState();
           }
+        } else if (action === 'filter-expense-day') {
+          appState.expenseFilterDay = target.value;
+          renderBudget();
+          persistState();
+        } else if (action === 'filter-expense-cat') {
+          appState.expenseFilterCat = target.value;
+          renderBudget();
+          persistState();
+        } else if (action === 'edit-booking-status') {
+          var bkId = target.getAttribute('data-id');
+          var bkObj = (appState.bookings || []).find(function (b) { return b.id === bkId; });
+          if (bkObj) {
+            bkObj.status = target.value;
+            renderToolkit();
+            persistState();
+          }
         }
       });
 
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeModal();
+        if (e.key === 'Escape') {
+          closeModal();
+          closeJpFullscreen();
+        }
         if (e.key === 'Enter' || e.key === ' ') {
           var node = document.activeElement;
           if (node && node.getAttribute && (node.getAttribute('data-action') === 'select-day' || node.getAttribute('data-action') === 'open-gps')) {
@@ -2781,20 +3659,30 @@
         }
       });
 
-      function initApp() {
-        var saved = SafeStorage.load();
-        if (saved && typeof saved === 'object') {
-          if (saved.activeTab) appState.activeTab = saved.activeTab;
-          if (typeof saved.selectedDay === 'number') appState.selectedDay = saved.selectedDay;
-          if (saved.foodRegion) appState.foodRegion = saved.foodRegion;
-          if (typeof saved.foodQuery === 'string') appState.foodQuery = saved.foodQuery;
-          if (saved.currency === 'JPY' || saved.currency === 'TWD') appState.currency = saved.currency;
-          if (typeof saved.rate === 'number' && saved.rate > 0) appState.rate = saved.rate;
-          if (saved.budgetOverrides && typeof saved.budgetOverrides === 'object') appState.budgetOverrides = saved.budgetOverrides;
-          if (saved.weatherScenario) appState.weatherScenario = saved.weatherScenario;
-          if (saved.checkedItems && typeof saved.checkedItems === 'object') appState.checkedItems = saved.checkedItems;
-          if (typeof saved.hideChecked === 'boolean') appState.hideChecked = saved.hideChecked;
-        }
+      function applySavedState(saved) {
+        if (!saved || typeof saved !== 'object') return;
+        if (saved.activeTab) appState.activeTab = saved.activeTab;
+        if (typeof saved.selectedDay === 'number') appState.selectedDay = saved.selectedDay;
+        if (saved.day5Mode === 'planA' || saved.day5Mode === 'planB') appState.day5Mode = saved.day5Mode;
+        if (saved.foodRegion) appState.foodRegion = saved.foodRegion;
+        if (typeof saved.foodQuery === 'string') appState.foodQuery = saved.foodQuery;
+        if (saved.currency === 'JPY' || saved.currency === 'TWD') appState.currency = saved.currency;
+        if (typeof saved.rate === 'number' && saved.rate > 0) appState.rate = saved.rate;
+        if (saved.budgetSubTab === 'estimate' || saved.budgetSubTab === 'expenses') appState.budgetSubTab = saved.budgetSubTab;
+        if (saved.budgetOverrides && typeof saved.budgetOverrides === 'object') appState.budgetOverrides = saved.budgetOverrides;
+        if (typeof saved.cashInitialJpy === 'number' && saved.cashInitialJpy >= 0) appState.cashInitialJpy = saved.cashInitialJpy;
+        if (Array.isArray(saved.expenses)) appState.expenses = saved.expenses;
+        if (saved.weatherScenario) appState.weatherScenario = saved.weatherScenario;
+        if (saved.checkedItems && typeof saved.checkedItems === 'object') appState.checkedItems = saved.checkedItems;
+        if (typeof saved.hideChecked === 'boolean') appState.hideChecked = saved.hideChecked;
+        if (saved.toolkitSubTab === 'jpcards' || saved.toolkitSubTab === 'vault') appState.toolkitSubTab = saved.toolkitSubTab;
+        if (saved.jpCardCat) appState.jpCardCat = saved.jpCardCat;
+        if (typeof saved.passportLastName === 'string') appState.passportLastName = saved.passportLastName;
+        if (Array.isArray(saved.customJpCards)) appState.customJpCards = saved.customJpCards;
+        if (Array.isArray(saved.bookings) && saved.bookings.length > 0) appState.bookings = saved.bookings;
+      }
+
+      function renderAllPanels() {
         switchTab(appState.activeTab);
         renderMap();
         renderDayPills();
@@ -2804,7 +3692,14 @@
         renderFood();
         renderBudget();
         renderChecklist();
+        renderToolkit();
         refreshIcons();
+      }
+
+      function initApp() {
+        var saved = SafeStorage.load();
+        applySavedState(saved);
+        renderAllPanels();
         /* 自動背景抓取 5 大樞紐即時 JMA 氣象（8 秒逾時與離線優雅降級） */
         fetchLiveJmaWeather();
       }
